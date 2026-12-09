@@ -7,7 +7,7 @@
 #   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px), checks.txt, judges.md
 #   and exits with 1 if an automatic check fails. A folder that already holds posts is never overwritten: pass a new week name (…-b, -c).
 # Words: "*word*" = slanted, "|" = line break. Templates: "photo" (text stacked on the photo's calm zone) and "flat" (brand colour, optional inset).
-import glob, json, os, sys, subprocess, shutil, re
+import glob, json, os, sys, subprocess, shutil, re, html as html_lib
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 NODE_CWD = L if os.path.isdir(L + 'node_modules/playwright-core') else os.path.expanduser('~/lemo-opuscar')   # `npm run setup` in the repo root installs the renderer here
 
@@ -77,6 +77,25 @@ def photo_layer(src, k, tone, pos):
      f'<div class="a" style="inset:0;background:linear-gradient(0deg,rgba({k},{bot}) 0%,rgba({k},0) {bh}%)"></div>')
 
 def stack(p, c, b={}):
+    if 'type_blocks' in p:
+        blocks = p['type_blocks']
+        if not isinstance(blocks, list) or not 1 <= len(blocks) <= 5 or sum(isinstance(q, dict) and q.get('role') == 'head' for q in blocks) != 1:
+            raise ValueError('type_blocks needs 1-5 blocks and exactly one head')
+        out = ''
+        for q in blocks:
+            role = q['role']; x, y, w = q['box']; size = q['size']
+            align = q.get('align', 'left'); color = q.get('ink', p.get('ink', c))
+            if role not in ('head', 'sub', 'label') or align not in ('left','center','right'):
+                raise ValueError('invalid type block role or alignment')
+            if any(type(v) is not int for v in (x,y,w,size)) or not (56 <= x < 1024 and 40 <= y < 1300 and 1 <= w <= 1024-x and 22 <= size <= 180):
+                raise ValueError('invalid type block bounds')
+            if not isinstance(color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', color):
+                raise ValueError('type block ink must be a hex color')
+            if not isinstance(q.get('text'), str) or not q['text'].strip():
+                raise ValueError('empty type block')
+            cl = {'head':'h','sub':'sub','label':'lab'}[role]
+            out += f'<div class="t s {cl}" style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;text-align:{align};color:{color};white-space:normal">{md(html_lib.escape(q["text"]))}</div>'
+        return out
     al, y = p.get('align', b.get('align', 'center')), p.get('y', 150)
     box = ('left:0;width:1080px;align-items:center;text-align:center' if al == 'center' else 'left:76px;width:928px;align-items:flex-start;text-align:left')
     if p.get('box'): box, y = f'left:{p["box"][0]}px;width:{p["box"][2]}px;align-items:flex-start;text-align:left', p['box'][1]   # [x, y, width]: text set on a real line of the picture
@@ -247,7 +266,7 @@ def main():
     for p in posts: small(OUT + f'posts/{p["name"]}.jpg', OUT + f'small/{p["name"]}.jpg')
     paths = dict(small=OUT + 'small/', posts=OUT + 'posts/', html=OUT + 'index.html', photos=L + b['photos'] + '/', week=wfile, skill=L + b.get('skill', ''), refs=L + b.get('refs', ''))
     plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [my own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
-    J = f'# Five judges for {b["name"]}, {week}\n\nStart all five as fresh subagents in ONE message. Each gets its block below, unchanged. Pass = no BLOCKER and no picture under 8.\n'
+    J = f'# Five judges for {b["name"]}, {week}\n\nStart all five as fresh subagents in ONE message. Each gets its block below, unchanged. Pass = no unresolved defects and no picture under 9; use the shared quality rubric for automated runs.\n'
     for name, ask in JUDGES:
         J += (f'\n## {name}\n\nYou are an independent, strict judge of Instagram posts (1080x1350) for {b["name"]}. Text is Armenian. Use the Read tool to look at images. Do NOT edit any file. '
          + ask.format(**paths) + f'\n\nThe approved plan, per picture:\n{plan}\n\nReturn: a score 1-10 per picture, and a list of defects each marked BLOCKER or MINOR with an exact fix. Under 300 words.\n')

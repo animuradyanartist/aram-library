@@ -1,0 +1,29 @@
+{
+ "posts": [
+  {
+   "name": "p3",
+   "t": "flat",
+   "brand": false,
+   "align": "left",
+   "y": 420,
+   "size": 92,
+   "accent": "#1D2433",
+   "label": "GO TRAVEL",
+   "head": "Տասնյոթ տարի|*Հայաստանում*",
+   "sub": "Վստահություն, պրոֆեսիոնալ թիմ,|մրցունակ գներ",
+   "sub_size": 40
+  }
+ ],
+ "caption": "GO TRAVEL՝ 17 տարի Հայաստանում ✈️\nՎստահություն, պրոֆեսիոնալ թիմ, հաճելի միջավայր, մրցունակ գներ։\n\n📍 Փարպեցի 15 · 📲 099 56 66 14",
+ "own_wording": [
+  "Տասնյոթ (the bio writes 17)"
+ ],
+ "decisions": {
+  "alternatives": [
+   "centred type (rejected: other brands centre)",
+   "type with a photo inset (rejected: simple post has no image)",
+   "left-aligned Bahamas on the logo orange (chosen)"
+  ],
+  "reason": "the boarding pass carries exactly the facts a traveller checks; it is GoTravel's own device"
+ }
+}

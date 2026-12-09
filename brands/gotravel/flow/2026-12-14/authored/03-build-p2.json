@@ -1,0 +1,119 @@
+{
+ "_note": "Written by the session's own model on 9 Dec 2026 as ART DIRECTOR. The design is the one rendered and looked at in brands/gotravel/kit-trial-six-b (full size and 320 px) before this build; the check answer was written after that look.",
+ "design": [
+  {
+   "posts": [
+    {
+     "name": "p2-1",
+     "t": "photo",
+     "photo": "tra002",
+     "pos": "50% 75%",
+     "brand": false,
+     "tone": {
+      "top": 0.8,
+      "th": 45,
+      "bot": 0.55,
+      "bh": 40,
+      "mid": 0.05
+     },
+     "align": "left",
+     "y": 90,
+     "size": 80,
+     "label": "ԽՄԲԱՅԻՆ ՏՈՒՐ",
+     "head": "Ամանորը՝|*Սանկտ*|*Պետերբուրգում*",
+     "ticket": {
+      "y": 900,
+      "h": 270,
+      "head": "GO TRAVEL",
+      "from": [
+       "EVN",
+       "ԵՐԵՎԱՆ"
+      ],
+      "to": [
+       "LED",
+       "Ս. ՊԵՏԵՐԲՈՒՐԳ"
+      ],
+      "cells": [
+       [
+        "ՕՐ",
+        "6"
+       ],
+       [
+        "ԳԻՆԸ, ԴՐԱՄ",
+        "430 000"
+       ]
+      ],
+      "cell_px": 50
+     }
+    },
+    {
+     "name": "p2-2",
+     "t": "flat",
+     "brand": false,
+     "align": "left",
+     "y": 230,
+     "size": 88,
+     "accent": "#1D2433",
+     "label": "ՍԱՆԿՏ ՊԵՏԵՐԲՈՒՐԳ · 6 ՕՐ",
+     "head": "Փաթեթը|*ներառում է*",
+     "sub": "✓ Ավիատոմս|✓ Հյուրանոց|✓ Նախաճաշ|✓ Դիմավորում|✓ Էքսկուրսիոն ծրագիր",
+     "sub_size": 52
+    },
+    {
+     "name": "p2-3",
+     "t": "flat",
+     "brand": false,
+     "align": "left",
+     "y": 260,
+     "size": 92,
+     "accent": "#1D2433",
+     "head": "Գրանցվեք|*խմբին*",
+     "sub_size": 44,
+     "ticket": {
+      "y": 760,
+      "h": 300,
+      "head": "ԶԱՆԳԵՔ ԿԱՄ ԵԿԵՔ",
+      "big": "099 56 66 14",
+      "big_px": 72,
+      "big_sub": "ՓԱՐՊԵՑԻ 15, ԵՐԵՎԱՆ",
+      "cells": [
+       [
+        "ՕՐ",
+        "6"
+       ],
+       [
+        "ԳԻՆԸ, ԴՐԱՄ",
+        "430 000"
+       ]
+      ],
+      "cell_px": 50
+     }
+    }
+   ],
+   "caption": "GO GO GOOOOO SANKT PETERSBURG 🇷🇺\n\nԱմանորին գնում ենք Սանկտ Պետերբուրգ խմբային տուրի՝ 6 օրը 430 000 դրամով։\n\nՓաթեթը ներառում է՝ ավիատոմս, հյուրանոց, նախաճաշ, դիմավորում, էքսկուրսիոն ծրագիր։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+   "own_wording": [
+    "Գրանցվեք խմբին",
+    "slide headlines"
+   ],
+   "decisions": {
+    "alternatives": [
+     "headline over the centre of the photo (rejected: covers the landmark)",
+     "facts as a plain text list (rejected: a flyer, like their current posts)",
+     "the boarding pass laid on the calm part (chosen)"
+    ],
+    "reason": "the boarding pass carries exactly the facts a traveller checks; it is GoTravel's own device"
+   }
+  }
+ ],
+ "check": [
+  {
+   "ok": true,
+   "first_seen": "snowy horseman, then the card with 430 000",
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "defects": []
+  }
+ ]
+}

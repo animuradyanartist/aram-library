@@ -1,0 +1,75 @@
+{
+ "_note": "Written by the session's own model on 9 Dec 2026 as ART DIRECTOR. The design is the one rendered and looked at in brands/gotravel/kit-trial-six-b (full size and 320 px) before this build; the check answer was written after that look.",
+ "design": [
+  {
+   "posts": [
+    {
+     "name": "p1",
+     "t": "photo",
+     "photo": "tra001",
+     "pos": "50% 40%",
+     "brand": false,
+     "tone": {
+      "top": 0.78,
+      "th": 42,
+      "bot": 0.55,
+      "bh": 40,
+      "mid": 0.04
+     },
+     "align": "left",
+     "y": 110,
+     "size": 88,
+     "label": "GO GO GO",
+     "head": "Բուդապեշտ|*5 օր*",
+     "ticket": {
+      "y": 900,
+      "h": 270,
+      "head": "GO TRAVEL",
+      "from": [
+       "EVN",
+       "ԵՐԵՎԱՆ"
+      ],
+      "to": [
+       "BUD",
+       "ԲՈՒԴԱՊԵՇՏ"
+      ],
+      "cells": [
+       [
+        "ՕՐ",
+        "5"
+       ],
+       [
+        "ԳԻՆԸ",
+        "410 €"
+       ]
+      ]
+     }
+    }
+   ],
+   "caption": "GO GO GOOOOO BUDAPEST 🇭🇺\n\nԲուդապեշտ՝ 5 օր, 410€-ին համարժեք դրամով։\n\nՓաթեթը ներառում է՝ ավիատոմս, հյուրանոց, նախաճաշ, վիզայի աջակցություն, ապահովագրություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+   "own_wording": [
+    "GO GO GO (shortened from their opener)",
+    "the layout of the facts on the card"
+   ],
+   "decisions": {
+    "alternatives": [
+     "headline over the centre of the photo (rejected: covers the landmark)",
+     "facts as a plain text list (rejected: a flyer, like their current posts)",
+     "the boarding pass laid on the calm part (chosen)"
+    ],
+    "reason": "the boarding pass carries exactly the facts a traveller checks; it is GoTravel's own device"
+   }
+  }
+ ],
+ "check": [
+  {
+   "ok": true,
+   "first_seen": "Budapest night photo, then the boarding pass with 410 €",
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "defects": []
+  }
+ ]
+}
