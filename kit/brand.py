@@ -64,8 +64,8 @@ def context(brand, level='production'):
 def brand_text(c):
     b, e = c['b'], c['evidence']
     return (f'BRAND: {b["name"]}\nGoal of the business: {b.get("goal", "not recorded; infer from the facts")}\n'
-            f'Approved identity (onboarding A5): {json.dumps(e["look"], ensure_ascii=False)}\n'
-            f'Reference notes (onboarding A4; the reference images are attached after the brand photos):\n{e["notes"]}\n'
+            f'Approved identity (onboarding O5): {json.dumps(e["look"], ensure_ascii=False)}\n'
+            f'Reference notes (onboarding O4; the reference images are attached after the brand photos):\n{e["notes"]}\n'
             f'Colours: field {b["flat"]}, ink {b["ink"]}, tone rgb({b["tone"]})\nBottom line of every post: {b.get("foot")}\n'
             + (f'PHOTO RULE: {e["photo_rule"]}\n' if e.get('photo_rule') else '') +
             f'\nFacts (the only facts allowed on a post):\n{c["facts"] or "(none recorded)"}\n\nPlan:\n{c["plan"] or "(no plan file)"}\n\n'

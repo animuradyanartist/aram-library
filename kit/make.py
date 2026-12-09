@@ -260,7 +260,7 @@ def main():
     import quality   # the judges text comes from the ONE quality system
     fmt = 'carousel' if len(posts) > 1 else ('simple' if all(p.get('t') == 'flat' for p in posts) else 'picture')
     plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
-    open(OUT + 'judges.md', 'w').write(quality.judges_markdown(fmt, [OUT + f'posts/{p["name"]}.jpg' for p in posts], L + b.get('refs', '')) + f'\nPlan lines:\n{plan}\n')
+    open(OUT + 'judges.md', 'w').write(quality.judges_markdown(fmt, [OUT + f'posts/{p["name"]}.jpg' for p in posts], L + b.get('refs', '') if b.get('refs') else 'none recorded', OUT + 'small/', L + b['photos'] + '/') + f'\nPlan lines:\n{plan}\n')
     if os.environ.get('ARAM_STAGE') != 'flow-build':
         open(OUT + 'NOT-FOR-DELIVERY.txt', 'w').write('Rendered by hand with kit/make.py: a debug or trial render. Production posts come only from kit/aram_flow.py (AGENTS.md).\n')
     bad = [l for l in r.stdout.splitlines() if '<--' in l]

@@ -160,9 +160,9 @@ def independent(calls):
     return bool(calls) and all(b in FRESH for b in calls)
 
 
-def judges_markdown(fmt, files, brand_refs='brands/<brand>/refs/deep/'):
+def judges_markdown(fmt, files, brand_refs='brands/<brand>/refs/deep/', phone='`*-320w.png` beside each file', originals=''):
     """The same five roles as text, for an agent that runs the judges itself (e.g. as fresh subagents), with the same rubric."""
-    t = f'# Judges for this version ({fmt}): ONE round, fresh reviewers who did not design it\n\nFiles: {", ".join(files)}. Phone copies: `*-320w.png`.\n'
+    t = f'# Judges for this version ({fmt}): ONE round, fresh reviewers who did not design it\n\nFiles: {", ".join(files)}. Phone copies (320 px wide): {phone}. Source photos: {originals or "none"}.\n'
     for role, dims in roles_for(fmt).items():
         title, sees, _, duty = ROLES[role]
         t += f'\n## {title}\nSees: {sees} (references: {brand_refs}).\n{duty}\nScore 0–10 with visible evidence: {", ".join(dims)}.\n'
