@@ -37,5 +37,40 @@
    "commit": "4f2f5114aa74d3eb425cbef4db8bc5f565a37a89",
    "licence": "MIT"
   }
+ ],
+ "_comment_roles": "Aram's three specialists of the weekly flow (kit/aram_flow.py). Kept apart from `skills` (the design skills kit/new_post.py loads by format).",
+ "roles": [
+  {
+   "id": "aram-planner",
+   "path": "skills/aram-planner",
+   "entry": "SKILL.md",
+   "order": 1,
+   "code": "kit/aram_flow.py: run_sunday, plan_week, replan_post, handle_update",
+   "hands_to": "aram-architect",
+   "hands_over": "the approved plan version (state.approved)"
+  },
+  {
+   "id": "aram-architect",
+   "path": "skills/aram-architect",
+   "entry": "SKILL.md",
+   "order": 2,
+   "code": "kit/aram_flow.py: make_briefs",
+   "hands_to": "aram-art-director",
+   "hands_over": "one brief per post: briefs/<post>-plan-v<N>-<rev>.json"
+  },
+  {
+   "id": "aram-art-director",
+   "path": "skills/aram-art-director",
+   "entry": "SKILL.md",
+   "order": 3,
+   "code": "kit/aram_flow.py: build_post",
+   "uses": [
+    "canvas-design",
+    "carousel-skill",
+    "kit/make.py"
+   ],
+   "hands_to": "the brand (dry outbox)",
+   "hands_over": "preview, caption, final files; a separate publish approval"
+  }
  ]
 }

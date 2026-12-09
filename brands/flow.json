@@ -1,0 +1,10 @@
+{
+ "_comment": "Aram's weekly flow (kit/aram_flow.py). Enrolled brands get a plan every Sunday from sunday_hour in their own timezone. chat_id = the brand's Telegram chat (null = not connected yet). owner_chat_id = where Aram tells the owner about held plans and unclear replies (null = not connected). Nothing is sent anywhere today: all messages go to the dry outbox.",
+ "owner_chat_id": null,
+ "defaults": {"tz": "Asia/Yerevan", "sunday_hour": 10, "formats": ["picture", "carousel", "simple"]},
+ "brands": {
+  "ket": {"enrolled": true, "chat_id": null, "plan_md": "docs/plans/ket-yoga-plan.md", "research_md": "docs/plans/ket-yoga-research.md"},
+  "nish": {"enrolled": false, "chat_id": null, "plan_md": "docs/plans/nish-design-plan.md"},
+  "rs-wedding": {"enrolled": false, "chat_id": null, "plan_md": "docs/plans/rs-wedding-plan.md"}
+ }
+}

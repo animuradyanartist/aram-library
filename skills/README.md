@@ -31,3 +31,21 @@ Registered in `skills/catalog.json`, one master copy each in `skills/vendor/` (s
 | `carousel-skill` | slide structure, preflight, assembly and export | carousels |
 
 How Aram applies each one: `skills/aram-posts/adapters/`. The door: `kit/new_post.py` ("New post": decide → design → render → phone-size check, at most two fixes → dry preview). Tests: `tests/test_new_post.py`. `test-cafe` and `test-studio` are test brands with demo stock photos, never published.
+
+## The weekly flow: three specialists (9 Dec 2026)
+Registered in `skills/catalog.json` under `roles`; run by `kit/aram_flow.py`; enrolled brands, timezone and Sunday hour in `brands/flow.json`.
+
+| Order | Skill | Does | Hands over |
+|---|---|---|---|
+| 1 | `aram-planner` | every Sunday (brand's timezone) the next Monday–Sunday plan, new in meaning; the brand approves, changes or replaces one post | the approved plan version |
+| 2 | `aram-architect` | one production brief per approved post: photo checked, on-picture text apart from caption, layout, checks | `brands/<brand>/flow/<week>/briefs/` |
+| 3 | `aram-art-director` | builds the post with canvas-design / carousel-skill / `kit/make.py`, looks at full size and 320 px, fixes, packages | preview + caption + files, with a separate publish approval |
+
+```bash
+python kit/aram_flow.py run-sunday --now 2026-12-13T10:05     # simulate; safe to repeat
+python kit/aram_flow.py update reply.json                       # a Telegram-style update (approve / change / replace / text)
+python kit/aram_flow.py briefs ket 2026-12-14
+python kit/aram_flow.py build ket 2026-12-14 p1
+python kit/aram_flow.py show ket 2026-12-14                     # the chain for every post
+```
+Everything goes to a dry outbox (`brands/<brand>/flow/<week>/outbox.json`). No scheduler, no bot and no publishing are connected in this repo. Tests: `tests/test_aram_flow.py`.
