@@ -6,6 +6,12 @@ import datetime as dt, glob, json, os, shutil, sys, tempfile, unittest
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
 import aram_model, aram_flow as F
+import quality_gate
+
+def passing_review(n=1):
+    return {'ok': True, 'seen_at': ['full','320'], 'first_seen': 'synthetic fixture', 'defects': [],
+            'slides': [{'slide': i, 'scores': {k: {'score': 9, 'evidence': 'synthetic fixture'} for k in quality_gate.DIMENSIONS}, 'defects': []} for i in range(1,n+1)]}
+
 
 WEEK = '2026-12-14'
 SUNDAY = dt.datetime(2026, 12, 13, 6, 5, tzinfo=dt.timezone.utc)      # 10:05 in Yerevan
@@ -49,7 +55,7 @@ class Fake:
                     'caption': 'c', 'main_visual': 'photo', 'reading_order': ['head'], 'check_for_art_director': ['headline readable']}
         if purpose in ('design', 'fix'):
             return {'posts': [{'name': 'p1', 't': 'photo', 'photo': 'res005', 'pos': '50% 50%', 'tone': {'top': 0, 'bot': .6}, 'box': [76, 980, 900], 'size': 60, 'head': 'ՊԱՏՈՒՀԱՆԻ ՄՈՏ ՍԵՂԱՆԸ'}], 'caption': 'c'}
-        if purpose == 'check': return {'ok': True, 'first_seen': 'headline', 'defects': []}
+        if purpose == 'check': return passing_review(len(images)//2)
         raise AssertionError(purpose)
 
 

@@ -5,6 +5,12 @@ import glob, json, os, shutil, sys, threading, unittest
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
 import aram_model, new_post
+import quality_gate
+
+def passing_review(n=1):
+    return {'ok': True, 'seen_at': ['full','320'], 'first_seen': 'synthetic fixture', 'defects': [],
+            'slides': [{'slide': i, 'scores': {k: {'score': 9, 'evidence': 'synthetic fixture'} for k in quality_gate.DIMENSIONS}, 'defects': []} for i in range(1,n+1)]}
+
 
 HEADS = {'test-cafe': 'ՍԵՂԱՆԸ ՊԱՏՐԱՍՏ Է', 'test-studio': 'ՁԵՐ ՕՐՎԱ ԾԱՂԻԿՆԵՐԸ'}
 
@@ -31,7 +37,7 @@ class Fake:
         if purpose == 'check':
             with self.lock:
                 if self.bad > 0: self.bad -= 1; return {'ok': False, 'first_seen': 'x', 'defects': [{'element': 'headline', 'problem': 'low contrast', 'fix': 'darker tone'}]}
-            return {'ok': True, 'first_seen': 'headline', 'defects': []}
+            return passing_review(len(images)//2)
 
 
 class NewPost(unittest.TestCase):

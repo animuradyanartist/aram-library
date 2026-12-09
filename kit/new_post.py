@@ -19,6 +19,7 @@ import argparse, glob, json, os, re, secrets, shutil, subprocess, sys, time
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
 import aram_model
+import quality_gate
 
 PY = sys.executable
 MAX_FIXES = 2
@@ -89,7 +90,7 @@ def brand_text(c):
 # ---------------------------------------------------------------- facts guard
 
 def post_texts(design, fmt):
-    if fmt == 'picture': return [str(design['post'].get(k, '')) for k in ('head', 'sub', 'label')] + [str(x) for x in design['post'].get('foot', [])]
+    if fmt == 'picture': return [str(design['post'].get(k, '')) for k in ('head', 'sub', 'label')] + [str(x) for x in design['post'].get('foot', [])] + [str(q.get('text', '')) for q in design['post'].get('type_blocks', [])]
     out = []
     for card in design['card_script']['cards']:
         out += [str(card[k]) for k in ('kicker', 'headline', 'sub', 'body', 'value', 'label', 'source', 'quote', 'attribution', 'cta', 'cta_sub') if card.get(k)]
@@ -120,6 +121,8 @@ def render_picture(c, design, run, name):
     r = subprocess.run([PY, L + 'kit/make.py', c['brand'], week, '--again'], capture_output=True, text=True, env=dict(os.environ, ARAM_PNG='1'))
     png = c['B'] + f'kit-{week}/posts/{name}.png'
     if not os.path.exists(png): return None, [{'element': 'engine', 'problem': (r.stdout + r.stderr)[-400:], 'fix': 'return a valid post object'}]
+    if r.returncode or not any(l.startswith('CHECKS OK:') for l in r.stdout.splitlines()):
+        return None, [{'element': 'engine', 'problem': (r.stdout + r.stderr)[-400:], 'fix': 'resolve renderer checks'}]
     flags = [{'element': 'text', 'problem': l.strip(), 'fix': 'move or resize that text so the flag clears (EDGE = too near an edge, OVERLAP = two texts cross, SMALL/TINY-HEAD = too small, BIG = too large)'} for l in r.stdout.splitlines() if '<--' in l]
     return [png], flags
 
@@ -211,7 +214,7 @@ def new_post(brand, fmt=None, lang=None, style=None, idea=None, send='dry', chat
     # 3 design with the registered skills
     skills = catalog(fmt)
     log['skills'] = [{'id': s['id'], 'commit': s['commit'], 'path': s['path']} for s in skills]
-    system = 'You are Aram, the marketing designer of one small business.\n' + RULES + '\n\n' + skills_prompt(skills)
+    system = 'You are Aram, the marketing designer of one small business.\n' + RULES + '\n\n' + skills_prompt(skills) + '\n\n' + quality_gate.DESIGN_RULES
     imgs = [c['photos_dir'] + p + '.jpg' for p in d['photos']]
     if fmt == 'picture':
         shape = ('Return {"philosophy_md", "decisions": {"accent", "composition", "crop", "text_place"}, "post": {...}, "caption", "own_wording": [...]}.\n\n' + read(L + 'skills/aram-posts/adapters/engine-post.md'))
@@ -228,25 +231,26 @@ def new_post(brand, fmt=None, lang=None, style=None, idea=None, send='dry', chat
     # 4 render + 5 check, at most MAX_FIXES fixes
     pngs, fixes, verdict = None, 0, None
     while True:
+        verdict = None
+        pngs = None
         defects = facts_guard(post_texts(design, fmt), c)
         if not defects:
             pngs, defects = render_picture(c, design, run, 'post') if fmt == 'picture' else render_carousel(c, design, run, out)
         source = 'mechanical checks'
         if pngs and not defects:
-            shots = phone(pngs, out)
-            verdict = aram_model.ask('You check a finished Instagram post exactly as its owner will see it on a phone. Be strict and concrete. The text is ' + lang + '.',
-                f'Brand: {c["b"]["name"]}. Format: {fmt}. The designer wanted this seen first: {json.dumps(design.get("decisions"), ensure_ascii=False)}.\n'
-                'The image(s) are the final export at phone size' + (' (first the cover, then all slides in one strip).' if len(pngs) > 1 else '.') + '\n'
-                'Check: can every Armenian word be read at this size; is any text cut or outside the picture; is the contrast of text on its ground enough; what does the eye meet first, and is that the intended thing.\n'
-                'Return {"ok": true|false, "first_seen": "...", "defects": [{"element": "headline|sub|photo crop|slide N ...", "problem": "...", "fix": "..."}]}. Only real defects that the owner would notice; none -> ok true.', shots, purpose='check', cwd=L)
-            defects = [] if verdict.get('ok') else verdict.get('defects', [])
-            source = 'phone-size look'
-        step('render+check', attempt=fixes + 1, rendered=bool(pngs), source=source, first_seen=(verdict or {}).get('first_seen'), defects=defects)
+            shots = quality_gate.phone_copies(pngs, out)
+            caption = design.get('caption') or (design.get('card_script', {}).get('captions', {}) or {}).get('instagram', '')
+            review_context = f'{brand_text(c)}\nTopic: {d.get("topic")}\nCaption: {caption}'
+            verdict = aram_model.ask('You are a fresh, strict art director reviewing final exports, not the designer.',
+                quality_gate.review_prompt(len(pngs), review_context, lang), pngs + shots, purpose='check', cwd=L)
+            defects = quality_gate.review_defects(verdict, len(pngs))
+            source = 'full-size and 320px quality gate'
+        step('render+check', attempt=fixes + 1, rendered=bool(pngs), source=source, first_seen=(verdict or {}).get('first_seen'), defects=defects, visual_review=verdict)
         if not defects or fixes == MAX_FIXES: break
         fixes += 1
         key = 'post' if fmt == 'picture' else 'card_script'
         fixed = aram_model.ask(system, f'{brand_text(c)}\n\n{chosen}\nFormat: {fmt}. Post language: {lang}.\nYour design:\n{json.dumps({key: design[key]}, ensure_ascii=False)}\n\n'
-            f'Defects found in the exported picture ({source}):\n{json.dumps(defects, ensure_ascii=False)}\n\nRefine ONLY the named elements (the skill\'s final step: refine, do not add). Return {{"{key}": ...}} in the same shape.',
+            f'Defects found in the exported picture ({source}):\n{json.dumps(defects, ensure_ascii=False)}\n\nResolve the named defects; redesign if concept or brand fails. Return {{"{key}": ...}} in the same shape.',
             (phone(pngs, out) if pngs else imgs), purpose='fix', cwd=L)
         design[key] = fixed.get(key, design[key]); pngs = None
 
