@@ -1,0 +1,13 @@
+<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&family=Train+One&display=swap"><style>@font-face{font-family:'bebas';src:url('bebas.ttf')}html,body{margin:0;background:#1b1b1b}main{zoom:1;display:grid;grid-template-columns:repeat(1,1080px);gap:0}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;box-sizing:border-box;font-family:'Noto Sans Armenian',system-ui,sans-serif}
+.p *{box-sizing:border-box;margin:0}.a{position:absolute}.il{position:absolute;display:block}
+.tag{position:absolute;left:72px;top:64px;font-size:30px;font-weight:700;letter-spacing:.04em}
+.pg{position:absolute;right:72px;top:64px;font-size:30px;font-weight:700}
+.cta{position:absolute;display:inline-block;padding:22px 44px 26px;border-radius:999px;font-size:38px;font-weight:800}
+.sw{position:absolute;right:72px;bottom:64px;font-size:34px;font-weight:800}.v2 h1{font-family:'bebas';font-weight:400;line-height:1.00;position:absolute;letter-spacing:.01em} .v2 .b{position:absolute;font-size:40px;font-weight:600;line-height:1.35}
+.v2 .num{font-family:'bebas';position:absolute;line-height:.8} .v2 img{position:absolute;object-fit:cover;display:block}</style><main><div class="p v2" style="background:#011A43;color:#FFFFFF"><img src="car-road.jpg" style="left:0;top:0;width:1080px;height:1350px;object-position:50% 62%"><div class="a" style="left:40px;top:40px;width:1000px;height:1270px;border:30px solid #F8670E"></div><div class="a" style="left:40px;top:900px;width:1000px;height:410px;background:#F8670E"></div><h1 data-r="988" style="left:92px;top:908px;font-size:190px;line-height:1.07;white-space:nowrap">ԱՄՆ աճուրդից</h1><div class="a" style="left:96px;top:1110px;width:888px;height:4px;background:#FFFFFF"></div><div class="b" style="left:96px;top:1134px;font-size:36px;width:880px">Copart և IAAI՝ մեկ կայքում<br>autolot.am</div></div></main><script>window.DUR=1;window.render=()=>{};
+function fitAll(){document.querySelectorAll('.p').forEach(function(p){var pr=p.getBoundingClientRect(),k=1080/pr.width;
+p.querySelectorAll('h1,.b,.num,.tab,.chip,.cta,.mono,.tag,.sw').forEach(function(el){if(el.dataset.bleed!==undefined)return;var lim=+(el.dataset.r||1024),fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+function right(){var r=document.createRange();r.selectNodeContents(el);return (r.getBoundingClientRect().right-pr.left)*k}
+while(right()>lim&&n<45){fs*=.965;el.style.fontSize=fs+'px';n++}if(n)el.dataset.fitted=n})})}
+document.fonts.ready.then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})))).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{fitAll();window.READY=true})</script></html>

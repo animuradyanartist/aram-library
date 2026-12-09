@@ -1,0 +1,13 @@
+<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700;800&family=Train+One&display=swap"><style>@font-face{font-family:'bahamas';src:url('bahamas.ttf')}@font-face{font-family:'bebas';src:url('bebas.ttf')}html,body{margin:0;background:#1b1b1b}main{zoom:1;display:grid;grid-template-columns:repeat(1,1080px);gap:0}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;box-sizing:border-box;font-family:'Noto Sans Armenian',system-ui,sans-serif}
+.p *{box-sizing:border-box;margin:0}.a{position:absolute}.il{position:absolute;display:block}
+.tag{position:absolute;left:72px;top:64px;font-size:30px;font-weight:700;letter-spacing:.04em}
+.pg{position:absolute;right:72px;top:64px;font-size:30px;font-weight:700}
+.cta{position:absolute;display:inline-block;padding:22px 44px 26px;border-radius:999px;font-size:38px;font-weight:800}
+.sw{position:absolute;right:72px;bottom:64px;font-size:34px;font-weight:800}.v1 h1{font-family:'bahamas';font-weight:400;line-height:1.10;position:absolute} .v1 .b{position:absolute;font-size:40px;font-weight:600;line-height:1.35}
+.v1 .num{font-family:'bebas';position:absolute;line-height:.8} .v1 img{position:absolute;object-fit:cover;display:block}</style><main><div class="p v1" style="background:#FBE9D5;color:#111111"><img src="car-keys.jpg" style="left:0;top:0;width:1080px;height:640px;border-radius:0 0 140px 140px;object-position:50% 42%"><div class="tag" style="top:700px">AUTOLOT.AM</div><h1 style="left:72px;top:760px;font-size:104px">Քո մեքենան</h1><div class="num" style="left:66px;top:940px;font-size:230px;color:#FE5417">ԱՄՆ-ԻՑ</div><div class="b" style="left:72px;bottom:72px">Copart և IAAI աճուրդներից</div></div></main><script>window.DUR=1;window.render=()=>{};
+function fitAll(){document.querySelectorAll('.p').forEach(function(p){var pr=p.getBoundingClientRect(),k=1080/pr.width;
+p.querySelectorAll('h1,.b,.num,.tab,.chip,.cta,.mono,.tag,.sw').forEach(function(el){if(el.dataset.bleed!==undefined)return;var lim=+(el.dataset.r||1024),fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+function right(){var r=document.createRange();r.selectNodeContents(el);return (r.getBoundingClientRect().right-pr.left)*k}
+while(right()>lim&&n<45){fs*=.965;el.style.fontSize=fs+'px';n++}if(n)el.dataset.fitted=n})})}
+document.fonts.ready.then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})))).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{fitAll();window.READY=true})</script></html>
