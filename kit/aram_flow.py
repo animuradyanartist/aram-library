@@ -245,7 +245,7 @@ def ask_plan(system, text, check, purpose, images=None):
     ans, probs = None, []
     for attempt in range(3):
         ans = aram_model.ask(system, text if attempt == 0 else text + '\n\nYOUR LAST ANSWER HAD THESE PROBLEMS, fix every one:\n- ' + '\n- '.join(probs) + '\n\nYour last answer:\n' + json.dumps(ans, ensure_ascii=False),
-                             images=images, purpose=purpose if attempt == 0 else purpose + '-fix', cwd=L)
+                             images=images or (), purpose=purpose if attempt == 0 else purpose + '-fix', cwd=L)
         probs = check(ans)
         if not probs: return ans, []
     return ans, probs

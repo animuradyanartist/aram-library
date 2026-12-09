@@ -18,7 +18,7 @@ class SpecialistQuality(unittest.TestCase):
     def test_text_only_calls_remain_supported(self):
         with patch.object(flow.aram_model, 'ask', return_value={'posts': []}) as ask:
             flow.ask_plan('system', 'plan', lambda a: [], 'plan')
-        self.assertIsNone(ask.call_args.kwargs['images'])
+        self.assertEqual(ask.call_args.kwargs['images'], ())
 
     def test_failed_review_with_no_defects_is_held(self):
         self.assertTrue(flow.review_defects({'ok': False, 'defects': []}))
