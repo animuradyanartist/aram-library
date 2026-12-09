@@ -13,3 +13,10 @@ Canvas 1080x1350, origin top-left, pixels. Keep text 76 px from the sides, below
 - `tone`: darkening (photo posts) in the brand's tone colour: `top` and `bot` are 0..0.8 gradients from the top and bottom edge, `mid` 0..0.3 over everything. Put tone only on the side where the text is.
 - `box`: [x, y, width] of the text block, left aligned; `size`: headline px, 56 to 84; `|` breaks the line. `ink`: text colour with strong contrast to what is behind it.
 - Optional: `"label"` (tiny line above the headline), `"foot": ["left", "right"]` (small bottom line), `"brand": false` to hide the brand name.
+
+## Independent typographic blocks (optional)
+Use `type_blocks` on photo or flat to replace the legacy stacked headline/label/sub. Keep the headline in `head` for metadata, and match it to the one head block. Example:
+```json
+{"t":"flat","head":"A meaningful headline","type_blocks":[{"role":"head","text":"A meaningful|headline","box":[76,260,900],"size":80,"ink":"#123456"},{"role":"sub","text":"One supporting line","box":[76,860,900],"size":40,"ink":"#123456"}]}
+```
+1–5 blocks, exactly one head. Roles: head/sub/label. Each has text, integer [x,y,width], size, optional hex ink and left/center/right alignment. Existing automatic text overlap/edge/headline-size checks still apply. Use only where the composition requires distinct placement; do not turn every post into multiple cards. Old posts remain unchanged.

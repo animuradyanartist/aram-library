@@ -28,6 +28,7 @@ L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
 import aram_model
 import new_post
+import quality_gate
 
 CONFIG = L + 'brands/flow.json'
 STATE_ROOT = L + 'brands/'          # tests point this at a temporary folder
@@ -508,21 +509,8 @@ def engine_texts(posts):
     out = []
     for p in posts:
         out += [str(p.get(k, '')) for k in ('head', 'sub', 'label', 'note', 'cta')] + [' '.join(r) for r in p.get('rings', [])] + [str(x) for x in p.get('foot', [])]
+        out += [str(q.get('text', '')) for q in p.get('type_blocks', [])]
     return [re.sub(r'[*|]', ' ', t) for t in out if t]
-
-
-def review_defects(review):
-    """Accept an explicit pass only when the reviewer reports no defects."""
-    if not isinstance(review, dict):
-        return [{'element': 'review', 'problem': 'Invalid visual review; inspect the images again.'}]
-    defects = review.get('defects')
-    if not isinstance(defects, list):
-        return [{'element': 'review', 'problem': 'Visual review must include a defects list.'}]
-    if defects:
-        return defects
-    if review.get('ok') is not True:
-        return [{'element': 'review', 'problem': 'Reviewer did not pass the image. Supply a concrete defect and fix.'}]
-    return []
 
 
 def build_post(brand, week, pid, cfg=None):
@@ -537,7 +525,7 @@ def build_post(brand, week, pid, cfg=None):
         brief = json.load(open(wdir(brand, week) + br['file'], encoding='utf-8')); ctx = new_post.context(brand)
         skills = new_post.catalog('carousel' if brief['format'] == 'carousel' else 'picture')
         system = ('You are Aram\'s ART DIRECTOR AND DESIGNER.\n' + RULES + '\n\n' + read(L + 'skills/aram-art-director/SKILL.md', 20000) + '\n\n'
-                  + new_post.skills_prompt(skills) + '\n\n' + read(L + 'skills/aram-posts/adapters/engine-post.md'))
+                  + new_post.skills_prompt(skills) + '\n\n' + read(L + 'skills/aram-posts/adapters/engine-post.md') + '\n\n' + quality_gate.DESIGN_RULES)
         look = read(L + ctx['b'].get('skill', ''), 9000)
         text = (f'BRAND LOOK, VERDICTS, FACTS:\n{look}\n\nbrand.json: {json.dumps(ctx["b"], ensure_ascii=False)}\n\nTHE APPROVED BRIEF (keep its facts and promise):\n{json.dumps(brief, ensure_ascii=False)}\n\n'
                 'Compare three distinct compositions internally, select one against the approved brief and brand references, and record the alternatives and selection reason in decisions.\n'
@@ -556,6 +544,8 @@ def build_post(brand, week, pid, cfg=None):
             if used - set(ctx['photo_ids']): defects.append({'element': 'photo', 'problem': f'not the brand\'s own photos: {sorted(used - set(ctx["photo_ids"]))}'})
             if brief.get('needs_picture') and photo and photo not in used: defects.append({'element': 'photo', 'problem': f'the brief names {photo}, the design does not use it'})
             pngs, smalls, ran = [], [], ['facts guard (numbers, prices, «ԵՒ»)', 'own-photo check']
+            verdict = None
+            if not posts: defects.append({'element': 'engine', 'problem': 'No post objects returned'})
             if not defects and posts:
                 wf = L + f'brands/{brand}/weeks/{name}.json'
                 json.dump({'week': f'{brand} flow {week} {pid} (plan v{br["plan_v"]}, brief {br["rev"]})', 'posts': posts}, open(wf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -564,23 +554,21 @@ def build_post(brand, week, pid, cfg=None):
                 pngs = [K + f'posts/{p["name"]}.png' for p in posts if os.path.exists(K + f'posts/{p["name"]}.png')]
                 smalls = [phone_copy(x) for x in pngs]   # 320 px WIDE (the engine's small/ copy is 320 px tall)
                 ran.append('kit/make.py automatic checks: ' + next((l for l in r.stdout.splitlines() if l.startswith('CHECKS')), 'no result: ' + (r.stdout + r.stderr)[-200:]))
-                if r.returncode != 0:
+                if r.returncode != 0 or not any(l.startswith('CHECKS OK:') for l in r.stdout.splitlines()):
                     defects.append({'element': 'engine', 'problem': 'Renderer failed: ' + (r.stdout + r.stderr)[-400:]})
                 if len(pngs) != len(posts): defects.append({'element': 'engine', 'problem': (r.stdout + r.stderr)[-400:]})
                 defects += [{'element': 'text', 'problem': l.strip()} for l in r.stdout.splitlines() if '<--' in l]
             if pngs and not defects:
-                v = aram_model.ask('You check a finished Instagram post exactly as its owner will see it. The text is Armenian. Be strict.',
-                    f'Brief: {json.dumps({k: brief.get(k) for k in ("first_glance", "action", "on_picture", "slides", "check_for_art_director")}, ensure_ascii=False)}\n'
-                    'The images: each picture at full size (1080x1350) and at 320 px wide. Check: Armenian correct and readable at 320 px, no cut headline, the main part of the photo visible, '
-                    'contrast, free space, balance, the idea clear on a phone, every point of check_for_art_director. Judge whether the main visual communicates the promise and whether the composition expresses the recorded brand look. Give concrete visible evidence for each failure.\n'
-                    'Return {"ok": true|false, "first_seen", "seen_at": ["full", "320"], "defects": [{"element", "problem", "fix"}]}.', pngs + smalls, purpose='check', cwd=L)
-                ran.append(f'look at full size and 320 px ({aram_model.backend()}): ' + ('ok' if v.get('ok') else 'defects'))
-                defects = review_defects(v)
-            steps.append({'attempt': fixes + 1, 'week_file': f'brands/{brand}/weeks/{name}.json', 'checks_ran': ran, 'defects': defects})
+                review_context = json.dumps({'brand': ctx['b'], 'facts_and_look': look, 'approved_brief': brief, 'caption': design.get('caption') or brief.get('caption', '')}, ensure_ascii=False)
+                verdict = aram_model.ask('You are a fresh, strict art director reviewing final exports, not the designer.',
+                    quality_gate.review_prompt(len(pngs), review_context, ctx['b'].get('lang', 'hy')), pngs + smalls, purpose='check', cwd=L)
+                defects = quality_gate.review_defects(verdict, len(pngs))
+                ran.append(f'quality gate full size + 320px ({aram_model.backend()}): ' + ('failed' if defects else 'passed'))
+            steps.append({'attempt': fixes + 1, 'week_file': f'brands/{brand}/weeks/{name}.json', 'checks_ran': ran, 'defects': defects, 'visual_review': verdict})
             if not defects or fixes == MAX_FIXES: break
             fixes += 1
             fixed = aram_model.ask(system, text + f'\n\nYour design:\n{json.dumps({"posts": posts}, ensure_ascii=False)}\n\nDefects found in the exported picture:\n{json.dumps(defects, ensure_ascii=False)}\n\n'
-                                   'Refine ONLY the named elements. Return {"posts": [...]}.', pngs + smalls or imgs, purpose='fix', cwd=L)
+                                   'Resolve the named defects; redesign the composition if concept or brand fails. Return {"posts": [...]}.', pngs + smalls or imgs, purpose='fix', cwd=L)
             design['posts'] = fixed.get('posts', posts)
         ok = bool(pngs) and not defects
         pkg = wdir(brand, week) + f'package/{pid}-{br["rev"]}/'; os.makedirs(pkg, exist_ok=True)
