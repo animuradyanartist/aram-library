@@ -1,0 +1,13 @@
+{"_note": "Written by the session's own model on 9 Dec 2026 acting as the WEEKLY PLANNER for the brand's reply «երկրորդ պոստի թեման փոխեք» (no model credentials on this Mac).",
+ "replan": [{"post": {"day": "2026-12-17", "format": "carousel",
+   "audience": "people who like the studio but cannot come to Tsarav Aghbyur (another district or city, small children at home, a busy day)",
+   "goal": "make the online classes known; messages asking for the details",
+   "idea": "Ket-ի դասերը կան նաև առցանց։ Եթե չես կարող գալ դահլիճ, կարող ես պարապել տանից։",
+   "question": "Կարո՞ղ եմ պարապել Ket-ի հետ, եթե չեմ կարող գալ դահլիճ",
+   "promise": "Ket-ը դասեր է անցկացնում նաև առցանց",
+   "angle": "remove an obstacle", "topic": "online classes",
+   "headline_draft": "Չե՞ս կարող գալ դահլիճ",
+   "materials": [{"kind": "photo", "need": "a real online class (a screen, a student at home): none exists, so the cover is type on the flat brand colour", "have": null}, {"kind": "fact", "need": "bio: online classes", "have": "skills/ket-yoga/SKILL.md"}],
+   "unconfirmed": [{"what": "Առցանց դասերի օրերն ու ժամերը և որ հարթակով են անցնում", "why": "not on the page; the post does not state them, it asks to write for the details"}],
+   "differs_from": [{"earlier": "built 2-carousel-3 «Ընտրիր քո ձևաչափը» (rings: group, private, online)", "how": "the same fact (online classes exist) answering a NEW question: what if I cannot come? That slide listed formats; this carousel solves one obstacle"},
+                    {"earlier": "v1 p2 «Հինգ ուղղություն մեկ դահլիճում», replaced by the brand", "how": "a way to attend, not styles of practice: a new topic as the brand asked"}]}}]}

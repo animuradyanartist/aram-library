@@ -271,7 +271,8 @@ def date_hy(day):
 def plan_message(st, v, name):
     """The short version the brand reads: day, format, headline, the idea, what must be confirmed."""
     ver = version(st, v); mon = dt.date.fromisoformat(st['week']); sun = mon + dt.timedelta(6)
-    t = f'Բարև ձեզ։ Ահա {name}-ի Instagram-ի պլանը {mon.day}–{sun.day} {MONTHS_HY[sun.month - 1]}-ի համար՝ {len(ver["posts"])} փոստ (տարբերակ {v})։\n'
+    span = f'{mon.day}–{sun.day} {MONTHS_HY[sun.month - 1]}' if mon.month == sun.month else f'{mon.day} {MONTHS_HY[mon.month - 1]} – {sun.day} {MONTHS_HY[sun.month - 1]}'
+    t = f'Բարև ձեզ։ Ահա {name}-ի Instagram-ի պլանը {span} համար՝ {len(ver["posts"])} փոստ (տարբերակ {v})։\n'
     if ver.get('parent'): t += f'Փոխված է՝ {", ".join(x["id"][1:] + "-րդ" for x in ver["posts"] if x["rev"] not in {p["rev"] for p in version(st, ver["parent"])["posts"]})} փոստը։ Մնացածը նույնն է։\n'
     for p in ver['posts']:
         t += f'\n{p["id"][1:]} · {date_hy(p["day"])} · {FORMAT_HY[p["format"]]}\n«{p["headline_draft"]}»\n{p["idea"]}\n'
@@ -286,7 +287,7 @@ def plan_message(st, v, name):
 
 def notes(st):
     """Aram's internal notes: how each proposal differs from earlier ones, and every change."""
-    t = f'# Aram internal notes: {st["brand"]}, week {st["week"]}\n\nApproved version: {st.get("approved") or "none yet"}. Model: {st.get("model")}.\n'
+    t = f'# Aram internal notes: {st["brand"]}, week {st["week"]}\n\nApproved version: {st.get("approved") or "none yet"}. Model of the first plan: {st.get("model")} (every later step: its own entry in state.json log, briefs, builds).\n'
     for ver in st['versions']:
         t += f'\n## Version {ver["v"]} ({ver["made_by"]}, {ver["status"]})' + (f' from v{ver["parent"]}: {ver.get("reason")}' if ver.get('parent') else '') + '\n'
         if ver.get('problems_left'): t += f'\nPROBLEMS LEFT (not sent): {ver["problems_left"]}\n'
@@ -487,7 +488,7 @@ def make_briefs(brand, week, cfg=None):
             rel = f'briefs/{pid}-plan-v{v}-{post["rev"]}.json'
             doc = dict(b, brand=brand, week=week, plan_version=v, post_id=pid, post_rev=post['rev'], post=post, problems_left=probs, made=now_iso())
             json.dump(doc, open(wdir(brand, week) + rel, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-            st['briefs'][pid] = {'rev': post['rev'], 'plan_v': v, 'file': rel, 'status': 'held' if probs else 'ready', 'problems_left': probs}
+            st['briefs'][pid] = {'rev': post['rev'], 'plan_v': v, 'file': rel, 'model': ANSWERS or aram_model.backend(), 'status': 'held' if probs else 'ready', 'problems_left': probs}
             log(st, 'brief', post=pid, plan_v=v, rev=post['rev'], file=rel)
             out.append({'post': pid, 'result': 'brief held: ' + '; '.join(probs) if probs else 'brief ready', 'file': rel})
         save(st)
@@ -495,6 +496,13 @@ def make_briefs(brand, week, cfg=None):
 
 
 # ---------------------------------------------------------------- ART DIRECTOR
+
+def phone_copy(png):
+    """The picture as a phone shows it: 320 px wide."""
+    from PIL import Image
+    im = Image.open(png).convert('RGB'); dst = png[:-4] + '-320w.png'
+    im.resize((320, round(320 * im.height / im.width)), Image.LANCZOS).save(dst); return dst
+
 
 def engine_texts(posts):
     out = []
@@ -539,7 +547,7 @@ def build_post(brand, week, pid, cfg=None):
                 r = subprocess.run([PY, L + 'kit/make.py', brand, name, '--again'], capture_output=True, text=True, env=dict(os.environ, ARAM_PNG='1'))
                 K = L + f'brands/{brand}/kit-{name}/'
                 pngs = [K + f'posts/{p["name"]}.png' for p in posts if os.path.exists(K + f'posts/{p["name"]}.png')]
-                smalls = [K + f'small/{p["name"]}.jpg' for p in posts]
+                smalls = [phone_copy(x) for x in pngs]   # 320 px WIDE (the engine's small/ copy is 320 px tall)
                 ran.append('kit/make.py automatic checks: ' + next((l for l in r.stdout.splitlines() if l.startswith('CHECKS')), 'no result: ' + (r.stdout + r.stderr)[-200:]))
                 if len(pngs) != len(posts): defects.append({'element': 'engine', 'problem': (r.stdout + r.stderr)[-400:]})
                 defects += [{'element': 'text', 'problem': l.strip()} for l in r.stdout.splitlines() if '<--' in l]
@@ -562,11 +570,11 @@ def build_post(brand, week, pid, cfg=None):
         files = []
         for p in pngs: shutil.copy(p, pkg + os.path.basename(p)); files.append(os.path.relpath(pkg + os.path.basename(p), L))
         for s in smalls:
-            if os.path.exists(s): shutil.copy(s, pkg + '320-' + os.path.basename(s))
+            if os.path.exists(s): shutil.copy(s, pkg + os.path.basename(s))
         caption = design.get('caption') or brief.get('caption', '')
         open(pkg + 'caption.txt', 'w', encoding='utf-8').write(caption)
         json.dump(design, open(pkg + 'design.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        st['builds'][pid] = {'rev': br['rev'], 'plan_v': br['plan_v'], 'brief': br['file'], 'week_file': f'brands/{brand}/weeks/{name}.json', 'editable_source': f'brands/{brand}/kit-{name}/index.html',
+        st['builds'][pid] = {'rev': br['rev'], 'plan_v': br['plan_v'], 'model': ANSWERS or aram_model.backend(), 'brief': br['file'], 'week_file': f'brands/{brand}/weeks/{name}.json', 'editable_source': f'brands/{brand}/kit-{name}/index.html',
                              'files': files, 'caption': caption, 'fixes': fixes, 'steps': steps, 'own_wording': design.get('own_wording'),
                              'status': 'ready for publish approval' if ok else 'held: defects left after the allowed fixes', 'defects_left': [] if ok else defects}
         if ok:

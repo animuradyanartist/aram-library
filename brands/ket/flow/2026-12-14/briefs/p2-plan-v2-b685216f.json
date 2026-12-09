@@ -1,0 +1,97 @@
+{
+ "status": "ready",
+ "format": "carousel",
+ "needs_picture": false,
+ "first_glance": "a question to someone who cannot come: «Չե՞ս կարող գալ դահլիճ»",
+ "action": "write to the studio for the days and the platform of online classes",
+ "photo": null,
+ "type_solution": "no photo of an online class exists, and a studio photo must not pretend to be a home: three type slides on Ket's flat brick red and cream, the rings of the brand as the one graphic device on slide 2",
+ "slides": [
+  {
+   "role": "cover: the obstacle as a question",
+   "headline": "Չե՞ս կարող|*գալ դահլիճ*",
+   "sub": null,
+   "photo": null
+  },
+  {
+   "role": "the answer: the fact from the bio",
+   "headline": "Դասերը կան|նաև *առցանց*",
+   "sub": null,
+   "photo": null
+  },
+  {
+   "role": "the action",
+   "headline": "Գրիր մեզ՝|*մանրամասների համար*",
+   "sub": null,
+   "photo": null
+  }
+ ],
+ "caption": "Չե՞ս կարող գալ Ծարավ Աղբյուր. Ket-ի դասերը կան նաև առցանց։ Օրերի և ժամերի մասին գրիր մեզ ուղիղ նամակով կամ զանգիր՝ +374 93 228732։",
+ "main_visual": "the headline itself on the flat field",
+ "headline_place": "centred, upper third, Ket's serif with one slanted part",
+ "empty_space": "the lower half of slides 1 and 3",
+ "reading_order": [
+  "cover question",
+  "slide 2 answer",
+  "slide 3 action",
+  "phone in the footer"
+ ],
+ "missing_shot": "a real online class (a teacher on screen, or a student at home on a call) would make a stronger cover; ask the studio",
+ "check_for_art_director": [
+  "no days, hours or platform anywhere (unconfirmed)",
+  "«՞» clear in «Չե՞ս»",
+  "the three slides read as one series"
+ ],
+ "own_wording": [
+  "all three headlines"
+ ],
+ "brand": "ket",
+ "week": "2026-12-14",
+ "plan_version": 2,
+ "post_id": "p2",
+ "post_rev": "b685216f",
+ "post": {
+  "day": "2026-12-17",
+  "format": "carousel",
+  "audience": "people who like the studio but cannot come to Tsarav Aghbyur (another district or city, small children at home, a busy day)",
+  "goal": "make the online classes known; messages asking for the details",
+  "idea": "Ket-ի դասերը կան նաև առցանց։ Եթե չես կարող գալ դահլիճ, կարող ես պարապել տանից։",
+  "question": "Կարո՞ղ եմ պարապել Ket-ի հետ, եթե չեմ կարող գալ դահլիճ",
+  "promise": "Ket-ը դասեր է անցկացնում նաև առցանց",
+  "angle": "remove an obstacle",
+  "topic": "online classes",
+  "headline_draft": "Չե՞ս կարող գալ դահլիճ",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "a real online class (a screen, a student at home): none exists, so the cover is type on the flat brand colour",
+    "have": null
+   },
+   {
+    "kind": "fact",
+    "need": "bio: online classes",
+    "have": "skills/ket-yoga/SKILL.md"
+   }
+  ],
+  "unconfirmed": [
+   {
+    "what": "Առցանց դասերի օրերն ու ժամերը և որ հարթակով են անցնում",
+    "why": "not on the page; the post does not state them, it asks to write for the details"
+   }
+  ],
+  "differs_from": [
+   {
+    "earlier": "built 2-carousel-3 «Ընտրիր քո ձևաչափը» (rings: group, private, online)",
+    "how": "the same fact (online classes exist) answering a NEW question: what if I cannot come? That slide listed formats; this carousel solves one obstacle"
+   },
+   {
+    "earlier": "v1 p2 «Հինգ ուղղություն մեկ դահլիճում», replaced by the brand",
+    "how": "a way to attend, not styles of practice: a new topic as the brand asked"
+   }
+  ],
+  "id": "p2",
+  "rev": "b685216f"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T12:56:58+00:00"
+}

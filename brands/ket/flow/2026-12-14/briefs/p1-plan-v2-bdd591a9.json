@@ -1,0 +1,92 @@
+{
+ "status": "ready",
+ "format": "picture",
+ "needs_picture": true,
+ "first_glance": "a student holding a blue block behind her back, and the question «what are these for?»",
+ "action": "ask a question in the comments or by message; remember that props are normal here",
+ "photo": {
+  "id": "k02",
+  "shows": "a woman in a black top in profile, right arm raised, holding a blue yoga block behind her back with both hands; a second student kneels behind on the right; plant shelf top left; white wall; wooden floor",
+  "calm_zone": "the white wall and shelf area at the top (above her head) is the only calm part; her head starts about 28% down",
+  "crop": "full width, cut from the top (pos 50% 100%) so the block and both hands stay whole"
+ },
+ "type_solution": null,
+ "on_picture": {
+  "headline": "Բլոկ, աթոռ, պարան։|*Ինչի՞ համար են*",
+  "sub": null,
+  "label": null,
+  "note": "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ՅՈԳԱ"
+ },
+ "caption": "Մեր դահլիճում կտեսնեք բլոկներ, աթոռներ և պարաններ։ Դրանք այստեղ պատահական չեն. Այենգարի մոտեցմամբ յոգայում պարագաներն օգնում են դիրքը պահել ճշգրիտ և հանգիստ։\n\nՀարց ունե՞ս պարագաների մասին. գրիր մեկնաբանությունում կամ ուղիղ նամակով։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "main_visual": "the blue block in her hands: the only strong colour in the photo",
+ "headline_place": "top centre, on the warm brown edge tone, ending above her hair",
+ "empty_space": "her face and profile, the block and both hands stay free of text",
+ "reading_order": [
+  "headline (question)",
+  "the blue block",
+  "the small line «ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ՅՈԳԱ»",
+  "address and phone"
+ ],
+ "missing_shot": "none for this post; a chair and a rope are named but only the block is shown (k02 is the one sharp photo of a prop in use)",
+ "check_for_art_director": [
+  "the block and both hands whole, not cut",
+  "no text over her face or hair",
+  "«՞» in «Ինչի՞» clear at 320 px",
+  "the headline is the first thing read, the block the second",
+  "the ⚠ sentence about props stays in the caption only, marked unconfirmed in the plan"
+ ],
+ "own_wording": [
+  "Բլոկ, աթոռ, պարան։ Ինչի՞ համար են",
+  "the caption's second sentence (unconfirmed in plan v2)",
+  "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ՅՈԳԱ (from the bio, Armenian wording mine)"
+ ],
+ "brand": "ket",
+ "week": "2026-12-14",
+ "plan_version": 2,
+ "post_id": "p1",
+ "post_rev": "bdd591a9",
+ "post": {
+  "day": "2026-12-15",
+  "format": "picture",
+  "audience": "people who follow the page but have not come to a class yet; in the studio's photos they see blocks, chairs and ropes and do not know why",
+  "goal": "make the studio's method (Iyengar-inspired: work with props) understood, so a first class feels less strange; questions in comments or messages",
+  "idea": "Բլոկը, աթոռը և պարանները մեր դահլիճում պատահական չեն. դրանք օգնում են դիրքը պահել ճշգրիտ և հանգիստ։",
+  "question": "Ինչի՞ համար են բլոկը, աթոռը և պարանները",
+  "promise": "Պարագաներն օգնում են դիրքը պահել ճշգրիտ և հանգիստ",
+  "angle": "explain a thing people see",
+  "topic": "props and the method",
+  "headline_draft": "Բլոկ, աթոռ, պարան։ Ինչի՞ համար են",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "a student working with a prop, sharp",
+    "have": "k02"
+   },
+   {
+    "kind": "fact",
+    "need": "bio: Iyengar-inspired yoga",
+    "have": "skills/ket-yoga/SKILL.md"
+   }
+  ],
+  "unconfirmed": [
+   {
+    "what": "Նախադասությունը՝ «պարագաներն օգնում են դիրքը պահել ճշգրիտ և հանգիստ». ձեր ուսուցիչներն այդպե՞ս են բացատրում",
+    "why": "my wording about the method, not the studio's"
+   }
+  ],
+  "differs_from": [
+   {
+    "earlier": "ket-yoga-plan.md post 2 / built 2-carousel-2 «Այստեղ չկա «կատարյալ» մարմնի չափանիշ»",
+    "how": "that promised acceptance of every body; this answers a concrete question about the objects in the room and promises precision and calm in a pose"
+   },
+   {
+    "earlier": "ket-yoga-plan.md post 1, Gayane's stretching (k08)",
+    "how": "that invited to one class at one hour; this names no class and no hour, and uses k02, not k08"
+   }
+  ],
+  "id": "p1",
+  "rev": "bdd591a9"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T12:56:58+00:00"
+}

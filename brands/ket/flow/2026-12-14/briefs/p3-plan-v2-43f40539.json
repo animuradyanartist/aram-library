@@ -1,0 +1,68 @@
+{
+ "status": "ready",
+ "format": "simple",
+ "needs_picture": false,
+ "first_glance": "one question to the follower",
+ "action": "answer in the comments",
+ "photo": null,
+ "type_solution": "the brand's flat brick red, cream serif headline centred, one slanted word, the small line under it",
+ "on_picture": {
+  "headline": "Ո՞ր դիրքն է|քեզ համար|*ամենադժվարը*",
+  "sub": null,
+  "label": null,
+  "note": "ԳՐԻՐ ՄԵԿՆԱԲԱՆՈՒԹՅՈՒՆՈՒՄ"
+ },
+ "caption": "Մեկ հարց քեզ՝ ո՞ր դիրքն է քեզ համար ամենադժվարը։ Գրիր մեկնաբանություններում։",
+ "main_visual": "the question",
+ "headline_place": "centred in the upper half",
+ "empty_space": "everything around the question",
+ "reading_order": [
+  "question",
+  "small line",
+  "address and phone"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "«՞» on «Ո՞ր» clear",
+  "no fact about the studio"
+ ],
+ "own_wording": [
+  "the question",
+  "ԳՐԻՐ ՄԵԿՆԱԲԱՆՈՒԹՅՈՒՆՈՒՄ"
+ ],
+ "brand": "ket",
+ "week": "2026-12-14",
+ "plan_version": 2,
+ "post_id": "p3",
+ "post_rev": "43f40539",
+ "post": {
+  "day": "2026-12-19",
+  "format": "simple",
+  "audience": "current students and followers",
+  "goal": "comments: the page has 80 comments on 68 posts, and the teachers' post alone drew 21; a direct question invites them",
+  "idea": "Մեկ հարց հետևորդներին՝ ո՞ր դիրքն է քեզ համար ամենադժվարը։ Պատասխանները՝ մեկնաբանություններում։",
+  "question": "Ո՞ր դիրքն է քեզ համար ամենադժվարը",
+  "promise": "Կիսվիր քո ամենադժվար դիրքով մեկնաբանություններում",
+  "angle": "question to the audience",
+  "topic": "the follower's own practice",
+  "headline_draft": "Ո՞ր դիրքն է քեզ համար ամենադժվարը",
+  "materials": [
+   {
+    "kind": "text",
+    "need": "one sentence on the flat brand red",
+    "have": null
+   }
+  ],
+  "unconfirmed": [],
+  "differs_from": [
+   {
+    "earlier": "every earlier idea (ket-yoga-plan.md posts 1–3, built week 7–13 Dec)",
+    "how": "none of them asked the audience anything; this one only asks, it states no fact about the studio"
+   }
+  ],
+  "id": "p3",
+  "rev": "43f40539"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T12:56:58+00:00"
+}

@@ -62,3 +62,13 @@ Aram chooses what the owner did not (format, topic, photo), designs with the ski
 - Research and Pinterest references need a real browser (the owner's Chrome). Without one, work only from what is already saved here.
 - `fonts/coronet.ttf` (ArmCoronet) has an unknown licence: samples only until cleared.
 - Client photos and research here are private. Do not make this repo public.
+
+## The weekly flow: planner → architect → art director (9 Dec 2026)
+```bash
+python3 kit/aram_flow.py run-sunday [--now 2026-12-13T10:05]    # every enrolled brand (brands/flow.json), Sunday from its hour, its timezone; safe to repeat
+python3 kit/aram_flow.py update update.json                     # the brand's reply: approve / change / replace one post / a text reply, with the plan version it answers
+python3 kit/aram_flow.py briefs <brand> <week>                  # architect: one brief per post of the APPROVED version
+python3 kit/aram_flow.py build <brand> <week> <post>            # art director: design, kit/make.py, full size + 320 px look, fix, package
+python3 kit/aram_flow.py show <brand> <week>                    # the chain: brand → week → approved version → post → brief → final picture
+```
+Skills: `skills/aram-planner/`, `skills/aram-architect/`, `skills/aram-art-director/`. State per brand and week in `brands/<brand>/flow/<week>/` (state.json, notes.md, briefs/, package/, outbox.json). All messages go to the dry outbox; no scheduler, bot or publishing is connected. First real run: `brands/ket/flow/2026-12-14/ACCEPTANCE.md`. Tests: `python3 -m unittest discover tests`.

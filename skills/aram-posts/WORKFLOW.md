@@ -73,3 +73,6 @@ The simple post: the brand's flat colour, its headline font, its one graphic dev
 | A drawing made by an edge filter, three times | drawings of a render are drawn by hand (`inset.draw`) |
 | Four judge rounds on three slides | B9: one round |
 | A delivered folder overwritten | B13: new week name |
+
+## Part D. The weekly flow in code (9 Dec 2026)
+Parts A2, B and C split into three specialists, each with its own skill: `skills/aram-planner/` (Sunday plan, new in meaning, the brand's approval), `skills/aram-architect/` (one brief per approved post), `skills/aram-art-director/` (build, look at full size and 320 px, fix, package). `kit/aram_flow.py` runs the chain and keeps every step in `brands/<brand>/flow/<week>/`. Approving the week's plan and approving one finished post for publishing are two separate actions.

@@ -1,0 +1,5 @@
+{"ok": false, "first_seen": "the headline, then the blue block", "seen_at": ["full 1080x1350 PNG", "320 px wide copy (made by hand: the engine's small/ copy is 320 px tall)"],
+ "_by": "the session's own model, after opening brands/ket/kit-flow-2026-12-14-p1-bdd591a9/posts/p1.png and a 320 px wide copy",
+ "defects": [
+  {"element": "headline line 2", "problem": "«՞» in the slanted «Ինչի՞» renders large and low, detached from the word; at 320 px it reads like a stray mark between «Ինչի» and «համար»", "fix": "slant line 1 (the names of the props) and keep the question upright, as in Ket's accepted «Առաջին անգա՞մ»"},
+  {"element": "top tone", "problem": "the wall behind the headline is bright: cream on light brown is weaker than Ket's other posts, and line 2 crosses the raised arm", "fix": "stronger top tone (0.82) reaching a little lower (46%) so the arm under line 2 goes quiet"}]}

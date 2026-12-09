@@ -1,0 +1,9 @@
+{
+ "system": "You check a finished Instagram post exactly as its owner will see it. The text is Armenian. Be strict.",
+ "text": "Brief: {\"first_glance\": \"a student holding a blue block behind her back, and the question «what are these for?»\", \"action\": \"ask a question in the comments or by message; remember that props are normal here\", \"on_picture\": {\"headline\": \"Բլոկ, աթոռ, պարան։|*Ինչի՞ համար են*\", \"sub\": null, \"label\": null, \"note\": \"ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ՅՈԳԱ\"}, \"slides\": null, \"check_for_art_director\": [\"the block and both hands whole, not cut\", \"no text over her face or hair\", \"«՞» in «Ինչի՞» clear at 320 px\", \"the headline is the first thing read, the block the second\", \"the ⚠ sentence about props stays in the caption only, marked unconfirmed in the plan\"]}\nThe images: each picture at full size (1080x1350) and at 320 px wide. Check: Armenian correct and readable at 320 px, no cut headline, the main part of the photo visible, contrast, free space, balance, the idea clear on a phone, every point of check_for_art_director.\nReturn {\"ok\": true|false, \"first_seen\", \"seen_at\": [\"full\", \"320\"], \"defects\": [{\"element\", \"problem\", \"fix\"}]}.\n\nAnswer with ONE JSON object and nothing else.",
+ "images": [
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/ket/kit-flow-2026-12-14-p1-bdd591a9/posts/p1.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/ket/kit-flow-2026-12-14-p1-bdd591a9/small/p1.jpg"
+ ],
+ "write_answer_to": "/Users/animuradyan/project/Zarg-video/aram-library/brands/ket/flow/2026-12-14/authored/handoff-p1/ans-04-check.json"
+}

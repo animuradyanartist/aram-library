@@ -1,0 +1,33 @@
+{
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "k02",
+   "pos": "50% 100%",
+   "tone": {
+    "top": 0.82,
+    "th": 46,
+    "bot": 0.72,
+    "bh": 28,
+    "mid": 0.06
+   },
+   "y": 148,
+   "size": 76,
+   "head": "*Բլոկ, աթոռ, պարան։*|Ինչի՞ համար են",
+   "note": "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ՅՈԳԱ"
+  }
+ ],
+ "caption": "Մեր դահլիճում կտեսնեք բլոկներ, աթոռներ և պարաններ։ Դրանք այստեղ պատահական չեն. Այենգարի մոտեցմամբ յոգայում պարագաներն օգնում են դիրքը պահել ճշգրիտ և հանգիստ։\n\nՀարց ունե՞ս պարագաների մասին. գրիր մեկնաբանությունում կամ ուղիղ նամակով։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "own_wording": [
+  "Բլոկ, աթոռ, պարան։ Ինչի՞ համար են",
+  "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ՅՈԳԱ",
+  "caption sentences 2 and 3"
+ ],
+ "decisions": {
+  "accent": "the blue block, the only strong colour",
+  "composition": "Ket's centred serif at the top on the warm edge tone, the student below, small line and footer at the bottom",
+  "crop": "50% 100%: the top shelf is cut, block and hands whole",
+  "text_place": "top centre above her hair; note at 1150 on the bottom tone"
+ }
+}

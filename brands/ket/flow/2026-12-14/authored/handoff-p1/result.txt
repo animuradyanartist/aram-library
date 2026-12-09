@@ -1,0 +1,13 @@
+{
+ "post": "p1",
+ "result": "ready for publish approval",
+ "files": [
+  "brands/ket/flow/2026-12-14/package/p1-bdd591a9/p1.png"
+ ],
+ "checks": [
+  "facts guard (numbers, prices, «ԵՒ»)",
+  "own-photo check",
+  "kit/make.py automatic checks: CHECKS OK: 5 text boxes, 1 pictures",
+  "look at full size and 320 px (handoff): ok"
+ ]
+}
