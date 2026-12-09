@@ -1,0 +1,27 @@
+{
+ "name": "RS WEDDING DESIGN",
+ "flat": "#F4F4F2",
+ "ink": "#6A5A50",
+ "tone": "255,255,255",
+ "foot": [
+  "",
+  ""
+ ],
+ "photos": "photos/rs-wedding/own",
+ "refs": "brands/rs-wedding/refs/deep",
+ "skill": "skills/rs-wedding/SKILL.md",
+ "look": "white cloth, fine line",
+ "head_font": "serif-caps",
+ "head_weight": 300,
+ "head_lh": 1.32,
+ "head_track": ".09em",
+ "align": "left",
+ "name_style": "toprow",
+ "head_px": [
+  40,
+  66
+ ],
+ "foot_px": 26,
+ "head_accent": "#C98F86",
+ "top_px": 24
+}

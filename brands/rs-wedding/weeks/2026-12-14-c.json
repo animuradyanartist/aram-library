@@ -1,0 +1,180 @@
+{
+ "week": "14–18 Dec 2026, version c after the second judging round.",
+ "posts": [
+  {
+   "name": "1-picture-bride-room",
+   "t": "flat",
+   "ink": "#4A3B33",
+   "inset": {
+    "photo": "rs065",
+    "box": [
+     460,
+     0,
+     620,
+     1040
+    ],
+    "pos": "50% 30%",
+    "marks": false
+   },
+   "box": [
+    76,
+    1110,
+    928
+   ],
+   "size": 56,
+   "head": "ԵԿԱՆՔ ՀԱՐՍԻՆ ՏԱՆԵԼՈՒ",
+   "sub": "Հարսի սենյակի ձևավորում",
+   "sub_size": 32,
+   "drape": {
+    "d": "M-10 150 C 120 330, 330 340, 460 250",
+    "ink": "#C98F86"
+   },
+   "plan": "Mon 14 Dec, picture: «Եկանք հարսին տանելու», the bride in her decorated room",
+   "own": "«Հարսի սենյակի ձևավորում» (from the highlight name «Հարսի սենյակ»)"
+  },
+  {
+   "name": "2-carousel-1",
+   "t": "photo",
+   "photo": "rs138",
+   "pos": "50% 46%",
+   "tone": {
+    "top": 0,
+    "bot": 0,
+    "mid": 0.12
+   },
+   "panels": [
+    [
+     0,
+     960,
+     700,
+     390,
+     "#F4F4F2"
+    ]
+   ],
+   "ink": "#4A3B33",
+   "chrome_ink": "#3A2D27",
+   "count": "01/03",
+   "box": [
+    76,
+    1006,
+    600
+   ],
+   "size": 46,
+   "head": "Ի՞ՆՉ ԵՆՔ ԱՆՈՒՄ|ՁԵՐ ՀԱՐՍԱՆԻՔԻ ՕՐԸ",
+   "sub": "Դեկոր և ֆուրշետ",
+   "sub_size": 34,
+   "foot": [
+    "Թերթեք →",
+    ""
+   ],
+   "plan": "Wed 16 Dec, carousel cover: «Ի՞նչ ենք անում ձեր հարսանիքի օրը»",
+   "own": "«Դեկոր և ֆուրշետ» (the two slide titles), «Թերթեք →»"
+  },
+  {
+   "name": "2-carousel-2",
+   "t": "flat",
+   "ink": "#4A3B33",
+   "inset": {
+    "photo": "rs133d",
+    "box": [
+     486,
+     128,
+     594,
+     905
+    ],
+    "pos": "50% 50%",
+    "marks": false
+   },
+   "box": [
+    76,
+    470,
+    380
+   ],
+   "size": 56,
+   "head": "ԴԵԿՈՐ",
+   "count": "02/03",
+   "menu": {
+    "x": 76,
+    "y": 600,
+    "w": 330,
+    "items": [
+     "Հարսի սենյակ",
+     "Ֆոտոզոնա",
+     "Պրեզիդիում"
+    ],
+    "size": 36,
+    "gap": 82
+   },
+   "drape": {
+    "d": "M-10 170 C 160 330, 360 330, 486 210",
+    "ink": "#C98F86"
+   },
+   "plan": "carousel slide «Դեկոր»: bride's room, photo zone, head table"
+  },
+  {
+   "name": "2-carousel-3",
+   "t": "flat",
+   "ink": "#4A3B33",
+   "inset": {
+    "photo": "rs137d",
+    "box": [
+     486,
+     128,
+     594,
+     905
+    ],
+    "pos": "50% 50%",
+    "marks": false
+   },
+   "box": [
+    76,
+    470,
+    380
+   ],
+   "size": 56,
+   "head": "ՖՈՒՐՇԵՏ",
+   "count": "03/03",
+   "menu": {
+    "x": 76,
+    "y": 600,
+    "w": 330,
+    "items": [
+     "Հարսի տանը",
+     "Փեսայի տանը"
+    ],
+    "size": 36,
+    "gap": 82
+   },
+   "drape": {
+    "d": "M-10 210 C 150 330, 380 320, 486 128",
+    "ink": "#C98F86"
+   },
+   "plan": "carousel slide «Ֆուրշետ»: at the bride's home and the groom's home"
+  },
+  {
+   "name": "3-picture-photo-zone",
+   "t": "flat",
+   "ink": "#4A3B33",
+   "inset": {
+    "photo": "rs002d",
+    "box": [
+     0,
+     0,
+     860,
+     960
+    ],
+    "pos": "50% 40%",
+    "marks": false
+   },
+   "box": [
+    76,
+    1036,
+    928
+   ],
+   "size": 52,
+   "head": "ՖՈՏՈԶՈՆԱ,|ՈՐՏԵՂ ԲՈԼՈՐՆ ԵՆ ՆԿԱՐՎՈՒՄ",
+   "brand_y": 1244,
+   "plan": "Fri 18 Dec, picture: «Ֆոտոզոնա, որտեղ բոլորն են նկարվում», a family at the flower wall, tagged by their Instagram name (name not known: not on the post)"
+  }
+ ]
+}

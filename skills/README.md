@@ -8,7 +8,7 @@ To make posts for a brand: read `aram-posts/SKILL.md`, then the brand's skill.
 | `aram-posts` | base method for all brands | — | — | — | — | — | — |
 | `ket-yoga` | Ket Yoga Studio | yes | yes | 12 photos | owner's 2 + 10 studied | chosen (version e2) | week 9–13 Dec 2026 |
 | `nish-design` | Nish Design Studio | numbers from the wrong account | yes | partly | owner's 5 | 5 variants, none chosen | 7 Dec post only |
-| `rs-wedding` | RS Wedding Design | yes | yes | none | none | not chosen | none |
+| `rs-wedding` | RS Wedding Design | yes | yes | from its own Instagram (9 Dec) | 10 studied | "White cloth, fine line", built in the engine | week 14–18 Dec 2026, version d |
 | `as-cleaning` | AS Cleaning Service | yes | yes | none | none | not chosen | none |
 | `getap-guesthouse` | Getap Guesthouse | yes | yes | none | none | not chosen | none |
 | `kapan-lodge` | Kapan Lodge (project) | yes | yes | none | none | not chosen | none |

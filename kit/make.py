@@ -58,6 +58,9 @@ def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*w
         return (f"@font-face{{font-family:'AramHead';src:url('head.ttf');unicode-range:U+0530-058F,U+002D}}"   # the hyphen too: Train One draws it as two strokes, which reads as '='
                 f".h{{font-family:'AramHead','{b.get('head_latin', 'Train One')}',sans-serif;font-stretch:100%;font-weight:400;line-height:{b.get('head_lh', 1.16)};letter-spacing:{b.get('head_track', '.02em')}}}"
                 ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0 -.1em;font-weight:400}.sub{font-weight:400;font-stretch:90%}.lab{font-weight:500;letter-spacing:.2em}")
+    if b.get('head_font') == 'serif-caps':   # light serif in spaced capitals (type the capitals by hand), a quiet sans second line; "*word*" = the accent colour, not a slant
+        return (f".h{{font-family:'Noto Serif Armenian',serif;font-stretch:100%;font-weight:{b.get('head_weight', 300)};line-height:{b.get('head_lh', 1.3)};letter-spacing:{b.get('head_track', '.09em')}}}"
+                ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0 -.06em 0 -.02em;font-weight:400}.sub{font-weight:400;letter-spacing:.01em}.lab{font-weight:500;letter-spacing:.24em}")
     return ''
 
 def ln(x, y, w, h=1.8, c='#fff', o=.9): return f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{c};opacity:{o}"></div>'
@@ -86,6 +89,9 @@ def chrome(p, b, c):
     c = p.get('chrome_ink', c)
     if p.get('brand', True) is not False and b.get('name_style') == 'vertical':
         out += f'<div class="t lab" style="left:{p.get("brand_x", 88)}px;top:{p.get("brand_top", 76)}px;font-size:22px;transform-origin:0 0;transform:rotate(90deg);color:{p.get("brand_ink", c)}">{b["name"]}</div>'
+    elif p.get('brand', True) is not False and b.get('name_style') == 'toprow':   # a fine top row: studio name left, slide counter right
+        out += f'<div class="t lab" style="left:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
+        if p.get('count'): out += f'<div class="t lab" style="right:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{p["count"]}</div>'
     elif p.get('brand', True) is not False:
         out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
     l, r = p.get('foot', b.get('foot', ['', '']))
@@ -122,13 +128,21 @@ def extras(p, c):
         out += (f'<div class="a" style="left:{cx - 200}px;top:{cy - 200}px;width:400px;height:400px;border-radius:50%;border:1.8px solid rgba(255,255,255,.9)"></div>'
          f'<div class="t h" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy - 64}px;font-size:54px;font-style:italic">{w}</div>'
          f'<div class="t lab" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy + 18}px;font-size:22px">{under}</div>')
+    d = p.get('drape')                        # one hairline curve hanging from the top like a swag of cloth: {"d":"M-20 0 C 300 260, 760 260, 1100 40","ink":"#D9A9A0"}
+    if d: out += f'<svg class="a" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none"><path d="{d["d"]}" stroke="{d.get("ink", c)}" stroke-width="{d.get("w", 1.6)}"/></svg>'
+    mn = p.get('menu')                        # a short list set like a menu, hairlines between: {"x":76,"y":640,"w":360,"items":["…"],"size":34,"gap":74}
+    if mn:
+        for i, it in enumerate(mn['items']):
+            yy = mn['y'] + i * mn.get('gap', 74)
+            out += ln(mn['x'], yy, mn['w'], 1.2, mn.get('rule', c), .5) + f'<div class="t sub" style="left:{mn["x"]}px;top:{yy + 16}px;font-size:{mn.get("size", 34)}px;color:{c}">{it}</div>'
+        out += ln(mn['x'], mn['y'] + len(mn['items']) * mn.get('gap', 74), mn['w'], 1.2, mn.get('rule', c), .5)
     if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
     return out
 
 def post(p, b):
     if p['t'] == 'photo':
         k = p.get('tone_rgb', b['tone'])
-        return '<div class="p">' + photo_layer(p['photo'], k, p.get('tone', {}), p.get('pos', '50% 50%')) + chrome(p, b, '#fff') + stack(p, '#fff', b) + extras(p, '#fff') + '</div>'
+        return '<div class="p">' + photo_layer(p['photo'], k, p.get('tone', {}), p.get('pos', '50% 50%')) + ''.join(f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{col}"></div>' for x, y, w, h, col in p.get('panels', [])) + chrome(p, b, '#fff') + stack(p, '#fff', b) + extras(p, '#fff') + '</div>'
     if p['t'] == 'flat':
         c = p.get('ink', b['ink']); out = f'<div class="p" style="background:{p.get("bg", b["flat"])};color:{c}">'
         ins = p.get('inset')                  # {"photo":"own2","box":[110,190,860,500],"pos":"50% 62%"}

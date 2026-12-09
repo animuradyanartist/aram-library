@@ -1,0 +1,22 @@
+1-picture-bride-room "RS WEDDING DESIGN" x 76 391 y 72 101 22px 
+1-picture-bride-room "ԵԿԱՆՔ ՀԱՐՍԻՆՏԱՆԵԼՈՒ" x 76 541 y 1048 1198 56px 
+1-picture-bride-room "Հարսի սենյակի ձևավորում" x 76 484 y 1219 1260 30px 
+2-carousel-1 "RS WEDDING DESIGN" x 76 391 y 72 101 22px 
+2-carousel-1 "01/03" x 919 1004 y 72 101 22px 
+2-carousel-1 "Թերթեք →" x 837 1004 y 1232 1261 22px 
+2-carousel-1 "Ի՞ՆՉ ԵՆՔ ԱՆՈՒՄՁԵՐ ՀԱՐՍԱՆ" x 76 750 y 174 330 58px 
+2-carousel-1 "Դեկոր և ֆուրշետ" x 76 350 y 350 393 32px 
+2-carousel-2 "RS WEDDING DESIGN" x 76 391 y 72 101 22px 
+2-carousel-2 "02/03" x 919 1004 y 72 101 22px 
+2-carousel-2 "ԴԵԿՈՐ" x 76 285 y 598 674 56px 
+2-carousel-2 "Հարսի սենյակ" x 76 306 y 745 788 32px 
+2-carousel-2 "Ֆոտոզոնա" x 76 255 y 821 864 32px 
+2-carousel-2 "Պրեզիդիում" x 76 270 y 897 940 32px 
+2-carousel-3 "RS WEDDING DESIGN" x 76 391 y 72 101 22px 
+2-carousel-3 "03/03" x 919 1004 y 72 101 22px 
+2-carousel-3 "ՖՈՒՐՇԵՏ" x 76 355 y 378 454 56px 
+2-carousel-3 "Հարսի տանը" x 76 288 y 525 568 32px 
+2-carousel-3 "Փեսայի տանը" x 76 306 y 601 644 32px 
+3-picture-photo-zone "RS WEDDING DESIGN" x 76 391 y 72 101 22px 
+3-picture-photo-zone "ՖՈՏՈԶՈՆԱ, ՈՐՏԵՂԲՈԼՈՐՆ ԵՆ" x 76 694 y 1079 1213 50px 
+CHECKS OK: 21 text boxes, 5 pictures
