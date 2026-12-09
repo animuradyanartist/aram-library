@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "angles": [
+   {
+    "slug": "three_details_up_close",
+    "hook": "ՍԵՂԱՆԸ՝ ՄՈՏԻԿԻՑ",
+    "why": "Couples picture their own table through small things they can name; one detail per slide is easy to swipe and to save.",
+    "weakness": "Only the cover has a photo, so slides 2 to 4 must carry the details in words; they have to stay very short."
+   },
+   {
+    "slug": "how_to_order",
+    "hook": "ԻՆՉՊԵՍ ՊԱՏՎԻՐԵԼ ՁԵՎԱՎՈՐՈՒՄԸ",
+    "why": "Leads straight to the goal, a request by message.",
+    "weakness": "The facts hold only two steps (write on Instagram, meet by appointment); a full step list would mean inventing a process."
+   },
+   {
+    "slug": "one_table_one_palette",
+    "hook": "ՄԵԿ ՍԵՂԱՆ, ՄԵԿ ԳՈՒՅՆ",
+    "why": "Colour is what couples ask about first.",
+    "weakness": "Talking about colour on slides without photos is weak, and the brand's photos show several different palettes, not one."
+   }
+  ],
+  "angle": "three_details_up_close",
+  "angle_reason": "It serves the goal (a couple who sees how carefully a table is set writes to ask for theirs), the material carries it (wed002 shows glasses, low flowers and greenery on one real table, and table setting and flowers are in the facts), and it does not repeat the last post, which was the wide overview of arch, table and flowers. The planned third detail, flowers beside the rings, was changed to the greenery on the tablecloth, because wed008 turned out to be an invitation flat lay and not a table.",
+  "cut_for_length": [
+   "ceremony arch: covered by the last post, named only once on the last slide",
+   "the invitation and rings photo wed008: not table decoration, carries a real couple's names"
+  ],
+  "fix_note": "Cover only: theme changed from dark to paper. The card script cannot colour the footer alone, so the whole cover now uses the brand's dark ink: the brand name and the swipe hint read dark on the white tablecloth, the headline reads dark on a light veil over the white ceiling, and no dark tone lies on the photo any more. Headline, crop, text place and slides 2 to 5 are untouched. Slide 2 is also paper, but the cover is a photo, so the two do not look alike in the swipe.",
+  "slug": "slide"
+ },
+ "cards": [
+  {
+   "n": 1,
+   "type": "cover",
+   "theme": "paper",
+   "kicker": "Հարսանեկան սեղան",
+   "headline": "ՍԵՂԱՆԸ՝ ՄՈՏԻԿԻՑ",
+   "sub": "Երեք մանր բան, որոնցից կազմվում է մեկ սեղան։",
+   "photo": "wed002",
+   "photo_pos": "50% 100%",
+   "text_at": "top",
+   "scrim": 0.5,
+   "photo_path": "/Users/animuradyan/project/Zarg-video/aram-library/photos/test-studio/own/wed002.jpg"
+  },
+  {
+   "n": 2,
+   "type": "statement",
+   "theme": "paper",
+   "kicker": "Առաջին",
+   "headline": "ԲԱԺԱԿՆԵՐԸ",
+   "body": "Մաքուր ապակին բռնում է մոմի և ջահի լույսը։ Բաժակները դնում ենք մեկ գծի վրա, որ սեղանը հանգիստ երևա։"
+  },
+  {
+   "n": 3,
+   "type": "statement",
+   "theme": "field",
+   "kicker": "Երկրորդ",
+   "headline": "ԾԱՂԻԿՆԵՐԸ ՄԵՋՏԵՂՈՒՄ",
+   "body": "Փունջը ցածր է, որ դիմացը նստած մարդու դեմքը երևա։ Գույները մեղմ են՝ վարդագույն և կանաչ։"
+  },
+  {
+   "n": 4,
+   "type": "statement",
+   "theme": "paper",
+   "kicker": "Երրորդ",
+   "headline": "ԿԱՆԱՉԸ ՍՓՌՈՑԻ ՎՐԱ",
+   "body": "Բաղեղի ճյուղն անցնում է սպասքի արանքով և իրար է կապում սեղանի բոլոր մանր բաները։"
+  },
+  {
+   "n": 5,
+   "type": "cta",
+   "theme": "field",
+   "headline": "ՁԵՐ ՍԵՂԱՆԸ ՄՏԱԾԵՆՔ ՄԻԱՍԻՆ",
+   "body": "TEST STUDIO՝ հարսանեկան ձևավորում Երևանում։ Ծաղիկներ, սեղանի ձևավորում, արարողության կամար։ Աշխատում ենք նախնական պայմանավորվածությամբ։",
+   "cta": "Գրեք մեզ Instagram-ում"
+  }
+ ],
+ "captions": {
+  "instagram": "Հարսանեկան սեղանը կազմվում է մանր բաներից։ Բաժակները, ծաղիկները մեջտեղում, կանաչը սփռոցի վրա։ Թերթեք և տեսեք, թե ինչին ենք նայում, երբ սեղան ենք ձևավորում։\n\nTEST STUDIO, Երևան։ Ծաղիկներ, սեղանի ձևավորում, արարողության կամար։ Աշխատում ենք նախնական պայմանավորվածությամբ։ Գրեք մեզ այստեղ՝ Instagram-ում։"
+ },
+ "alt_text": [
+  "Սպիտակ սփռոցով հարսանեկան սեղան՝ թափանցիկ բաժակներ, վառվող մոմ, վարդագույն ծաղիկներ և կանաչ ճյուղեր։ Վերևում գրված է՝ Սեղանը՝ մոտիկից։",
+  "Բաց ֆոնի վրա գրված է՝ Առաջին, բաժակները։ Կարճ տեքստ այն մասին, որ բաժակները դրվում են մեկ գծի վրա։",
+  "Բորդո ֆոնի վրա գրված է՝ Երկրորդ, ծաղիկները մեջտեղում։ Կարճ տեքստ ցածր փնջի և մեղմ գույների մասին։",
+  "Բաց ֆոնի վրա գրված է՝ Երրորդ, կանաչը սփռոցի վրա։ Կարճ տեքստ բաղեղի ճյուղի մասին։",
+  "Բորդո ֆոնի վրա գրված է՝ Ձեր սեղանը մտածենք միասին։ Հրավեր գրելու TEST STUDIO-ին Instagram-ում։"
+ ]
+}

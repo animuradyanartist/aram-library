@@ -1,0 +1,41 @@
+{
+ "philosophy_md": "# Quiet Table\n\nThe evening is already in the photograph: darkness above, one lit plate below. The design adds nothing to it. The picture is the post; the type is a low voice beside the plate, set with the care of a hand-lettered place card.\n\nSpace does the talking. The black upper third is kept empty on purpose, so the eye falls with the hand to the plate and only then to the words. Every distance between plate, word and edge is measured, not guessed.\n\nColour belongs to the food. The brand's deep green appears only as a thin shade under the text, never over the dish; the ink is the brand's warm cream, light capitals, small enough to stay second.\n\nThe quiet reference is the trade itself: the last gesture before a plate leaves the kitchen. One headline, one short line, nothing else: the restraint is the craftsmanship.",
+ "decisions": {
+  "accent": "The hand letting seeds fall onto the lit plate, against the black background. It is the brightest, most alive point of res007 and the eye meets it first, then drops to the plate, then to the headline.",
+  "composition": "res007 fills the whole post. Top third stays black and empty, the plate sits in the middle, the headline is a small left-aligned block in the grey table strip just under the plate. Chosen over res005 (bright daylight table: after the 4:5 crop the lower part is knife, burger and oysters on white, no calm zone, and it does not feel like evening) and over res008 (the apron and shirt carry another restaurant's logo, DA VINCI, so it must not be used for this brand at all).",
+  "crop": "pos 50% 8%: the full width of the portrait photo is kept, about 20 px trimmed from the top and about 250 px from the bottom. This removes the white striped napkin and most of the knife and fork, which would pull the eye away from the text, and keeps hand, plate and vegetables exactly as they are.",
+  "text_place": "box [200, 985, 540]: the only calm zone low on the photo, the plain grey table between the plate's lower edge (about y 957) and the knife tip (about y 1197). It starts at x 200, not 76, because the cut pumpkin lies at the left edge (x 0 to 183); the block stays left of the lemon half (from x 758). Tone only from the bottom (0.42), nothing over the dish."
+ },
+ "post": {
+  "t": "flat",
+  "inset": {
+   "photo": "res007",
+   "box": [
+    76,
+    150,
+    928,
+    800
+   ],
+   "pos": "50% 40%",
+   "marks": false
+  },
+  "ink": "#F3EBDD",
+  "box": [
+   76,
+   995,
+   928
+  ],
+  "size": 60,
+  "head": "ՇԱԲԱԹ ԵՐԵԿՈ|ՁԵՐ ՍԵՂԱՆԸ",
+  "sub": "Ամրագրեք Instagram-ի նամակով",
+  "sub_size": 30
+ },
+ "caption": "Շաբաթ երեկոն սկսվում է սեղանից։ Մեր խոհանոցն աշխատում է սեզոնային մթերքով, իսկ սեղանը կպահենք ձեզ համար։\n\nԱմրագրելու համար գրեք մեզ Instagram-ում։\nԲաց ենք ամեն օր՝ 10:00–23:00\nՓորձի փողոց 1, Երևան",
+ "own_wording": [
+  "ՇԱԲԱԹ ԵՐԵԿՈ / ՁԵՐ ՍԵՂԱՆԸ (headline: my wording; Saturday stands for the weekend evening of the goal)",
+  "Ամրագրեք Instagram-ի նամակով (sub line: my wording of the fact 'Booking by Instagram message')",
+  "Շաբաթ երեկոն սկսվում է սեղանից (caption opening: my wording, no fact claimed)",
+  "սեղանը կպահենք ձեզ համար (caption: my wording of the booking invitation)",
+  "Մեր խոհանոցն աշխատում է սեզոնային մթերքով (caption: my Armenian wording of the fact 'Kitchen works with seasonal products')"
+ ]
+}

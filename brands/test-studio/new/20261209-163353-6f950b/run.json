@@ -1,0 +1,162 @@
+{
+ "run": "20261209-163353-6f950b",
+ "brand": "test-studio",
+ "asked": {
+  "format": "carousel",
+  "lang": "hy",
+  "style": null,
+  "idea": null
+ },
+ "steps": [
+  {
+   "step": "decide",
+   "format": "carousel",
+   "format_by": "owner",
+   "reason": "The owner chose a carousel, and it is kept. It also fits the goal: a bride deciding on a decorator wants to see more than one corner of a wedding, and three slides can show the three things the studio does, one real photo each.",
+   "topic": "What the studio decorates at a wedding: the ceremony arch, the table setting and the flowers, one per slide, ending with an invitation to write on Instagram",
+   "topic_reason": "There are no earlier posts, so the first one should say plainly what the studio does. The facts name exactly three services (flowers, table setting, ceremony arch) and the photo folder carries all three, so nothing has to be invented: no prices, dates or customer words are needed. The closing call uses the only contact fact given: requests by Instagram message, work by appointment.",
+   "photos": [
+    "wed003",
+    "wed007",
+    "wed006"
+   ]
+  },
+  {
+   "step": "design",
+   "decisions": {
+    "accent": "The two lit crescent arches of wed003 closing into a ring around the flower stage and the white sofa: the eye meets the ring first, then the stage inside it, then the headline below.",
+    "composition": "Strict central symmetry. The green carpet is the axis and leads the eye up to the stage; the headline sits on that same axis, low, so photo and text read as one column. Slides 2 to 4 repeat the axis: one centred headline and one sentence on a flat field, alternating paper and field; the last slide is the field with the invitation.",
+    "crop": "wed003 is landscape, so the portrait crop keeps the full height and the central 60 percent of the width: photo_pos 50% 50%. This keeps both inner arches whole, the stage, the sofa and the carpet; it cuts the wooden chairs, the speaker and the person at the right edge, which only distract. The outer arches are cut by the frame edges and read as a soft border. No recolouring. wed007 and wed006 are not used on slides: wed007 carries a table card with the number 4 and wed006 a card with other people's names and a date, both would read as foreign text on a post.",
+    "text_place": "Bottom of the cover (text_at: bottom), centred on the green carpet, the only calm, even zone low in the frame; the plum tone sits only behind the text, in the lowest quarter, and must stop below the stage steps so the sofa and stage flowers stay clean. The white flower heaps at the feet of the arches will be partly under the tone: acceptable, they are not the subject. The top (ceiling) is calm too but holds an air-conditioner vent and the tips of the arches, and the brand look asks for a low headline."
+   },
+   "angle": "what_we_decorate",
+   "angle_reason": "The goal is more requests, there are no earlier posts, and the facts name exactly three services, so this angle is carried fully by confirmed material with nothing invented. The second angle needs photos on inner slides, the third needs steps the facts do not give; the appointment and Instagram facts still close the deck as the call to act."
+  },
+  {
+   "step": "render+check",
+   "attempt": 1,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "On the cover the eye meets the white flower stage with the sofa inside the lit arches first, then the large white headline below it: this is the intended order. The headline and the sub line read clearly at phone size, nothing is cut or outside the frame.",
+   "defects": [
+    {
+     "element": "cover kicker and slide counter",
+     "problem": "The small word «Երևան» (top left) and «01 / 05» (top right) are light ink on the bright beige ceiling: contrast is too low, «Երևան» is almost unreadable at phone size.",
+     "fix": "Put a soft tone of the brand's dark colour behind the top strip only (above the arches' tips, not over the stage), or move the kicker down into the toned text block above the headline; make it at least 1.3 times larger."
+    },
+    {
+     "element": "slide 5 accent line",
+     "problem": "The short line above the headline sits directly on the tops of the capitals of «ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ» and touches the first letter; on slides 2 to 4 the same line has a clear gap. It looks like a mistake.",
+     "fix": "Give the line the same gap above the headline as on slides 2 to 4."
+    },
+    {
+     "element": "slides 2, 3, 4 kicker",
+     "problem": "The kicker words at the top («Արարողություն», «Խնջույք», «Ծաղիկներ») are so small that at phone size they are hard to read.",
+     "fix": "Enlarge the kicker about 1.5 times and add letter spacing, or remove it: the headline already says the same thing."
+    },
+    {
+     "element": "slides 2, 3, 4 body",
+     "problem": "One small, thin sentence under the headline on a large empty slide: the three inner slides look empty and unfinished, and the sentence is at the edge of comfortable reading on a phone.",
+     "fix": "Enlarge the headline and the body line (body about 1.4 times) so the text block holds the slide; keep the wide margins but do not leave two thirds of the slide blank with tiny type."
+    },
+    {
+     "element": "slide 5 button sub line",
+     "problem": "«Հայտերն ընդունում ենք Instagram-ի նամակով» inside the light button is too small to read at phone size.",
+     "fix": "Enlarge this line to the size of the body text, or move it under the button as a normal line."
+    }
+   ]
+  },
+  {
+   "step": "render+check",
+   "attempt": 2,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "On the cover the eye meets the white flower stage with the sofa inside the lit arches first, then the white headline below it: the intended order. Headline, sub line, the inner slides' headlines and the two-line body texts, and the button on slide 5 all read at phone size; no Armenian text is cut or outside the frame. The unreadable kickers and the tiny button line from the previous version are gone.",
+   "defects": [
+    {
+     "element": "slide 5 accent line",
+     "problem": "Still not fixed: the short line above «ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ» sits on the tops of the capitals and touches the first letter «Պ», while on slides 2 to 4 the same line has a clear gap. It reads as a mistake.",
+     "fix": "This is in the slide template, not in the text: on the cta slide give the line the same distance above the headline as on the statement slides (or remove the line on this slide)."
+    },
+    {
+     "element": "cover slide counter",
+     "problem": "«01 / 05» at the top right is light ink on the bright ceiling and runs across the tip of the right arch: it is nearly invisible and the last digit merges with the arch.",
+     "fix": "In the template: hide the counter on the photo cover, or set it in the dark tone colour on the cover, or put it low in the toned text block beside the brand name."
+    }
+   ]
+  },
+  {
+   "step": "render+check",
+   "attempt": 3,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "On the cover the eye meets the white flower stage with the sofa inside the lit arches first, then the white headline below it: the intended order. Every Armenian word reads at phone size and nothing is cut. The export is identical to the previous one: the two template defects are still there.",
+   "defects": [
+    {
+     "element": "slide 5 accent line",
+     "problem": "Unchanged: the short line above «ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ» sits on the tops of the capitals and touches the first letter «Պ»; on slides 2 to 4 the same line has a clear gap. It reads as a mistake.",
+     "fix": "Cannot be fixed by the card text. In the carousel template's cta slide, add the same space between the line and the headline as on statement slides, or remove the line on the cta slide."
+    },
+    {
+     "element": "cover slide counter",
+     "problem": "Unchanged: «01 / 05» at the top right is light ink on the bright ceiling and crosses the tip of the right arch; it is nearly invisible and the last digit merges with the arch.",
+     "fix": "Cannot be fixed by the card text. In the template, hide the counter on a photo cover, or move it into the toned block at the bottom beside the brand name."
+    }
+   ]
+  }
+ ],
+ "backend": "handoff",
+ "skills": [
+  {
+   "id": "canvas-design",
+   "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "path": "skills/vendor/canvas-design"
+  },
+  {
+   "id": "carousel-skill",
+   "commit": "4f2f5114aa74d3eb425cbef4db8bc5f565a37a89",
+   "path": "skills/vendor/carousel-skill"
+  }
+ ],
+ "format": "carousel",
+ "topic": "What the studio decorates at a wedding: the ceremony arch, the table setting and the flowers, one per slide, ending with an invitation to write on Instagram",
+ "headline": "ԻՆՉ ԵՆՔ ՁԵՎԱՎՈՐՈՒՄ ՀԱՐՍԱՆԻՔԻՆ",
+ "photos": [
+  "wed003",
+  "wed007",
+  "wed006"
+ ],
+ "fixes": 2,
+ "status": "held: defects left after the allowed fixes",
+ "files": [
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163353-6f950b/preview-01.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163353-6f950b/preview-02.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163353-6f950b/preview-03.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163353-6f950b/preview-04.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163353-6f950b/preview-05.png"
+ ],
+ "own_wording": [
+  "ԻՆՉ ԵՆՔ ՁԵՎԱՎՈՐՈՒՄ ՀԱՐՍԱՆԻՔԻՆ",
+  "Կամար, սեղան, ծաղիկներ",
+  "Արարողություն",
+  "Խնջույք",
+  "Կամարը, որի տակ ասում եք «այո»։",
+  "Սեղանը, որի շուրջ հավաքվում են ձեր հյուրերը։",
+  "ԾԱՂԿԱՅԻՆ ՁԵՎԱՎՈՐՈՒՄ",
+  "Ծաղիկներ՝ կամարի և սեղանի համար։",
+  "ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ",
+  "Գրեք մեզ նամակով",
+  "Հայտերն ընդունում ենք Instagram-ի նամակով",
+  "the Instagram caption wording"
+ ],
+ "model_calls": [
+  "decide",
+  "design",
+  "check",
+  "fix",
+  "check",
+  "fix",
+  "check"
+ ],
+ "outbox": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163353-6f950b/outbox.json"
+}

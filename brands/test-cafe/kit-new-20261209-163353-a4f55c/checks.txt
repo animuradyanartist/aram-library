@@ -1,0 +1,4 @@
+post "TEST CAFE" x 442 638 y 74 111 27px 
+post "ՇԱԲԱԹ ԵՐԵԿՈՁԵՐ ՍԵՂԱՆԸ" x 76 481 y 988 1138 60px 
+post "Ամրագրեք Instagram-ի նամ" x 76 581 y 1153 1194 30px 
+CHECKS OK: 3 text boxes, 1 pictures

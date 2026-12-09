@@ -1,0 +1,99 @@
+{
+ "run": "20261209-163353-a4f55c",
+ "brand": "test-cafe",
+ "asked": {
+  "format": "picture",
+  "lang": "hy",
+  "style": null,
+  "idea": null
+ },
+ "steps": [
+  {
+   "step": "decide",
+   "format": "picture",
+   "format_by": "owner",
+   "reason": "The owner chose a picture post, so it is kept exactly. It also fits: this is the first post, and one real photo with a short low headline is the brand's quiet look.",
+   "topic": "A weekend evening at our table: book your table by Instagram message",
+   "topic_reason": "The goal is more table bookings for weekend evenings, and there are no earlier posts to avoid. The facts carry this topic fully: a small cafe-restaurant in Yerevan, open every day until 23:00, booking by Instagram message. No price, discount or dish name is in the facts, so the post names none: it shows a set table and invites a booking. The seasonal kitchen is left for a later post.",
+   "photos": [
+    "res005",
+    "res007",
+    "res008"
+   ]
+  },
+  {
+   "step": "design",
+   "decisions": {
+    "accent": "The hand letting seeds fall onto the lit plate, against the black background. It is the brightest, most alive point of res007 and the eye meets it first, then drops to the plate, then to the headline.",
+    "composition": "res007 fills the whole post. Top third stays black and empty, the plate sits in the middle, the headline is a small left-aligned block in the grey table strip just under the plate. Chosen over res005 (bright daylight table: after the 4:5 crop the lower part is knife, burger and oysters on white, no calm zone, and it does not feel like evening) and over res008 (the apron and shirt carry another restaurant's logo, DA VINCI, so it must not be used for this brand at all).",
+    "crop": "pos 50% 8%: the full width of the portrait photo is kept, about 20 px trimmed from the top and about 250 px from the bottom. This removes the white striped napkin and most of the knife and fork, which would pull the eye away from the text, and keeps hand, plate and vegetables exactly as they are.",
+    "text_place": "box [200, 985, 540]: the only calm zone low on the photo, the plain grey table between the plate's lower edge (about y 957) and the knife tip (about y 1197). It starts at x 200, not 76, because the cut pumpkin lies at the left edge (x 0 to 183); the block stays left of the lemon half (from x 758). Tone only from the bottom (0.42), nothing over the dish."
+   },
+   "angle": null,
+   "angle_reason": null
+  },
+  {
+   "step": "render+check",
+   "attempt": 1,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "The hand above the lit plate and the grilled chicken: this is the intended accent and it works. The second thing the eye meets is the headline lying across the salad, which is not intended.",
+   "defects": [
+    {
+     "element": "headline",
+     "problem": "The headline is not on the grey table, it is on the dish. Line 1 «ՇԱԲԱԹ ԵՐԵԿՈ» lies fully over the green salad leaves and line 2 «ՁԵՐ ՍԵՂԱՆԸ» crosses the cream rim of the plate. The words can still be read, but the thin light letters sit on busy leaves and on the light rim (weak contrast on «ՁԵՐ ՍԵ»), and the text covers the real food. The plate ends at about y 1110 on the canvas, not at y 957 as the designer measured.",
+     "fix": "Take the text off the dish. Measured on the photo: the free table between the plate rim (y about 1110 in photo pixels at 1080 width) and the knife tip (y about 1215) is only about 90 px high, and beside the knife it is only about 340 px wide, so a two-line headline of about 390 px width does not fit anywhere low on this photo. Use the flat layout instead: brand field #2F4A3A, the photo as an inset in the upper part, for example box [76, 150, 928, 810] with pos 50% 40% (shows the hand from the knuckles down to the lower plate rim, without knife, fork and napkin), and the headline and sub line on the plain field under it, about box [76, 1010, 928], ink #F3EBDD."
+    },
+    {
+     "element": "photo crop",
+     "problem": "The crop was meant to remove the white striped napkin and most of the knife and fork, but all three are still in the picture: the napkin corner is the brightest spot at the bottom-left edge, and the knife and fork tips sit directly under the sub line, so the bottom of the post is busy.",
+     "fix": "The inset crop above (photo rows from about 270 to 1215 of 1620) ends just above the knife tip and leaves napkin, knife and fork out."
+    }
+   ]
+  },
+  {
+   "step": "render+check",
+   "attempt": 2,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "The lit plate with the grilled chicken and the curved roasted pumpkin in the middle of the photo, with the fingers dropping seeds just above it; then the eye goes down to the headline «ՇԱԲԱԹ ԵՐԵԿՈ / ՁԵՐ ՍԵՂԱՆԸ» on the plain green field. This is the intended order (dish and hand first, words second). Note: the layout is now the flat brand field with the photo as an inset, not the full-bleed photo the designer first described; this was the agreed fix and it fits the brand look (brand colour as the flat field). The hand is cropped to the fingers, so it is a smaller accent than planned, but it still reads clearly as a hand seasoning the dish. All Armenian words, the sub line with «Instagram» and the brand name are fully readable at phone size, nothing is cut or outside the picture, the cream text on the dark green field has strong contrast, the food is uncovered and untoned, and the napkin, knife and fork are out of the crop.",
+   "defects": []
+  }
+ ],
+ "backend": "handoff",
+ "skills": [
+  {
+   "id": "canvas-design",
+   "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "path": "skills/vendor/canvas-design"
+  }
+ ],
+ "format": "picture",
+ "topic": "A weekend evening at our table: book your table by Instagram message",
+ "headline": "ՇԱԲԱԹ ԵՐԵԿՈ|ՁԵՐ ՍԵՂԱՆԸ",
+ "photos": [
+  "res005",
+  "res007",
+  "res008"
+ ],
+ "fixes": 1,
+ "status": "preview ready",
+ "files": [
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163353-a4f55c/preview.png"
+ ],
+ "own_wording": [
+  "ՇԱԲԱԹ ԵՐԵԿՈ / ՁԵՐ ՍԵՂԱՆԸ (headline: my wording; Saturday stands for the weekend evening of the goal)",
+  "Ամրագրեք Instagram-ի նամակով (sub line: my wording of the fact 'Booking by Instagram message')",
+  "Շաբաթ երեկոն սկսվում է սեղանից (caption opening: my wording, no fact claimed)",
+  "սեղանը կպահենք ձեզ համար (caption: my wording of the booking invitation)",
+  "Մեր խոհանոցն աշխատում է սեզոնային մթերքով (caption: my Armenian wording of the fact 'Kitchen works with seasonal products')"
+ ],
+ "model_calls": [
+  "decide",
+  "design",
+  "check",
+  "fix",
+  "check"
+ ],
+ "outbox": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163353-a4f55c/outbox.json"
+}

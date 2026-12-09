@@ -1,0 +1,103 @@
+{
+ "run": "20261209-163733-3161ed",
+ "brand": "test-studio",
+ "asked": {
+  "format": "carousel",
+  "lang": "hy",
+  "style": null,
+  "idea": null
+ },
+ "steps": [
+  {
+   "step": "decide",
+   "format": "carousel",
+   "format_by": "owner",
+   "reason": "The owner chose a carousel, so it is kept. To vary from the last carousel (a wide overview of three services, one per slide), this one stays on a single subject and moves closer slide by slide, so it reads as a different kind of post.",
+   "topic": "The wedding table up close: three small details of one table setting, the glasses, the centrepiece and the flowers beside the rings, one detail per slide, with the last slide inviting the couple to write on Instagram to arrange a meeting",
+   "topic_reason": "The goal is more requests for wedding decoration, and couples decide by details they can picture on their own table. The last post was the overview of arch, table and flowers, so this goes deep into the table only and repeats neither its topic nor its headline nor its photos (wed003, wed007, wed006 are left out). The material carries it: three unused close portrait photos of table details. The only facts used are in Facts: table setting and flowers are what the studio does, it works by appointment, requests come by Instagram message. No prices, numbers or customer words are needed. A topic about the ceremony arch alone was dropped because only one unused photo (wed001) shows it, not enough for a carousel.",
+   "photos": [
+    "wed005",
+    "wed002",
+    "wed008"
+   ]
+  },
+  {
+   "step": "design",
+   "decisions": {
+    "accent": "The row of clear wine glasses with the lit candle on the white table of wed002: the sharpest and brightest thing in the frame, so the eye meets the table first and the headline second.",
+    "composition": "Cover: the full-bleed photo, cropped to its lower part so the whole table stays in frame and stays sharp, with the blurred white draped ceiling above it as empty air. Slides 2 to 4: one detail each, a small order word, a short capital headline and two short lines, on alternating paper and brand-field themes so the swipe has rhythm. Slide 5: the brand field with one ask. Only the cover carries a photo. wed005 was not used on the cover because it has no calm zone at all (flowers, plates and cutlery fill every corner). wed008 was dropped completely: it is a flat lay of a printed invitation with a real couple's names and an address in English, a watch and rings, so it is not table decoration and would put foreign words and private names on the post.",
+    "crop": "wed002, photo_pos 50% 100% (bottom-aligned): the 4:5 frame keeps the full width and the lower five sixths of the photo, so no glass, flower or candle is cut and the table is shown as it is. The top sixth that falls away is only ceiling and the lamps of the chandelier; its blurred lower half stays in the top right corner behind the tone.",
+    "text_place": "Top of the cover, on the blurred white ceiling, the only calm zone of this photo, with the brand tone only there (scrim 0.5) so the light capitals read. The brand look asks for a headline low on the photo; here the lower third is the table itself, and text there would cover the glasses and need tone over the real work, so the text goes to the top for this photo and the table stays untouched."
+   },
+   "angle": "three_details_up_close",
+   "angle_reason": "It serves the goal (a couple who sees how carefully a table is set writes to ask for theirs), the material carries it (wed002 shows glasses, low flowers and greenery on one real table, and table setting and flowers are in the facts), and it does not repeat the last post, which was the wide overview of arch, table and flowers. The planned third detail, flowers beside the rings, was changed to the greenery on the tablecloth, because wed008 turned out to be an invitation flat lay and not a table."
+  },
+  {
+   "step": "render+check",
+   "attempt": 1,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "On the cover the eye meets the white headline «ՍԵՂԱՆԸ՝ ՄՈՏԻԿԻՑ» on the dark top band first and the glasses with the candle a moment later. The designer wanted the table first; the order is reversed but both are seen within a second and the table is untouched, so this alone is acceptable.",
+   "defects": [
+    {
+     "element": "slide 1 footer (brand name «TEST STUDIO» bottom left and «Թերթեք →» bottom right)",
+     "problem": "Both are light text lying directly on the white tablecloth at the bottom of the photo, where there is no tone. At phone size they are almost invisible: the brand name cannot be read and the swipe hint is lost, so the cover looks unsigned and does not tell the viewer to swipe.",
+     "fix": "Give these two small texts a ground they can be read on without toning the table: set the cover footer in the brand's dark ink instead of the light one (dark on the white cloth reads cleanly), or, if the engine cannot colour the footer separately, hide the footer on the cover and keep the brand name only in the top row beside the kicker where the tone already is. Do not move the headline or the crop; they work."
+    }
+   ]
+  },
+  {
+   "step": "render+check",
+   "attempt": 2,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "The row of clear glasses with the lit candle on the white table, then the dark headline «ՍԵՂԱՆԸ՝ ՄՈՏԻԿԻՑ» above it: this is the intended order, and the photo now has no dark tone on it. Every Armenian word reads at phone size, nothing is cut or outside the frame, and the brand name «TEST STUDIO» is now clear on the white cloth. Checked also at full size: the swipe hint «Թերթեք» is readable on the cloth, but its top edge brushes the ivy leaves and its thin arrow partly lies on a dark leaf, so the arrow is faint. This is small and not a defect an owner would stop on; the card script cannot move it, so if it is ever to be made perfect it is an engine change (a cover footer that can sit a little lower or lose the arrow), not a change to this post. Slides 2 to 5 are unchanged and clean: headlines, body lines and the button all have enough contrast.",
+   "defects": []
+  }
+ ],
+ "backend": "handoff",
+ "skills": [
+  {
+   "id": "canvas-design",
+   "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "path": "skills/vendor/canvas-design"
+  },
+  {
+   "id": "carousel-skill",
+   "commit": "4f2f5114aa74d3eb425cbef4db8bc5f565a37a89",
+   "path": "skills/vendor/carousel-skill"
+  }
+ ],
+ "format": "carousel",
+ "topic": "The wedding table up close: three small details of one table setting, the glasses, the centrepiece and the flowers beside the rings, one detail per slide, with the last slide inviting the couple to write on Instagram to arrange a meeting",
+ "headline": "ՍԵՂԱՆԸ՝ ՄՈՏԻԿԻՑ",
+ "photos": [
+  "wed005",
+  "wed002",
+  "wed008"
+ ],
+ "fixes": 1,
+ "status": "preview ready",
+ "files": [
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-01.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-02.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-03.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-04.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-05.png"
+ ],
+ "own_wording": [
+  "Հարսանեկան սեղան / ՍԵՂԱՆԸ՝ ՄՈՏԻԿԻՑ / Երեք մանր բան, որոնցից կազմվում է մեկ սեղան։ (cover wording, mine)",
+  "Առաջին, Երկրորդ, Երրորդ (order words, mine)",
+  "The three body lines about glasses, low flowers and the ivy on the cloth: my description of what is seen in the brand's photo wed002; the reasons given (one line so the table looks calm, low so the face is seen) are my wording and are not in the facts file",
+  "ՁԵՐ ՍԵՂԱՆԸ ՄՏԱԾԵՆՔ ՄԻԱՍԻՆ and Գրեք մեզ Instagram-ում (invitation, mine; the facts behind it: works by appointment, requests by Instagram message)",
+  "The caption and the alt texts (mine, built only from the facts and the photo)"
+ ],
+ "model_calls": [
+  "decide",
+  "design",
+  "check",
+  "fix",
+  "check"
+ ],
+ "outbox": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/outbox.json"
+}

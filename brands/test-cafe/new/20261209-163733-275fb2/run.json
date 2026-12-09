@@ -1,0 +1,113 @@
+{
+ "run": "20261209-163733-275fb2",
+ "brand": "test-cafe",
+ "asked": {
+  "format": null,
+  "lang": "hy",
+  "style": null,
+  "idea": null
+ },
+ "steps": [
+  {
+   "step": "decide",
+   "format": "carousel",
+   "format_by": "aram",
+   "reason": "The last post was a single picture, so the format changes. A 3-slide carousel lets us show the kitchen step by step (the product, the hands at work, the finished plate) and end on the booking invitation, which serves the goal of more weekend-evening bookings better than one more single photo.",
+   "topic": "Our kitchen works with seasonal products: from the fresh product to the finished plate, and the last slide invites to book a table by Instagram message",
+   "topic_reason": "The last post already covered the weekend evening at the table, so this one takes a different fact the brand really has: the kitchen works with seasonal products. It gives a reason to come (the food itself) and still closes with the only booking route in Facts, an Instagram message. No dish names, prices or menu items are stated, because Facts carry none; the photos are shown as they are. Five photos are still unused (res001, res002, res003, res004, res006), enough for a carousel without repeating res005, res007 or res008.",
+   "photos": [
+    "res002",
+    "res003",
+    "res004"
+   ]
+  },
+  {
+   "step": "design",
+   "decisions": {
+    "accent": "The plated dish itself on res002: the red roasted tomatoes on the vine and the green asparagus over the seared fish. It is the first thing the eye meets and it is the proof of the word 'seasonal'. res003 was not taken for the cover because the pink and yellow roses and the yellow chair steal the eye from the food; res004 is calm but shows almost no vegetables, so it cannot carry the seasonal claim.",
+    "composition": "Three horizontal bands on 1080x1350: empty grey wall on top (air), the plate across the middle, the blurred warm table edge at the bottom with the headline on it. Inner slides are flat fields with no photo, alternating paper and the brand green; the deck ends on a green field with the booking button.",
+    "crop": "res002 is landscape, so the portrait crop takes its right part: photo_pos '95% 50%'. This keeps the whole dish (from the left loose tomato to the right one) inside the frame and leaves the radiator and empty wall of the left side out. The dish is not cut, recoloured or toned.",
+    "text_place": "Bottom (text_at 'bottom'): the out-of-focus brown table edge under the plate is the calm zone and is dark enough for the light ink with the brand tone behind the text only. The top grey wall stays empty; no kicker is set there because light ink on the light wall would not be readable."
+   },
+   "angle": "season_on_the_plate",
+   "angle_reason": "Goal first: more weekend-evening bookings need a reason to come, and the deck still ends on the booking call. Material second: the seasonal kitchen is a confirmed fact and res002 shows it without words. Recent posts third: the last post covered the weekend table and booking as its topic, so the third angle would repeat it, and the second angle needs photos on inner slides that the template does not allow. Four slides are enough for what the facts carry; nothing is invented to make it longer."
+  },
+  {
+   "step": "render+check",
+   "attempt": 1,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "The red roasted tomatoes and green asparagus on the fish, in the middle of the cover; then the white headline under them. That is the intended accent. All Armenian words on all four slides can be read and nothing is cut or outside the picture.",
+   "defects": [
+    {
+     "element": "slide 1 headline and accent line",
+     "problem": "The text block starts too high: the short accent line lies across the fish and the headline «ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ» sits on the lower tomatoes and the rim of the plate, so the dark tone covers the bottom third of the dish. The designer wanted the text on the blurred table edge under the plate and the dish untouched; here the food is darkened and written over.",
+     "fix": "Make the text block shorter so it drops onto the table edge below the plate: remove the sub line «Փոքր սրճարան-ռեստորան Երևանում» from the cover (it is repeated on slide 4) and keep only the headline; keep text_at bottom. Do not move the text to the top."
+    },
+    {
+     "element": "slide 1 photo crop",
+     "problem": "The photo is shown tighter than planned: the dish touches both side edges, the fish is right at the left edge and the loose tomato on the left is out of the frame, while the decision promised the whole dish inside the frame.",
+     "fix": "Shift the crop a little to the left, photo_pos about '85% 50%', so the fish gets air on the left; the blurred second plate on the right may be cut instead."
+    },
+    {
+     "element": "slide 1 counter 01 / 04",
+     "problem": "Small light ink on the light grey wall: weak contrast, hard to read on a phone.",
+     "fix": "Template matter: hide the counter on a photo cover or set it in dark ink when the top of the photo is light. No wording change can repair it."
+    }
+   ]
+  },
+  {
+   "step": "render+check",
+   "attempt": 2,
+   "rendered": true,
+   "source": "phone-size look",
+   "first_seen": "The dish in the middle of the cover: red roasted tomatoes on the vine and green asparagus over the fish, bright and untouched by the tone; then the headline «ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ» under the plate on the dark table edge. This is the intended accent. The headline now sits below the food, the fish has air on the left, every Armenian word on the four slides is readable at phone size, nothing is cut, and the contrast is enough on the photo, on paper and on green. Two small things stay, neither one a reason to hold the post: the counter 01 / 04 is pale on the grey wall but can be read (a template matter), and the loose tomato on the far left is trimmed a little by the edge.",
+   "defects": []
+  }
+ ],
+ "backend": "handoff",
+ "skills": [
+  {
+   "id": "canvas-design",
+   "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "path": "skills/vendor/canvas-design"
+  },
+  {
+   "id": "carousel-skill",
+   "commit": "4f2f5114aa74d3eb425cbef4db8bc5f565a37a89",
+   "path": "skills/vendor/carousel-skill"
+  }
+ ],
+ "format": "carousel",
+ "topic": "Our kitchen works with seasonal products: from the fresh product to the finished plate, and the last slide invites to book a table by Instagram message",
+ "headline": "ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ",
+ "photos": [
+  "res002",
+  "res003",
+  "res004"
+ ],
+ "fixes": 1,
+ "status": "preview ready",
+ "files": [
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-01.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-02.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-03.png",
+  "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-04.png"
+ ],
+ "own_wording": [
+  "ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ (cover headline, my wording for the fact 'kitchen works with seasonal products')",
+  "ՍԿՍՈՒՄ ԵՆՔ ՄԹԵՐՔԻՑ (slide 2 headline, my wording)",
+  "Ափսեի մեջ այն է, ինչի ժամանակն է հիմա։ (my rephrasing of 'seasonal', no new fact)",
+  "Սպասում ենք ձեզ … նաև շաբաթ և կիրակի երեկոյան (my wording; follows from 'open every day 10:00–23:00')",
+  "ՍԵՂԱՆ՝ ՇԱԲԱԹ-ԿԻՐԱԿԻ ԵՐԵԿՈՅԻ ՀԱՄԱՐ and Գրեք մեզ նամակով (my wording of the booking call; the fact is 'booking by Instagram message')",
+  "Alt text describes the dish on res002 as fish, asparagus and tomatoes from what is seen in the photo; these words are not on the slides"
+ ],
+ "model_calls": [
+  "decide",
+  "design",
+  "check",
+  "fix",
+  "check"
+ ],
+ "outbox": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/outbox.json"
+}

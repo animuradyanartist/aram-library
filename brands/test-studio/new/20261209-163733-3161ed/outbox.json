@@ -1,0 +1,50 @@
+{
+ "dry_run": true,
+ "sent": false,
+ "note": "Nothing was sent. Publishing happens only after the owner approves in Zarg.",
+ "request": {
+  "method": "sendMediaGroup",
+  "chat_id": 0,
+  "media": [
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-01.png",
+    "caption": "Հարսանեկան սեղանը կազմվում է մանր բաներից։ Բաժակները, ծաղիկները մեջտեղում, կանաչը սփռոցի վրա։ Թերթեք և տեսեք, թե ինչին ենք նայում, երբ սեղան ենք ձևավորում։\n\nTEST STUDIO, Երևան։ Ծաղիկներ, սեղանի ձևավորում, արարողության կամար։ Աշխատում ենք նախնական պայմանավորվածությամբ։ Գրեք մեզ այստեղ՝ Instagram-ում։"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-02.png"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-03.png"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-04.png"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-studio/new/20261209-163733-3161ed/preview-05.png"
+   }
+  ],
+  "then": {
+   "method": "sendMessage",
+   "text": "Հաստատե՞լ",
+   "reply_markup": {
+    "inline_keyboard": [
+     [
+      {
+       "text": "✅ Հաստատել",
+       "callback_data": "approve:test-studio:20261209-163733-3161ed"
+      },
+      {
+       "text": "✏️ Փոխել",
+       "callback_data": "redo:test-studio:20261209-163733-3161ed"
+      }
+     ]
+    ]
+   }
+  }
+ }
+}

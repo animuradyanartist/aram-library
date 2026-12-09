@@ -1,0 +1,46 @@
+{
+ "dry_run": true,
+ "sent": false,
+ "note": "Nothing was sent. Publishing happens only after the owner approves in Zarg.",
+ "request": {
+  "method": "sendMediaGroup",
+  "chat_id": 0,
+  "media": [
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-01.png",
+    "caption": "Մեր խոհանոցն աշխատում է սեզոնային մթերքով։ Ափսեի մեջ այն է, ինչի ժամանակն է հիմա։\n\nԲաց ենք ամեն օր՝ 10:00–23:00։\nՀասցեն՝ Փորձի փողոց 1, Երևան։\n\nՇաբաթ կամ կիրակի երեկոյի սեղան ամրագրելու համար գրեք մեզ այստեղ՝ Instagram-ի նամակով։"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-02.png"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-03.png"
+   },
+   {
+    "type": "photo",
+    "media": "/Users/animuradyan/project/Zarg-video/aram-library/brands/test-cafe/new/20261209-163733-275fb2/preview-04.png"
+   }
+  ],
+  "then": {
+   "method": "sendMessage",
+   "text": "Հաստատե՞լ",
+   "reply_markup": {
+    "inline_keyboard": [
+     [
+      {
+       "text": "✅ Հաստատել",
+       "callback_data": "approve:test-cafe:20261209-163733-275fb2"
+      },
+      {
+       "text": "✏️ Փոխել",
+       "callback_data": "redo:test-cafe:20261209-163733-275fb2"
+      }
+     ]
+    ]
+   }
+  }
+ }
+}

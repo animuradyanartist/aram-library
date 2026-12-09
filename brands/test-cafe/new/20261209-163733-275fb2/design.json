@@ -1,0 +1,103 @@
+{
+ "philosophy_md": "**Quiet Season.** The plate is the whole message. One real dish, seen at table height, holds the frame the way a guest would meet it when it is set down in front of them; nothing is added around it and nothing is tinted over it.\n\nSpace does the talking. The soft grey wall above the plate stays empty, the blurred warm table edge below it becomes the only place where words may rest. The brand's deep green appears only as a flat field and as the tone under the text, never over the food.\n\nText is a whisper in light sans capitals: one short headline low on the photo, one small line under it. The inner slides are flat fields, paper and green in turn, each carrying one thought in two short sentences, so the swipe feels like courses arriving one after another.\n\nEverything is placed with care and then left alone: the reds and greens of the vegetables are the only colour accent in the deck, and the last slide asks for one thing only, a message to book a table.",
+ "decisions": {
+  "accent": "The plated dish itself on res002: the red roasted tomatoes on the vine and the green asparagus over the seared fish. It is the first thing the eye meets and it is the proof of the word 'seasonal'. res003 was not taken for the cover because the pink and yellow roses and the yellow chair steal the eye from the food; res004 is calm but shows almost no vegetables, so it cannot carry the seasonal claim.",
+  "composition": "Three horizontal bands on 1080x1350: empty grey wall on top (air), the plate across the middle, the blurred warm table edge at the bottom with the headline on it. Inner slides are flat fields with no photo, alternating paper and the brand green; the deck ends on a green field with the booking button.",
+  "crop": "res002 is landscape, so the portrait crop takes its right part: photo_pos '95% 50%'. This keeps the whole dish (from the left loose tomato to the right one) inside the frame and leaves the radiator and empty wall of the left side out. The dish is not cut, recoloured or toned.",
+  "text_place": "Bottom (text_at 'bottom'): the out-of-focus brown table edge under the plate is the calm zone and is dark enough for the light ink with the brand tone behind the text only. The top grey wall stays empty; no kicker is set there because light ink on the light wall would not be readable."
+ },
+ "card_script": {
+  "meta": {
+   "angles": [
+    {
+     "slug": "season_on_the_plate",
+     "hook": "ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ",
+     "why": "Gives a reason to come that the last post did not use (the food itself) and is carried by a confirmed fact and a real photo full of vegetables.",
+     "weakness": "The facts hold only one sentence about the kitchen, so the deck must stay short and cannot name dishes or products."
+    },
+    {
+     "slug": "from_product_to_plate",
+     "hook": "ՄԹԵՐՔԻՑ ՄԻՆՉԵՎ ԱՓՍԵ",
+     "why": "A small story in steps (product, the chef's hand, the finished plate) that suits a swipe.",
+     "weakness": "Each step needs its own photo on an inner slide, and photos are allowed on the cover only; the steps in words alone would need kitchen details the facts do not give."
+    },
+    {
+     "slug": "how_to_book",
+     "hook": "ԻՆՉՊԵՍ ԱՄՐԱԳՐԵԼ ՍԵՂԱՆ",
+     "why": "Closest to the goal, removes the doubt about how to book.",
+     "weakness": "The last post was already about booking a weekend table, and the facts give only one step (write an Instagram message)."
+    }
+   ],
+   "angle": "season_on_the_plate",
+   "angle_reason": "Goal first: more weekend-evening bookings need a reason to come, and the deck still ends on the booking call. Material second: the seasonal kitchen is a confirmed fact and res002 shows it without words. Recent posts third: the last post covered the weekend table and booking as its topic, so the third angle would repeat it, and the second angle needs photos on inner slides that the template does not allow. Four slides are enough for what the facts carry; nothing is invented to make it longer.",
+   "slug": "slide",
+   "cut_for_length": [
+    "The product-hand-plate story with res003 and res004: photos may be used on the cover only, so it is left for a later picture post."
+   ],
+   "fix_notes": [
+    "Cover: the sub line is removed (the same words stay on slide 4), so the text block is only the headline and drops onto the blurred table edge under the plate.",
+    "Cover: scrim lowered from the default 0.55 to 0.2, so the tone stays behind the headline at the very bottom and no longer darkens the lower third of the dish.",
+    "Cover: photo_pos moved from '95% 50%' to '76% 50%'. The photo is 2400x1600 and the slide shows a 1280 px wide part of it; the dish with both loose tomatoes is wider than that, so the whole dish cannot fit. At 76% the fish has air on the left, the left loose tomato is inside, and the frame ends cleanly before the far right tomato and the blurred second plate.",
+    "TEMPLATE FIX NEEDED: cover with a photo, the counter 01 / 04 is light ink on the light grey wall; hide the counter on a photo cover or set it dark when the top of the photo is light. No card field can repair it.",
+    "Slides 2 to 4, caption and all wording are unchanged."
+   ]
+  },
+  "cards": [
+   {
+    "n": 1,
+    "type": "cover",
+    "theme": "dark",
+    "kicker": "",
+    "headline": "ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ",
+    "sub": "",
+    "photo": "res002",
+    "photo_pos": "76% 50%",
+    "text_at": "bottom",
+    "photo_path": "/Users/animuradyan/project/Zarg-video/aram-library/photos/test-cafe/own/res002.jpg",
+    "scrim": 0.2
+   },
+   {
+    "n": 2,
+    "type": "statement",
+    "theme": "paper",
+    "kicker": "",
+    "headline": "ՍԿՍՈՒՄ ԵՆՔ ՄԹԵՐՔԻՑ",
+    "body": "Մեր խոհանոցն աշխատում է սեզոնային մթերքով։ Ափսեի մեջ այն է, ինչի ժամանակն է հիմա։"
+   },
+   {
+    "n": 3,
+    "type": "statement",
+    "theme": "field",
+    "kicker": "",
+    "headline": "ԲԱՑ ԵՆՔ ԱՄԵՆ ՕՐ",
+    "body": "Սպասում ենք ձեզ ամեն օր՝ 10:00–23:00, նաև շաբաթ և կիրակի երեկոյան։ Հասցեն՝ Փորձի փողոց 1, Երևան։"
+   },
+   {
+    "n": 4,
+    "type": "cta",
+    "theme": "paper",
+    "headline": "ՍԵՂԱՆ՝ ՇԱԲԱԹ-ԿԻՐԱԿԻ ԵՐԵԿՈՅԻ ՀԱՄԱՐ",
+    "body": "TEST CAFE՝ փոքր սրճարան-ռեստորան Երևանում։ Սեղան ամրագրելու համար գրեք մեզ Instagram-ի նամակով։",
+    "cta": "Գրեք մեզ նամակով",
+    "cta_sub": ""
+   }
+  ],
+  "captions": {
+   "instagram": "Մեր խոհանոցն աշխատում է սեզոնային մթերքով։ Ափսեի մեջ այն է, ինչի ժամանակն է հիմա։\n\nԲաց ենք ամեն օր՝ 10:00–23:00։\nՀասցեն՝ Փորձի փողոց 1, Երևան։\n\nՇաբաթ կամ կիրակի երեկոյի սեղան ամրագրելու համար գրեք մեզ այստեղ՝ Instagram-ի նամակով։"
+  },
+  "alt_text": [
+   "Ափսե սեղանին՝ տապակած ձուկ, կանաչ ծնեբեկ և կարմիր լոլիկներ ճյուղի վրա, հետևում՝ բաց մոխրագույն պատ։ Գրված է՝ Սեզոնը՝ ափսեի մեջ։",
+   "Բաց ֆոնի վրա գրված է՝ Սկսում ենք մթերքից։ Մեր խոհանոցն աշխատում է սեզոնային մթերքով։ Ափսեի մեջ այն է, ինչի ժամանակն է հիմա։",
+   "Բրենդի մուգ կանաչ ֆոնի վրա գրված է՝ Բաց ենք ամեն օր։ Սպասում ենք ձեզ ամեն օր՝ 10:00–23:00, նաև շաբաթ և կիրակի երեկոյան։ Հասցեն՝ Փորձի փողոց 1, Երևան։",
+   "Բաց ֆոնի վրա գրված է՝ Սեղան՝ շաբաթ-կիրակի երեկոյի համար։ Սեղան ամրագրելու համար գրեք մեզ Instagram-ի նամակով։ Կոճակ՝ Գրեք մեզ նամակով։"
+  ]
+ },
+ "own_wording": [
+  "ՍԵԶՈՆԸ՝ ԱՓՍԵԻ ՄԵՋ (cover headline, my wording for the fact 'kitchen works with seasonal products')",
+  "ՍԿՍՈՒՄ ԵՆՔ ՄԹԵՐՔԻՑ (slide 2 headline, my wording)",
+  "Ափսեի մեջ այն է, ինչի ժամանակն է հիմա։ (my rephrasing of 'seasonal', no new fact)",
+  "Սպասում ենք ձեզ … նաև շաբաթ և կիրակի երեկոյան (my wording; follows from 'open every day 10:00–23:00')",
+  "ՍԵՂԱՆ՝ ՇԱԲԱԹ-ԿԻՐԱԿԻ ԵՐԵԿՈՅԻ ՀԱՄԱՐ and Գրեք մեզ նամակով (my wording of the booking call; the fact is 'booking by Instagram message')",
+  "Alt text describes the dish on res002 as fish, asparagus and tomatoes from what is seen in the photo; these words are not on the slides"
+ ]
+}

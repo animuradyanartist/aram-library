@@ -139,9 +139,10 @@ def carousel_brand(c, out):
            'deck': {'min': 3, 'max': 5, 'ideal': [3, 5]}, 'caption_limits': {'instagram': 2200},
            'labels': {'swipe': k.get('swipe', 'Թերթեք')},
            'css_extra': ('.kicker,.swipe{text-transform:none;letter-spacing:.08em}h1,h2{letter-spacing:0;line-height:1.18}'
-                         '.stat .val{letter-spacing:0}.logo-text{font-size:21px;font-weight:600;letter-spacing:.2em}' + k.get('css', '')),
+                         '.stat .val{letter-spacing:0}.logo-text{font-size:21px;font-weight:600;letter-spacing:.2em}.statement p.body{font-size:calc(40px * var(--s));line-height:1.5;margin-top:40px}.cta p.body{font-size:calc(36px * var(--s));line-height:1.5}.case p.body{font-size:calc(36px * var(--s))}.li .t{font-size:calc(38px * var(--s))}.cover .sub{font-size:calc(36px * var(--s))}.cta .rule,.statement .rule,.cover .rule{margin-bottom:56px}.idx{font-size:26px}.btn .l{font-size:34px}' + k.get('css', '')),
            'budgets': {'kicker': 22, 'cover.headline': 70, 'cover.sub': 110, 'headline': 56, 'body': 240, 'value': 6, 'label': 110, 'list.item': 80, 'quote': 110, 'attribution': 42, 'source': 62, 'cta': 26},
            'voice_rules': [{'pattern': 'ԵՒ', 'message': 'write «ԵՎ», never «ԵՒ»'},
+                           {'pattern': '[\u0531-\u0587]:', 'message': 'a Latin colon after an Armenian word: the Armenian full stop is «։»'},
                            {'pattern': r'\d[\d\s.,]*\s*(%|֏|դրամ|AMD)', 'message': 'a price or a percent: only when it is in the brand facts (checked by Aram before this step)', 'enabled': False}],
            'url_exempt_slots': ['cta_sub']}
     json.dump(cfg, open(out + 'carousel-brand.json', 'w'), ensure_ascii=False, indent=1)

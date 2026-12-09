@@ -1,0 +1,30 @@
+{
+ "week": "new post 20261209-163353-a4f55c",
+ "posts": [
+  {
+   "t": "flat",
+   "inset": {
+    "photo": "res007",
+    "box": [
+     76,
+     150,
+     928,
+     800
+    ],
+    "pos": "50% 40%",
+    "marks": false
+   },
+   "ink": "#F3EBDD",
+   "box": [
+    76,
+    995,
+    928
+   ],
+   "size": 60,
+   "head": "ՇԱԲԱԹ ԵՐԵԿՈ|ՁԵՐ ՍԵՂԱՆԸ",
+   "sub": "Ամրագրեք Instagram-ի նամակով",
+   "sub_size": 30,
+   "name": "post"
+  }
+ ]
+}

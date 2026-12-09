@@ -1,0 +1,100 @@
+{
+ "brand": {
+  "name": "TEST STUDIO"
+ },
+ "lang": "hy",
+ "logo": {
+  "text": "TEST STUDIO",
+  "height_px": 30
+ },
+ "type": {
+  "body_family": "AramBody",
+  "headline_family": "AramHead",
+  "headline_weight": 500,
+  "headline_scale": 0.86,
+  "font_files": [
+   {
+    "family": "AramBody",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSansArmenian-armenian.woff2"
+   },
+   {
+    "family": "AramBody",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSansArmenian-latin.woff2"
+   },
+   {
+    "family": "AramHead",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSerifArmenian-armenian.woff2"
+   },
+   {
+    "family": "AramHead",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSerifArmenian-latin.woff2"
+   }
+  ]
+ },
+ "themes": {
+  "field": {
+   "bg": "#7A4B57",
+   "fg": "#FBF1EC",
+   "accent": "#FBF1EC",
+   "muted": "#FBF1ECA6",
+   "rule": "#FBF1EC33"
+  },
+  "paper": {
+   "bg": "#F7F3EC",
+   "fg": "#231F1C",
+   "accent": "#7A4B57",
+   "muted": "#231F1CA6",
+   "rule": "#231F1C33"
+  },
+  "dark": {
+   "bg": "#231F1C",
+   "fg": "#F7F3EC",
+   "accent": "#FBF1EC",
+   "muted": "#F7F3ECA6",
+   "rule": "#F7F3EC33"
+  }
+ },
+ "deck": {
+  "min": 3,
+  "max": 5,
+  "ideal": [
+   3,
+   5
+  ]
+ },
+ "caption_limits": {
+  "instagram": 2200
+ },
+ "labels": {
+  "swipe": "Թերթեք"
+ },
+ "css_extra": ".kicker,.swipe{text-transform:none;letter-spacing:.08em}h1,h2{letter-spacing:0;line-height:1.18}.stat .val{letter-spacing:0}.logo-text{font-size:21px;font-weight:600;letter-spacing:.2em}",
+ "budgets": {
+  "kicker": 22,
+  "cover.headline": 70,
+  "cover.sub": 110,
+  "headline": 56,
+  "body": 240,
+  "value": 6,
+  "label": 110,
+  "list.item": 80,
+  "quote": 110,
+  "attribution": 42,
+  "source": 62,
+  "cta": 26
+ },
+ "voice_rules": [
+  {
+   "pattern": "ԵՒ",
+   "message": "write «ԵՎ», never «ԵՒ»"
+  },
+  {
+   "pattern": "\\d[\\d\\s.,]*\\s*(%|֏|դրամ|AMD)",
+   "message": "a price or a percent: only when it is in the brand facts (checked by Aram before this step)",
+   "enabled": false
+  }
+ ],
+ "url_exempt_slots": [
+  "cta_sub"
+ ]
+}

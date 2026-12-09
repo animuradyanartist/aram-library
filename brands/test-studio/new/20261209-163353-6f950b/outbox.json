@@ -1,0 +1,22 @@
+{
+ "dry_run": true,
+ "sent": false,
+ "note": "Nothing was sent. Publishing happens only after the owner approves in Zarg.",
+ "request": {
+  "method": "sendMessage",
+  "chat_id": 0,
+  "text": "Այս փոստը չուղարկեցի. ստուգումից հետո թերություն մնաց։",
+  "left": [
+   {
+    "element": "slide 5 accent line",
+    "problem": "Unchanged: the short line above «ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ» sits on the tops of the capitals and touches the first letter «Պ»; on slides 2 to 4 the same line has a clear gap. It reads as a mistake.",
+    "fix": "Cannot be fixed by the card text. In the carousel template's cta slide, add the same space between the line and the headline as on statement slides, or remove the line on the cta slide."
+   },
+   {
+    "element": "cover slide counter",
+    "problem": "Unchanged: «01 / 05» at the top right is light ink on the bright ceiling and crosses the tip of the right arch; it is nearly invisible and the last digit merges with the arch.",
+    "fix": "Cannot be fixed by the card text. In the template, hide the counter on a photo cover, or move it into the toned block at the bottom beside the brand name."
+   }
+  ]
+ }
+}

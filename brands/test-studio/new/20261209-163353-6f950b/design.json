@@ -1,0 +1,116 @@
+{
+ "philosophy_md": "# Quiet Threshold\n\nThe picture is a doorway. One real room, seen straight on and left untouched, does all the persuading; the design only steps aside. Symmetry is the structure: a central axis runs from the top of the frame to the bottom, and everything, photo and type alike, hangs on it with painstaking care.\n\nColour is one flat plum field and one warm ink. The field never touches the work itself: it appears only as a low, soft tone under the words on the cover and as the whole ground of the text slides, so the swipe moves from the room into the brand's own colour and back to light paper. No gradients for effect, no ornaments, no frames.\n\nType is whispered: light sans capitals, widely spaced, small against the room, set low like a caption under a painting. One headline, one short line under it. Each following slide carries a single word-pair and one sentence, centred, with large empty margins, the product of patient, master-level spacing rather than decoration.\n\nThe trade is the reference: the arch that frames the couple is the shape that frames the post. Every alignment is checked until the page looks as if it took hours of careful work by someone at the top of the craft.",
+ "decisions": {
+  "accent": "The two lit crescent arches of wed003 closing into a ring around the flower stage and the white sofa: the eye meets the ring first, then the stage inside it, then the headline below.",
+  "composition": "Strict central symmetry. The green carpet is the axis and leads the eye up to the stage; the headline sits on that same axis, low, so photo and text read as one column. Slides 2 to 4 repeat the axis: one centred headline and one sentence on a flat field, alternating paper and field; the last slide is the field with the invitation.",
+  "crop": "wed003 is landscape, so the portrait crop keeps the full height and the central 60 percent of the width: photo_pos 50% 50%. This keeps both inner arches whole, the stage, the sofa and the carpet; it cuts the wooden chairs, the speaker and the person at the right edge, which only distract. The outer arches are cut by the frame edges and read as a soft border. No recolouring. wed007 and wed006 are not used on slides: wed007 carries a table card with the number 4 and wed006 a card with other people's names and a date, both would read as foreign text on a post.",
+  "text_place": "Bottom of the cover (text_at: bottom), centred on the green carpet, the only calm, even zone low in the frame; the plum tone sits only behind the text, in the lowest quarter, and must stop below the stage steps so the sofa and stage flowers stay clean. The white flower heaps at the feet of the arches will be partly under the tone: acceptable, they are not the subject. The top (ceiling) is calm too but holds an air-conditioner vent and the tips of the arches, and the brand look asks for a low headline."
+ },
+ "card_script": {
+  "meta": {
+   "angles": [
+    {
+     "slug": "what_we_decorate",
+     "hook": "ԻՆՉ ԵՆՔ ՁԵՎԱՎՈՐՈՒՄ ՀԱՐՍԱՆԻՔԻՆ",
+     "why": "A first post: a bride sees in one swipe exactly what she can ask the studio for.",
+     "weakness": "Informative, not surprising; it will be saved more than shared."
+    },
+    {
+     "slug": "from_arch_to_table",
+     "hook": "ԿԱՄԱՐԻՑ ՄԻՆՉԵՎ ՍԵՂԱՆ",
+     "why": "Follows the wedding day in order, which feels like a small story.",
+     "weakness": "Needs a strong photo for every step on the slides, and photos are allowed on the cover only."
+    },
+    {
+     "slug": "how_to_order",
+     "hook": "ԻՆՉՊԵՍ ՊԱՏՎԻՐԵԼ ՁԵՎԱՎՈՐՈՒՄ",
+     "why": "Closest to the goal: it removes the fear of the first message.",
+     "weakness": "The facts give only two steps (write on Instagram, work by appointment); the rest would have to be invented."
+    }
+   ],
+   "angle": "what_we_decorate",
+   "angle_reason": "The goal is more requests, there are no earlier posts, and the facts name exactly three services, so this angle is carried fully by confirmed material with nothing invented. The second angle needs photos on inner slides, the third needs steps the facts do not give; the appointment and Instagram facts still close the deck as the call to act.",
+   "slug": "slide",
+   "fix_notes": [
+    "Cover kicker removed: on the bright ceiling it could not be read, and Yerevan is already said on the last slide and in the caption.",
+    "Kickers of slides 2 to 4 removed: they were too small and only repeated the headline.",
+    "Bodies of slides 2 to 4 are now two short sentences so the text block holds the slide; no new fact was added.",
+    "Slide 5: the button sub line is removed and its words moved into the body at normal size.",
+    "Second pass: the card script is unchanged, on purpose. Both remaining defects are in the slide template and no wording or card field can repair them; changing the text to hide them would only make the post worse.",
+    "TEMPLATE FIX NEEDED 1: cta slide, the accent line touches the capitals of the headline; give it the same gap above the headline as on statement slides, or drop the line on the cta slide.",
+    "TEMPLATE FIX NEEDED 2: cover with a photo, the counter 01 / 05 is light ink on the bright ceiling and crosses the right arch; hide the counter on a photo cover or move it into the toned block at the bottom."
+   ]
+  },
+  "cards": [
+   {
+    "n": 1,
+    "type": "cover",
+    "theme": "dark",
+    "kicker": "",
+    "headline": "ԻՆՉ ԵՆՔ ՁԵՎԱՎՈՐՈՒՄ ՀԱՐՍԱՆԻՔԻՆ",
+    "sub": "Կամար, սեղան, ծաղիկներ",
+    "photo": "wed003",
+    "photo_pos": "50% 50%",
+    "text_at": "bottom",
+    "photo_path": "/Users/animuradyan/project/Zarg-video/aram-library/photos/test-studio/own/wed003.jpg"
+   },
+   {
+    "n": 2,
+    "type": "statement",
+    "theme": "paper",
+    "kicker": "",
+    "headline": "ԱՐԱՐՈՂՈՒԹՅԱՆ ԿԱՄԱՐ",
+    "body": "Կամարը, որի տակ ասում եք «այո»։ Ձևավորում ենք այն ձեր արարողության համար։"
+   },
+   {
+    "n": 3,
+    "type": "statement",
+    "theme": "field",
+    "kicker": "",
+    "headline": "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ",
+    "body": "Սեղանը, որի շուրջ հավաքվում են ձեր հյուրերը։ Ձևավորում ենք այն ձեր խնջույքի համար։"
+   },
+   {
+    "n": 4,
+    "type": "statement",
+    "theme": "paper",
+    "kicker": "",
+    "headline": "ԾԱՂԿԱՅԻՆ ՁԵՎԱՎՈՐՈՒՄ",
+    "body": "Ծաղիկներ՝ կամարի և սեղանի համար։ Ընտրում ենք դրանք ձեր հարսանիքի համար։"
+   },
+   {
+    "n": 5,
+    "type": "cta",
+    "theme": "field",
+    "headline": "ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ",
+    "body": "TEST STUDIO. հարսանեկան ձևավորում Երևանում։ Աշխատում ենք նախնական պայմանավորվածությամբ, հայտերն ընդունում ենք Instagram-ի նամակով։",
+    "cta": "Գրեք մեզ նամակով",
+    "cta_sub": ""
+   }
+  ],
+  "captions": {
+   "instagram": "Ինչ ենք ձևավորում հարսանիքին.\n\n· արարողության կամար\n· սեղանի ձևավորում\n· ծաղիկներ\n\nԱշխատում ենք Երևանում, նախնական պայմանավորվածությամբ։ Հայտի համար գրեք մեզ այստեղ՝ Instagram-ի նամակով։"
+  },
+  "alt_text": [
+   "Հարսանեկան արարողության սրահ. լուսավոր կլոր կամարներ, սպիտակ ծաղիկներով բեմ, կանաչ ուղեգորգ։ Գրված է՝ Ինչ ենք ձևավորում հարսանիքին։",
+   "Բաց ֆոնի վրա գրված է՝ Արարողության կամար։ Կամարը, որի տակ ասում եք «այո»։ Ձևավորում ենք այն ձեր արարողության համար։",
+   "Բրենդի մուգ վարդագույն ֆոնի վրա գրված է՝ Սեղանի ձևավորում։ Սեղանը, որի շուրջ հավաքվում են ձեր հյուրերը։ Ձևավորում ենք այն ձեր խնջույքի համար։",
+   "Բաց ֆոնի վրա գրված է՝ Ծաղկային ձևավորում։ Ծաղիկներ՝ կամարի և սեղանի համար։ Ընտրում ենք դրանք ձեր հարսանիքի համար։",
+   "Բրենդի մուգ վարդագույն ֆոնի վրա գրված է՝ Պատմեք ձեր օրվա մասին։ Աշխատում ենք նախնական պայմանավորվածությամբ։ Գրեք մեզ նամակով Instagram-ում։"
+  ]
+ },
+ "own_wording": [
+  "ԻՆՉ ԵՆՔ ՁԵՎԱՎՈՐՈՒՄ ՀԱՐՍԱՆԻՔԻՆ",
+  "Կամար, սեղան, ծաղիկներ",
+  "Արարողություն",
+  "Խնջույք",
+  "Կամարը, որի տակ ասում եք «այո»։",
+  "Սեղանը, որի շուրջ հավաքվում են ձեր հյուրերը։",
+  "ԾԱՂԿԱՅԻՆ ՁԵՎԱՎՈՐՈՒՄ",
+  "Ծաղիկներ՝ կամարի և սեղանի համար։",
+  "ՊԱՏՄԵՔ ՁԵՐ ՕՐՎԱ ՄԱՍԻՆ",
+  "Գրեք մեզ նամակով",
+  "Հայտերն ընդունում ենք Instagram-ի նամակով",
+  "the Instagram caption wording"
+ ]
+}

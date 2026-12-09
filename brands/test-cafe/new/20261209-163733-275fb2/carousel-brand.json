@@ -1,0 +1,104 @@
+{
+ "brand": {
+  "name": "TEST CAFE"
+ },
+ "lang": "hy",
+ "logo": {
+  "text": "TEST CAFE",
+  "height_px": 30
+ },
+ "type": {
+  "body_family": "AramBody",
+  "headline_family": "AramHead",
+  "headline_weight": 500,
+  "headline_scale": 0.86,
+  "font_files": [
+   {
+    "family": "AramBody",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSansArmenian-armenian.woff2"
+   },
+   {
+    "family": "AramBody",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSansArmenian-latin.woff2"
+   },
+   {
+    "family": "AramHead",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSerifArmenian-armenian.woff2"
+   },
+   {
+    "family": "AramHead",
+    "file": "/Users/animuradyan/project/Zarg-video/aram-library/fonts/google/NotoSerifArmenian-latin.woff2"
+   }
+  ]
+ },
+ "themes": {
+  "field": {
+   "bg": "#2F4A3A",
+   "fg": "#F3EBDD",
+   "accent": "#F3EBDD",
+   "muted": "#F3EBDDA6",
+   "rule": "#F3EBDD33"
+  },
+  "paper": {
+   "bg": "#F7F3EC",
+   "fg": "#231F1C",
+   "accent": "#2F4A3A",
+   "muted": "#231F1CA6",
+   "rule": "#231F1C33"
+  },
+  "dark": {
+   "bg": "#231F1C",
+   "fg": "#F7F3EC",
+   "accent": "#F3EBDD",
+   "muted": "#F7F3ECA6",
+   "rule": "#F7F3EC33"
+  }
+ },
+ "deck": {
+  "min": 3,
+  "max": 5,
+  "ideal": [
+   3,
+   5
+  ]
+ },
+ "caption_limits": {
+  "instagram": 2200
+ },
+ "labels": {
+  "swipe": "Թերթեք"
+ },
+ "css_extra": ".kicker,.swipe{text-transform:none;letter-spacing:.08em}h1,h2{letter-spacing:0;line-height:1.18}.stat .val{letter-spacing:0}.logo-text{font-size:21px;font-weight:600;letter-spacing:.2em}.statement p.body{font-size:calc(40px * var(--s));line-height:1.5;margin-top:40px}.cta p.body{font-size:calc(36px * var(--s));line-height:1.5}.case p.body{font-size:calc(36px * var(--s))}.li .t{font-size:calc(38px * var(--s))}.cover .sub{font-size:calc(36px * var(--s))}.cta .rule,.statement .rule,.cover .rule{margin-bottom:56px}.idx{font-size:26px}.btn .l{font-size:34px}",
+ "budgets": {
+  "kicker": 22,
+  "cover.headline": 70,
+  "cover.sub": 110,
+  "headline": 56,
+  "body": 240,
+  "value": 6,
+  "label": 110,
+  "list.item": 80,
+  "quote": 110,
+  "attribution": 42,
+  "source": 62,
+  "cta": 26
+ },
+ "voice_rules": [
+  {
+   "pattern": "ԵՒ",
+   "message": "write «ԵՎ», never «ԵՒ»"
+  },
+  {
+   "pattern": "[Ա-և]:",
+   "message": "a Latin colon after an Armenian word: the Armenian full stop is «։»"
+  },
+  {
+   "pattern": "\\d[\\d\\s.,]*\\s*(%|֏|դրամ|AMD)",
+   "message": "a price or a percent: only when it is in the brand facts (checked by Aram before this step)",
+   "enabled": false
+  }
+ ],
+ "url_exempt_slots": [
+  "cta_sub"
+ ]
+}

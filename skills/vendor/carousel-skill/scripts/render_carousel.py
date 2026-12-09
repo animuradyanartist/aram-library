@@ -302,7 +302,7 @@ def build(card, total):
         k = card.get("scrim", .55); side = "0deg" if card.get("text_at", "bottom") == "bottom" else "180deg"
         ph = (f"<style>.card{{background:linear-gradient({side},{THEMES[t]['bg']} 0%,{THEMES[t]['bg']}{int(k*255):02x} 38%,{THEMES[t]['bg']}00 66%),"
               f"url(data:image/jpeg;base64,{data}) {card.get('photo_pos', '50% 50%')}/cover no-repeat;}}"
-              f".body-area{{justify-content:{'flex-end' if side == '0deg' else 'flex-start'};}}.arc,.arc2{{display:none}}</style>")
+              f".body-area{{justify-content:{'flex-end' if side == '0deg' else 'flex-start'};}}.arc,.arc2{{display:none}}.idx,.kicker{{color:{THEMES[t]['fg']};text-shadow:0 1px 10px rgba(0,0,0,.55)}}</style>")
     return (f"<!DOCTYPE html><html lang='{CFG.get('lang', 'en')}'><head><meta charset='utf-8'>{head(t)}{ph}</head><body>"
             f"<div class='card {ty}'>{top(card, total)}"
             f"<div class='body-area'>{b}</div>{foot(card, t, cover=(ty=='cover'))}</div></body></html>")

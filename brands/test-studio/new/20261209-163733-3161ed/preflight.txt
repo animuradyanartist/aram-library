@@ -1,0 +1,3 @@
+WARN   slide 2: theme 'paper' repeats the previous slide, alternate so the swipe has rhythm
+
+0 errors, 1 warnings across 5 slides
