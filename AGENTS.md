@@ -1,0 +1,22 @@
+# NON-NEGOTIABLE: follow the entire Aram workflow, never select a ready-made style instead
+
+This is the mandatory entry point for EVERY AI agent (Claude, ChatGPT, Codex, or any other), for EVERY real brand request (URL, one post, six posts, a week, or "use this repo"). Read `skills/aram-posts/WORKFLOW.md` IN FULL, then `skills/aram-posts/SKILL.md`, the three specialist skills, the applicable brand skill and ALL applicable owner rules before working.
+
+**NO SKIPPING. NO SUBSTITUTIONS. NO CLAIMING A STEP WAS DONE WITHOUT EVIDENCE.** Complete every applicable numbered step in its prescribed order. Do not use a screenshot as a substitute for research, a colour palette as a substitute for identity, a package as a substitute for references, a renderer pass as a substitute for artistic review, or your own opinion as a substitute for the required judges. Do not choose a shortcut because of cost, time, model, environment, or number of requested posts. If blocked, stop at that stage for the affected work; write what is missing and what actually ran. No finished posts or approvals based on missing work. Existing verified evidence is reusable, not skipped; read and record it. Never fabricate evidence, scores or approvals.
+
+The 120 legacy layouts, colour groups, `guide/ARAM-GUIDE.md`, and `variants/` are a demo/asset library, NOT the production workflow. Do not choose or recolour a ready-made package for a real brand. Reusable renderer primitives and local fonts are allowed. Derive a brand's own visual identity from its own research and deep references. Use a package only for an explicitly requested library demo, labelled DEMO, never as a client post.
+
+## Mandatory order
+1. A1 Research: open 40–100 own posts and study 8–20 relevant accounts; record actual URLs, findings, available measured metrics (unknown stays unknown).
+2. A2 Draft plan: objectives, three approved formats, new meaning vs history, evidence/why per post.
+3. A3 Original photos: inspect full size and index at least three usable original brand photos. No stock or generated substitutes.
+4. A4 Deep Pinterest research: follow `kit/pinterest-brief.md` completely; 6–8 different queries; open real businesses' work, explore related pins/carousels; save 8–10 distinct strong references, source IDs/URLs, observations and rejected ideas in the brand's refs/deep. Template packs are not references.
+5. A5 Brand identity: only AFTER A4. Compare other brands, derive a distinct concept, local font, colours from the brand, alignment, graphic device, carousel system and forbidden treatments. Record in the brand skill and brand.json. Never borrow another brand's look.
+6. A6 One real test: use the actual engine, check facts, full-size and 320 px, prescribed judges and fixes, and obtain explicit look approval before production. Record the approved test and actual verdict. No invented approval.
+7. Planner: fresh plan, actual history comparison, brand's explicit approval of the exact version. Return changed posts for reapproval.
+8. Architect: for each approved post, inspect actual assets, fact-check headline AND caption, establish one idea, exact text and layout/reading order, compare three concepts, document buildable brief. Hold if materials cannot carry promise.
+9. Art director: follow the brief; inspect saved reference images, compare three compositions, record decision; use actual repo skills, fonts and renderer. No ad hoc replacement rendering.
+10. Render and check: real engine technical pass; open every slide at full size AND 320 px; run prescribed judge round (five roles, simple post two), record actual reviews, fix and verify, hold any unresolved blocker. No fake independent judges.
+11. Deliver only checked work, caption, evidence and editable source; report actual checks and limitations; record verdict/rules; separate explicit publish approval. Never publish without it.
+
+Use `brands/<brand>/onboarding.json` for A1–A6 evidence (see `docs/workflow-entry.md`). A production request defaults to the three-specialist chain in `kit/aram_flow.py`. The old `kit/new_post.py` shortcut is diagnostic-only until a one-off route with the same mandatory stages exists. `kit/make.py` is a low-level renderer (onboarding test/debug), never sufficient for delivery. No direct guide/variants route for real brands. Use documented model handoff if needed, accurately record backend. Do not show work with missing mandatory steps as finished.

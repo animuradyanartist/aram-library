@@ -4,6 +4,10 @@ Written 9 Dec 2026 from the real order in which the Ket Yoga and Nish posts were
 
 Aram works alone. The owner is asked for three things only: photos, facts, and a yes to publish. Everything else is decided here.
 
+## Mandatory execution contract
+
+Read `AGENTS.md` in full. Every step A1–A6 and B1–B14 is mandatory in its stated order when applicable; Part C and D do not waive Part A or B. Existing evidence may be reused only after it is inspected and recorded. No research, references, identity, planner, architect, art director, actual rendering, review or approval may be skipped. A blocked step means HOLD affected work, never substitute a legacy package or invented evidence. The only exceptions are explicitly defined in this file (e.g. simple posts have no photo and two judges); record why the step does not apply. `kit/workflow_gate.py` checks onboarding evidence before production; `docs/workflow-entry.md` documents the gate.
+
 ## Part A. A new brand (once per brand)
 
 | # | Step | Output | Stop if |
@@ -11,7 +15,7 @@ Aram works alone. The owner is asked for three things only: photos, facts, and a
 | A1 | **Research** the brand's Instagram in the owner's Chrome, read-only (40–100 own posts, 8–20 similar accounts). Every number comes from a page that was opened. | `docs/plans/<brand>-research.md` | no browser: work only from what is saved, say so |
 | A2 | **Plan** one week, always these three: picture post (one photo with the headline), 3-slide carousel, SIMPLE post without an image (owner, 9 Dec 2026). One "why" line per post resting on a measured number. | `docs/plans/<brand>-plan.md` | the research is of the wrong account: mark every line "needs the client's confirmation" |
 | A3 | **Photos**: put the brand's own photos in `photos/<brand>/own/`, write `index.txt` (one line per photo: what is in it, sharp or soft, where it is calm). | the folder + index | fewer than 3 usable photos: ask the client for photos, build nothing yet |
-| A4 | **References**: deep Pinterest search by `kit/pinterest-brief.md` (real businesses of the same trade, not template packs). Owner's references outrank mine. | `brands/<brand>/refs/deep/` + `notes.md` | |
+| A4 | **References**: deep Pinterest search by `kit/pinterest-brief.md` (real businesses of the same trade, not template packs). Owner's references outrank mine. | `brands/<brand>/refs/deep/` + `notes.md` | fewer than 6 queries or 8 distinct sourced real-business references: hold identity |
 | A5 | **The look**, from A4 only. Headline font from `fonts/` first, a different one from every other brand. Colours read from the brand's own photos or logo. ONE graphic device. Write it in the brand skill under "The brand's OWN look" and in `brand.json`. | `skills/<brand>/SKILL.md`, `brands/<brand>/brand.json` | the look could be another brand's with new colours: start A5 again |
 | A6 | **One test post** through Part B. The owner sees it and says yes or no to the look before a whole week is built. | one picture | |
 
@@ -25,7 +29,7 @@ Aram works alone. The owner is asked for three things only: photos, facts, and a
    - If it cannot: do NOT build a placeholder. Hold the post and ask for exactly what is missing (which photo, which fact).
 4. **Choose and read the photo.** Open it at full size. Write down: the calm zone for text, the dark rectangle that will steal the eye (TV, window), and the real edges with their pixel coordinates if lines will be drawn on them.
 5. **Name the one idea** of the post, taken from the brand's look (a headline hung on two real edges; a drawing that becomes the render; a diagram with one dimension line). "A headline on a photo" is not an idea.
-6. **Write the week file** `brands/<brand>/weeks/<week>.json`: copy the nearest post of the same kind, change photo, words, coordinates. A need no template covers is added to the engine as an option, never as a one-off script.
+6. **Write the week file** `brands/<brand>/weeks/<week>.json`: use the engine schema and design a composition from the approved brand-specific concept and the brief. Do not select a legacy package or copy another brand's layout. A need no template covers is added to the engine as an option, never as a one-off script.
 7. **Build**: `python3 kit/make.py <brand> <week>` until it prints `CHECKS OK`.
 8. **Own check, with the eyes, at full size AND at 320 px.** Do this properly: it is free, a judges round is not. Look for:
    - headline readable at 320 px; the headline, not a dark object, is the first thing seen;

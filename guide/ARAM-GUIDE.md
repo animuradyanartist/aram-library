@@ -1,3 +1,7 @@
+# LEGACY PACKAGE LIBRARY — EXPLICIT DEMOS ONLY
+
+For a real brand use `../AGENTS.md` and `../skills/aram-posts/WORKFLOW.md` in full. No package selection/recolouring as a substitute for research, Pinterest references, brand identity or the three specialists. This guide is not a production entry point.
+
 # Արամի ուղեցույց․ ինչպես հավաքել փոստ գրադարանից
 
 Տարբերակ 2 · 28 նոյեմբերի 2026
