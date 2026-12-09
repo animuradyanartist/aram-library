@@ -18,6 +18,23 @@ def small(src, dst):  # 320 px copy: sips on macOS, Pillow elsewhere
         im = Image.open(src); im.thumbnail((320, 320)); im.save(dst, quality=90)
     except ImportError: print('NO SMALL COPIES: install Pillow (pip install pillow)')
 
+def sketch(src, dst, size, pos, ink, erase=(), minlen=70, eps=1.6):  # contour drawing of the exact inset crop, as even 2 px lines (needs opencv): smooth away texture, Canny, drop short specks
+    import cv2, numpy as np
+    w, h = size; im = cv2.imread(src); k = max(w / im.shape[1], h / im.shape[0])
+    im = cv2.resize(im, (round(im.shape[1] * k), round(im.shape[0] * k)), interpolation=cv2.INTER_AREA)
+    px, py = [float(v.strip('%')) / 100 for v in pos.split()]
+    x0, y0 = round((im.shape[1] - w) * px), round((im.shape[0] - h) * py); c = im[y0:y0 + h, x0:x0 + w]
+    for _ in range(3): c = cv2.bilateralFilter(c, 9, 50, 9)
+    e = cv2.Canny(cv2.GaussianBlur(c, (0, 0), 1.8), 10, 42, L2gradient=True)
+    for poly in erase: cv2.fillPoly(e, [np.array(poly, np.int32)], 0)   # areas of pure texture (blanket, curtain) the contour finder cannot draw cleanly
+    cs, _ = cv2.findContours(e, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE); big = np.zeros((h * 3, w * 3), np.uint8)
+    for cn in cs:                                 # each thin edge becomes a simplified polyline: straight where the room is straight, no pixel wobble
+        if len(cn) < 2 * minlen: continue         # a contour runs along a thin edge and back, so its length is twice the edge's
+        cv2.polylines(big, [(cv2.approxPolyDP(cn, eps, True) * 3).astype(np.int32)], True, 255, 6, cv2.LINE_AA)
+    a = cv2.resize(big, (w, h), interpolation=cv2.INTER_AREA)
+    r, g, b_ = [int(ink[i:i + 2], 16) for i in (1, 3, 5)]
+    cv2.imwrite(dst, np.dstack([np.full_like(a, b_), np.full_like(a, g), np.full_like(a, r), a]))
+
 def md(s):  # *x* -> <i>x</i>, | -> <br>
     s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s).replace('|', '<br>')
     # the Armenian question mark fuses with the letter under it at small sizes: set it larger, raised, with air
@@ -40,7 +57,7 @@ def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*w
     if b.get('head_font') == 'display':   # one of Aram's own Armenian display fonts (fonts/*.ttf, caps designs) + its matched Latin partner
         return (f"@font-face{{font-family:'AramHead';src:url('head.ttf');unicode-range:U+0530-058F,U+002D}}"   # the hyphen too: Train One draws it as two strokes, which reads as '='
                 f".h{{font-family:'AramHead','{b.get('head_latin', 'Train One')}',sans-serif;font-stretch:100%;font-weight:400;line-height:{b.get('head_lh', 1.16)};letter-spacing:{b.get('head_track', '.02em')}}}"
-                ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0;font-weight:400;-webkit-text-stroke:.03em currentColor}.sub{font-weight:400;font-stretch:90%}.lab{font-weight:500;letter-spacing:.2em}")
+                ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0 -.1em;font-weight:400}.sub{font-weight:400;font-stretch:90%}.lab{font-weight:500;letter-spacing:.2em}")
     return ''
 
 def ln(x, y, w, h=1.8, c='#fff', o=.9): return f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{c};opacity:{o}"></div>'
@@ -68,7 +85,7 @@ def chrome(p, b, c):
     out = ''
     c = p.get('chrome_ink', c)
     if p.get('brand', True) is not False and b.get('name_style') == 'vertical':
-        out += f'<div class="t lab" style="left:{p.get("brand_x", 88)}px;top:76px;font-size:22px;transform-origin:0 0;transform:rotate(90deg);color:{p.get("brand_ink", c)}">{b["name"]}</div>'
+        out += f'<div class="t lab" style="left:{p.get("brand_x", 88)}px;top:{p.get("brand_top", 76)}px;font-size:22px;transform-origin:0 0;transform:rotate(90deg);color:{p.get("brand_ink", c)}">{b["name"]}</div>'
     elif p.get('brand', True) is not False:
         out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
     l, r = p.get('foot', b.get('foot', ['', '']))
@@ -95,6 +112,7 @@ def extras(p, c):
     m = p.get('measure')                      # a true dimension line: {"x":1004,"top":208,"bottom":1062,"label":"հատակ"}
     if m:
         x, t, bt = m['x'], m['top'], m['bottom']
+        c = m.get('ink', c)
         out += ln(x, t, 1.8, bt - t, c) + ln(x - 17, t, 36, 1.8, c) + ln(x - 17, bt, 36, 1.8, c)
         side = (lambda: f'left:{x + 30}px') if m.get('side') == 'right' else (lambda: f'right:{1080 - x + 30}px')
         if m.get('label'): out += f'<div class="t lab" style="{side()};top:{bt - 15}px;font-size:24px;color:{c}">{m["label"]}</div>'
@@ -117,6 +135,10 @@ def post(p, b):
         if ins:
             x, y, w, h = ins['box']
             out += f'<img src="{ins["photo"]}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;object-position:{ins.get("pos", "50% 50%")}">'
+            if ins.get('sketch'):                # the left part of the inset as a line drawing of the SAME photo, the rest as the photo: "drawing becomes room"
+                sx = round(w * ins['sketch'])
+                out += (f'<div class="a" style="left:{x}px;top:{y}px;width:{sx}px;height:{h}px;overflow:hidden;background:{p.get("bg", b["flat"])}"><img src="{ins["photo"]}-lines.png" style="left:0;top:0;width:{w}px;height:{h}px"></div>'
+                        + ln(x + sx, y - 22, 1.8, h + 44, c) + f'<div class="a" style="left:{x + sx - 4}px;top:{y - 26}px;width:9px;height:9px;border-radius:50%;background:{c}"></div><div class="a" style="left:{x + sx - 4}px;top:{y + h + 18}px;width:9px;height:9px;border-radius:50%;background:{c}"></div>')
             for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)) if ins.get('marks', True) else ():
                 out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
         if p.get('rule_y'): out += ln(490, p['rule_y'], 100, 1.6, c, .7)
@@ -143,8 +165,11 @@ def main():
         for n in filter(None, [p.get('photo'), (p.get('inset') or {}).get('photo')]): 
             own = L + b['photos'] + f'/{n}.jpg'   # the brand's own photo first; else Aram's stock by field (owner's rule of 9 Dec 2026: stock allowed when own photos are not enough)
             shutil.copy(own if os.path.exists(own) else glob.glob(L + f'photos/stock/*/{n}.jpg')[0], OUT + n + '.jpg')
+    for p in posts:
+        ins = p.get('inset') or {}
+        if ins.get('sketch'): sketch(OUT + ins['photo'] + '.jpg', OUT + ins['photo'] + '-lines.png', ins['box'][2:], ins.get('pos', '50% 50%'), p.get('ink', b['ink']), ins.get('sketch_erase', ()))
     if b.get('head_file'): shutil.copy(L + b['head_file'], OUT + 'head.ttf')
-    html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wdth,wght@62.5..100,100..900&family=Noto+Serif+Armenian:wdth,wght@62.5..100,300..700&family=Train+One&display=swap"><style>'
+    html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="' + os.path.relpath(L + 'fonts/google/fonts.css', OUT) + '"><style>'   # the repo's own copies of the Noto / Train One / Imperial Script / Squada One files: no network needed
      + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(f'<div style="display:contents;--acc:{p.get("accent", b.get("head_accent", "inherit"))};--hs:{p.get("head_stroke", 0)}px">' + post(p, b) + '</div>' for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
     open(OUT + 'index.html', 'w').write(html)
     json.dump([p['name'] for p in posts], open(OUT + 'names.json', 'w'))

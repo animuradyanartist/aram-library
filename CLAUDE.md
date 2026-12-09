@@ -14,8 +14,12 @@ All paths in the skills are relative to the repo root. Older notes may mention `
 ## One-time setup
 ```bash
 npm run setup
+python3 -m pip install -r requirements.txt
 ```
-Needs Node 18+, Python 3.9+ and internet (pages load Noto fonts from Google Fonts). On macOS nothing else. On Linux or Windows also `pip install pillow` (used for the 320 px copies).
+Needs Node 18+ and Python 3.9+. `npm run setup` installs the renderer and its browser; the Python packages (Pillow, numpy, OpenCV) are used by the engine for photo work and the 320 px copies.
+
+## Fonts
+Every typeface the library uses is in `fonts/`: the Armenian display faces as `.ttf` (Bebas, Olive, Bahamas, Artsakh, Cosi, Garun, Zaritap, Coronet, Allegro) and the open-licence Google faces in `fonts/google/` (Noto Sans Armenian, Noto Serif Armenian, Noto Serif Display, Train One, Imperial Script, Squada One, with `fonts.css`). The engine (`kit/make.py`) loads only these local files. The older package builders in `guide/` and `variants/` still link Google Fonts online for the same families; offline, point them at `fonts/google/fonts.css`.
 
 ## Make a week of posts
 ```bash
