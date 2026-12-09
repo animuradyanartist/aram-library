@@ -1,0 +1,43 @@
+{
+  "ok": false,
+  "seen_at": ["320"],
+  "first_seen": "The white centred serif headline «Աթոռն էլ յոգայի մաս է» in the upper third, then the large upside-down head of curly hair and the grey-sleeved arm sweeping diagonally across the lower two thirds.",
+  "slides": [
+    {
+      "slide": 1,
+      "scores": {
+        "hook": {
+          "score": 6,
+          "evidence": "The headline reads cleanly at 320 px (letters checked: Աթոռն էլ / յոգայի մաս է, only «յոգայի» slanted) over the soft orange-brown wall, so the claim 'the chair is part of yoga' lands. But the picture does not prove it in two seconds: the woman is cropped so tight that she reads as a grey torso, a curly head hanging upside down and a hand; the chair seat under her right hand is only a dark slab at the lower-right edge (about x 230-320, y 300-350) and is not recognisable as a chair. The clearly readable chairs are the out-of-focus folding chairs in the background on the right, not the one holding her. The back-bend pose itself is hard to parse at feed size."
+        },
+        "action": {
+          "score": 6,
+          "evidence": "Footer «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» left and «+374 93 228732» right is correct, quieter than the headline and readable when looked at, but tiny (about 7 px caps) at 320. There is no on-image invitation (no 'write to us / first class'); the stated action exists only in the caption. The sub-line «Այն պահում է, որ դիրքը հարմարվի քեզ» is a useful takeaway but at about 9 px it is at the edge of legibility in a feed."
+        }
+      },
+      "defects": [
+        {
+          "element": "photo crop / chair",
+          "problem": "The chair that carries the claim is not identifiable at 320 px: only a dark edge under the hand at lower right; the woman is cropped so close that the supported back bend does not read at a glance.",
+          "fix": "Crop wider or shift the frame so the chair seat and at least one chair leg plus her whole arched body are visible at the right; let the head and hand be smaller."
+        },
+        {
+          "element": "sub-line",
+          "problem": "«Այն պահում է, որ դիրքը հարմարվի քեզ» is roughly 9 px tall at 320 px and thin over a mid-tone background; strangers will skip it.",
+          "fix": "Raise its size modestly (about 1.2x) or slightly strengthen the brown tone behind it."
+        },
+        {
+          "element": "footer / action",
+          "problem": "No visible next step on the image; address and phone are very small and there is no cue to message for a first class.",
+          "fix": "Optionally add a short small line such as an invitation to write for a first class near the footer, kept quieter than the headline; or accept the caption as the only call to action."
+        },
+        {
+          "element": "headline zone",
+          "problem": "An out-of-focus second figure (head and shoulder) sits behind the left part of the headline around y 90-130, adding a busy shape under «Աթոռն» and «յոգայի».",
+          "fix": "Deepen the warm tone slightly on the left of the headline or nudge the crop so the background figure is out of the text block."
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

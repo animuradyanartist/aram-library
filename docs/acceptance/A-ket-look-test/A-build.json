@@ -1,0 +1,185 @@
+{
+ "post": "p1",
+ "result": "held: defects left after the allowed fixes",
+ "files": [
+  "brands/ket/flow/2026-12-14-r1/package/p1-8b507541/p1.png"
+ ],
+ "checks": [
+  "facts guard (numbers, prices, «ԵՒ», image and caption)",
+  "own-photo check",
+  "kit/make.py automatic checks: CHECKS OK: 5 text boxes, 1 pictures",
+  "verification after fix 2 (handoff): 34 defects"
+ ],
+ "defects_left": [
+  {
+   "element": "verify: photo crop / chair (lower right)",
+   "problem": "The chair under her hand is still a dark grey slab with no seat shape or legs, so the hero image does not prove 'the chair holds her'. The crop is even tighter, and the head is cut by the bottom edge.",
+   "fix": "Pull the crop out on k01 (less zoom, frame lower and to the right) so the chair seat edge and a leg or frame bar show and the whole arc from hands to head fits. If k01 cannot show it, choose a photo where the chair support is legible."
+  },
+  {
+   "element": "verify: text stack vs. body",
+   "problem": "The sub (left end at x≈195, y≈445) touches the edge of the grey sleeve, and the CTA line at y≈505 sits just above the shoulder. There is no free band between text and body.",
+   "fix": "Tighten the stack and move it up about 50-70 px, or drop one level (move the CTA to the bottom), so a clear band of wall stays above the shoulder."
+  },
+  {
+   "element": "verify: headline «յոգայի»",
+   "problem": "It still sits over the blurred second student's bent body (x≈150-450, y≈250-430).",
+   "fix": "Shift the stack so the slanted word falls on the wall or curtain, or tone that small area lightly."
+  },
+  {
+   "element": "verify: sub «Աթոռը պահում է քեզ, դիրքը՝ հարմարվում»",
+   "problem": "The heavy bold sans at about 34 px is nearly as loud as the headline and flattens the hierarchy.",
+   "fix": "Set it in a regular weight (the serif, or sans 500) about 28-30 px, so it steps down clearly from the headline."
+  },
+  {
+   "element": "verify: footer / facts",
+   "problem": "Address and phone were removed. The recorded layout rule says facts go small at the bottom (address left, phone right), and the CTA alone at 320 px is about 6 px tall.",
+   "fix": "Bring back a small footer on the plain floor area or the bottom margin, clear of the hands and hair (or put the CTA at the bottom with the phone)."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: feed: photo crop / chair not identifiable",
+   "fix": "The support under the hand at the lower right is still a dark block with no legs or seat outline. The crop is tighter, and the head is cut at the bottom."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: feed: background figure behind the headline",
+   "fix": "The blurred bent student is still behind «յոգայի» and the left of «Աթոռն» (x≈150-450, y≈250-430)."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: type: sub too close to the headline / crosses figures / low contrast",
+   "fix": "The gap above the sub opened (to about 70 px) and the contrast is fine. But the sub's left end still meets the grey sleeve at x≈195, and the bold weight removes the step down in hierarchy."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: type: upper stack at equal intervals",
+   "fix": "Name to label is now about 70 px, but the stack grew to five levels (name, label, headline, sub, CTA). The sub and CTA are again close, and the stack still reads as one dense block."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: photo: sub touches sleeve, no free band",
+   "fix": "The sub starts at x≈195, y≈445, at the sleeve edge. The CTA at y≈505 sits right above the shoulder, so there is no free band."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: photo: «յոգայի» over the second student",
+   "fix": "The slanted word is still over the blurred bending body."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: facts: right-edge chair not legible",
+   "fix": "It is still a dark cropped surface with no chair form."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: art: chair reads as a flat dark slab",
+   "fix": "It is unchanged: a dark grey block with one light edge and no legs or frame."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: art: pose and head ambiguous, head cut",
+   "fix": "The head is still cut by the bottom edge. At 320 px the body reads as a large grey diagonal mass. The back bend reads a bit better, but she is not shown as held by a chair."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 hook 6/10",
+   "fix": "The headline lands, but the picture still does not prove the chair claim. Score: 6."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 action 6/10",
+   "fix": "Now 7. The CTA was added, but it is about 6 px at 320 and the contact facts are gone from the image."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 typography 7/10",
+   "fix": "Still 7. The marks are correct, but the bold sub and the five-level stack flatten the hierarchy."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 craft 6/10",
+   "fix": "Now 7. The tone is fixed and the curtain is orange, but the crop still hides the chair and cuts the head."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 composition 6/10",
+   "fix": "Still 6. Type is off the hands now, but the stack still meets the shoulder and «յոգայի» still sits on the background figure."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 copy_truth 6/10",
+   "fix": "Now 8. The copy is fixed; the image still does not show the chair as a chair."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 concept 6/10",
+   "fix": "Still 6. The chair under her hands is unreadable."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 brand 8/10",
+   "fix": "Now 7. The recorded footer (address left, phone right) was removed."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 format 7/10",
+   "fix": "Still 7."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 mean 6.44 below 9",
+   "fix": "The new mean is about 6.8."
+  },
+  {
+   "element": "slide 1 hook",
+   "problem": "6/10, below 9: At 320 px the headline «Աթոռն էլ / յոգայի մաս է» reads at once, and so does the bold sub «Աթոռը պահում է քեզ, դիրքը՝ հարմարվում». The picture still does not prove the claim. The crop is even tighter than before: the grey torso and arm fill about 65% of the frame and the curly head is cut by the bottom edge. Under her right hand the support is a dark grey block with one lighter edge (about x 780-1080, y 1040-1290 at full size), with no legs or seat outline. The only recognisable chairs are the blurred folding chairs in the background at the right.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 concept",
+   "problem": "6/10, below 9: The idea is right: a visible prop explains the method. But the hero image does not carry it. The chair holding her is unreadable, so the meaning depends on the words and on the out-of-focus background chairs.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 brand",
+   "problem": "7/10, below 9: These match the recorded Ket look: KET YOGA STUDIO in spaced serif at the top centre, spaced sans caps label, medium centred Noto Serif headline with one slanted «յոգայի», and the orange room in its own colour. One recorded layout rule is broken: there is no footer with the address at the left and the phone at the right. The bottom of the image has no facts at all.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 composition",
+   "problem": "6/10, below 8: The text block now has five levels (name y≈93, label y≈165, headline y≈240-350, sub y≈445, CTA y≈505) and fills the top 40%. The sub begins at x≈195, right at the edge of the grey sleeve. The CTA line at y≈505 sits just above the shoulder at x≈230-300, so the planned free band between text and body still does not exist. «յոգայի» (x≈300-550, y≈290-380) still sits on the blurred second student bending forward. The hands are now free of type.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 typography",
+   "problem": "7/10, below 8: Read letter by letter, the text is correct: «ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ԴԱՍԵՐ» in hand-typed capitals with no ԵՒ; «Աթոռն էլ / յոգայի մաս է» with only «յոգայի» slanted; «Աթոռը պահում է քեզ, դիրքը՝ հարմարվում» with a correct ՝; «ԳՐԻՐ ՄԵԶ ԱՌԱՋԻՆ ԴԱՍԻ ՀԱՄԱՐ». The line breaks follow the meaning. The hierarchy is muddy: the sub is a heavy bold sans at about 34 px and is visually almost as loud as the headline. There are also two spaced-caps sans lines (label and CTA) of similar size, so the stack reads as five similar steps.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 craft",
+   "problem": "7/10, below 8: The top tone is lighter than before: the curtain at the upper right is a clear orange again, and the left top is dark only where the wall panel is dark. There is no bottom darkening and there are no drawn shapes. The crop is the weak point: the head is cut by the bottom edge, and the zoom makes the woman's sleeve and arm a huge soft mass while the chair edge remains a featureless dark block.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 copy_truth",
+   "problem": "8/10, below 9: The label now says «… ԴԱՍԵՐ», which fits the bio's 'Iyengar-inspired' classes. The caption reads «Մեր Այենգարի մոտեցմամբ դասերին աթոռներ և բլոկներ կտեսնես» with no ropes and no whole-studio claim. The register is informal throughout (կտեսնես, քո, Ուզո՞ւմ ես, գրի՛ր). The new sub is natural. The image still under-tells the truth of 'the chair holds her', because the chair is not visible as a chair.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 action",
+   "problem": "7/10, below 8: The CTA «ԳՐԻՐ ՄԵԶ ԱՌԱՋԻՆ ԴԱՍԻ ՀԱՄԱՐ» is now on the image and is quieter than the headline. At 320 px it is about 6 px tall caps and hard to read. Address and phone were removed from the image, so a reader sees no way to reach the studio without opening the caption.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 format",
+   "problem": "7/10, below 8: A single picture is right for one object-and-claim idea. Five stacked text elements are more than one picture needs, though.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1",
+   "problem": "mean 6.78/10 is below 9",
+   "fix": "Raise the weakest dimensions."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Rendered by hand with kit/make.py: a debug or trial render. Production posts come only from kit/aram_flow.py (AGENTS.md).
