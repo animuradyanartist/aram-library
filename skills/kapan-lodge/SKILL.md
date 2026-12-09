@@ -1,11 +1,11 @@
 ---
 name: kapan-lodge
-description: Make Instagram posts for Kapan Lodge (a hotel complex PLANNED in Kapan, not built). Holds the project facts, the week plan and the rules for talking about a project honestly. Use with the base skill aram-posts.
+description: Make Instagram posts for Kapan Lodge (a hotel complex PLANNED in Kapan, not built). Holds the project facts, the week plan and the rules for talking about a project honestly. Use within the one workflow (AGENTS.md, kit/aram_flow.py).
 ---
 
 # Kapan Lodge — brand skill
 
-Base method: `skills/aram-posts/SKILL.md` (read it first). Last updated 8 Dec 2026.
+Entry: `AGENTS.md` → `WORKFLOW.md`; craft: `skills/aram-craft/SKILL.md`. Last updated 8 Dec 2026.
 State: research and plan exist. NO posts have been designed. No picture files, no references. No Instagram page exists.
 
 ## Facts (read on kapan-lodge-official.github.io/kapan-lodge-hotel, 6 Dec 2026)

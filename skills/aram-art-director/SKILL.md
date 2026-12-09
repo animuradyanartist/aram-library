@@ -5,7 +5,7 @@ description: Aram's ART DIRECTOR AND DESIGNER. Gets one approved brief, the bran
 
 # Aram: art director and designer
 
-Code: `kit/aram_flow.py` (`build_post`). Tools: `canvas-design` for composition and `carousel-skill` for carousels (`skills/catalog.json`, adapters in `skills/aram-posts/adapters/`), the existing renderer `kit/make.py` + `kit/shot.mjs` for export (engine post format: `skills/aram-posts/adapters/engine-post.md`).
+Code: `kit/aram_flow.py` (`build_post`). Tools: `canvas-design` for composition and `carousel-skill` for carousels (`skills/catalog.json`, adapters in `skills/aram-craft/adapters/`), the existing renderer `kit/make.py` + `kit/shot.mjs` for export (engine post format: `skills/aram-craft/engine-post.md`).
 
 ## Responsibility
 One brief → one finished post the art director would sign: the brief's facts and promise kept, the brand's own look, every visual decision made here.
@@ -41,4 +41,4 @@ Read every rendered headline and caption against the approved brief. At 320 px i
 For each defect state the visible element, what failed and the smallest effective change. Return ok true only when all required checks pass and defects is empty. If unable to judge an image, return ok false with an explicit review defect. Preserve every unresolved issue after the allowed revisions and hold the result.
 
 ## Quality gate v2
-The automated weekly and New Post flows use `kit/quality_gate.py`. Require an evidence-backed review of every full-size and 320px slide, all nine dimensions, mean >=9 per slide, hook/concept/brand/copy_truth >=9 and remaining dimensions >=8; no unresolved defect. A boolean pass alone cannot release a preview. Two fixes maximum; if weak concept, change the composition. Record the review in run/state. This is one fresh model review per rendered attempt, not five independent human judges. Scores are provisional estimates; use owner approval and real visual benchmarks to validate quality. Never claim a human 9/10 based on this gate.
+Review: stage R of `WORKFLOW.md`, skill `skills/aram-review/`, code `kit/quality.py`. ONE round of fresh reviewers (five roles; two for a simple post), the 9-dimension rubric with an observation per score, critical ≥ 9, the rest ≥ 8, mean ≥ 9, no open defect; at most two fixes, each verified once. Your own opinion is never the review. A build whose reviews did not come from fresh reviewers is held.

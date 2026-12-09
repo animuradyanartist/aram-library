@@ -1,22 +1,62 @@
-# NON-NEGOTIABLE: follow the entire Aram workflow, never select a ready-made style instead
+# START HERE — every AI agent, every request (Claude, ChatGPT, Codex, any other)
 
-This is the mandatory entry point for EVERY AI agent (Claude, ChatGPT, Codex, or any other), for EVERY real brand request (URL, one post, six posts, a week, or "use this repo"). Read `skills/aram-posts/WORKFLOW.md` IN FULL, then `skills/aram-posts/SKILL.md`, the three specialist skills, the applicable brand skill and ALL applicable owner rules before working.
+This repo makes Instagram posts for small brands at a professional studio's level: own research, own references, an identity per brand, three specialists, independent reviews. This file is the ONE entry point. It tells you where to start, what is authoritative, what you must produce, and when you may deliver.
 
-**NO SKIPPING. NO SUBSTITUTIONS. NO CLAIMING A STEP WAS DONE WITHOUT EVIDENCE.** Complete every applicable numbered step in its prescribed order. Do not use a screenshot as a substitute for research, a colour palette as a substitute for identity, a package as a substitute for references, a renderer pass as a substitute for artistic review, or your own opinion as a substitute for the required judges. Do not choose a shortcut because of cost, time, model, environment, or number of requested posts. If blocked, stop at that stage for the affected work; write what is missing and what actually ran. No finished posts or approvals based on missing work. Existing verified evidence is reusable, not skipped; read and record it. Never fabricate evidence, scores or approvals.
+## 1. Authority, in this order
+1. **`WORKFLOW.md`** — the stages, their order, inputs, outputs, done-criteria, gates. Read it in full before any brand work.
+2. **The owner's recorded rules** — `docs/owner-rules/*.md` (dated; they outrank your taste).
+3. **The role skills** — `skills/aram-onboarding/`, `skills/aram-planner/`, `skills/aram-architect/`, `skills/aram-art-director/`, `skills/aram-review/`: how each specialist works. Craft knowledge for the art director: `skills/aram-craft/`.
+4. **The brand** — `brands/<brand>/onboarding.json` (the index of its evidence), `brands/<brand>/brand.json`, `skills/<brand-long-name>/SKILL.md` (facts with sources, its own look, verdicts). The table in `skills/README.md` maps short and long names.
+Anything in `archive/` is history and a demo library, never a production source.
 
-The 120 legacy layouts, colour groups, `guide/ARAM-GUIDE.md`, and `variants/` are a demo/asset library, NOT the production workflow. Do not choose or recolour a ready-made package for a real brand. Reusable renderer primitives and local fonts are allowed. Derive a brand's own visual identity from its own research and deep references. Use a package only for an explicitly requested library demo, labelled DEMO, never as a client post.
+## 2. The non-negotiable rule
+**NO SKIPPING. NO SHORTCUTS. NO SUBSTITUTIONS. NO FABRICATED EVIDENCE.** Every applicable stage, in order, for every request: one post, a carousel, six posts, a week, "use this repo", or a brand URL. Never select or recolour a ready-made package, template or another brand's look. If a stage cannot be done, HOLD the affected work and write exactly what is missing and what actually ran. Never claim research, rendering, looking at an image or an independent review happened when it did not. Cost, time, model or environment is never a reason to skip.
 
-## Mandatory order
-1. A1 Research: open 40–100 own posts and study 8–20 relevant accounts; record actual URLs, findings, available measured metrics (unknown stays unknown).
-2. A2 Draft plan: objectives, three approved formats, new meaning vs history, evidence/why per post.
-3. A3 Original photos: inspect full size and index at least three usable original brand photos. No stock or generated substitutes.
-4. A4 Deep Pinterest research: follow `kit/pinterest-brief.md` completely; 6–8 different queries; open real businesses' work, explore related pins/carousels; save 8–10 distinct strong references, source IDs/URLs, observations and rejected ideas in the brand's refs/deep. Template packs are not references.
-5. A5 Brand identity: only AFTER A4. Compare other brands, derive a distinct concept, local font, colours from the brand, alignment, graphic device, carousel system and forbidden treatments. Record in the brand skill and brand.json. Never borrow another brand's look.
-6. A6 One real test: use the actual engine, check facts, full-size and 320 px, prescribed judges and fixes, and obtain explicit look approval before production. Record the approved test and actual verdict. No invented approval.
-7. Planner: fresh plan, actual history comparison, brand's explicit approval of the exact version. Return changed posts for reapproval.
-8. Architect: for each approved post, inspect actual assets, fact-check headline AND caption, establish one idea, exact text and layout/reading order, compare three concepts, document buildable brief. Hold if materials cannot carry promise.
-9. Art director: follow the brief; inspect saved reference images, compare three compositions, record decision; use actual repo skills, fonts and renderer. No ad hoc replacement rendering.
-10. Render and check: real engine technical pass; open every slide at full size AND 320 px; run prescribed judge round (five roles, simple post two), record actual reviews, fix and verify, hold any unresolved blocker. No fake independent judges.
-11. Deliver only checked work, caption, evidence and editable source; report actual checks and limitations; record verdict/rules; separate explicit publish approval. Never publish without it.
+## 3. The one production path
+```bash
+python3 kit/aram_flow.py onboarding <brand>                     # where the brand stands: O1–O6 done / missing, what is allowed
+python3 kit/aram_flow.py request <brand> --format picture       # one post (or carousel, or picture,carousel,simple), any day
+python3 kit/aram_flow.py run-sunday                             # the weekly plans of enrolled brands (brands/flow.json)
+python3 kit/aram_flow.py update reply.json                      # the brand's approval / change / button
+python3 kit/aram_flow.py briefs <brand> <run>                   # architect, approved version only
+python3 kit/aram_flow.py build <brand> <run> <post>             # art director + reviews; package only if it passes
+python3 kit/aram_flow.py show <brand> <run>                     # the whole chain for one run
+```
+- New brand: WORKFLOW.md stage O (research, plan, photos, references, identity), then `request <brand> --format picture --look-test`, then the owner's verdict with `approve-look`.
+- `kit/make.py` is the renderer the flow calls. Run by hand it makes a debug render marked NOT-FOR-DELIVERY.
+- Exit code 2 and `"result": "HELD"` means a gate stopped you: do the missing stage; do not route around it.
 
-Use `brands/<brand>/onboarding.json` for A1–A6 evidence (see `docs/workflow-entry.md`). A production request defaults to the three-specialist chain in `kit/aram_flow.py`. The old `kit/new_post.py` shortcut is diagnostic-only until a one-off route with the same mandatory stages exists. `kit/make.py` is a low-level renderer (onboarding test/debug), never sufficient for delivery. No direct guide/variants route for real brands. Use documented model handoff if needed, accurately record backend. Do not show work with missing mandatory steps as finished.
+## 4. Models and tools (model-independent)
+- Specialists and reviewers are called through `kit/aram_model.py`: the Anthropic API when `ANTHROPIC_API_KEY` is set, else the `claude` CLI if installed (`ARAM_CLI_MODEL`, default opus), else set `ARAM_MODEL_BACKEND=handoff` + `ARAM_HANDOFF_DIR`: each request is written as `req-NN-<purpose>.json` and waits for `ans-NN-<purpose>.json`. With handoff, the agent running the flow answers the specialist requests itself, and MUST answer every `judge-*` and `verify` request from a fresh context that did not design the post (a new subagent / a new chat), recording which.
+- `--answers file.json` replays pre-written answers (tests, or a specialist answer written by the operating agent). It is recorded everywhere; a review answered that way never counts, so the post is held.
+- Research and references need a real browser (Claude in Chrome, or any browser tool you have), read-only. Without one, O1/O4 are HELD.
+
+## 5. What you deliver, and when
+Only a post whose status is `ready for publish approval` (or, during onboarding, `look test ready…` to the owner only), from `brands/<brand>/flow/<run>/package/`. With it, in plain Armenian for the owner: the files, which photo is on which, your own wording, unconfirmed facts, every check that ran (technical, judges with their backend, verification) and what did not run. Nothing is published or sent to a client without the owner's explicit yes for that post.
+
+## 6. Setup
+```bash
+npm run setup                                 # the renderer (playwright-core + Chromium)
+python3 -m pip install -r requirements.txt    # Pillow, numpy, opencv, anthropic
+python3 -m unittest discover tests            # the gates and the chain, offline
+```
+Fonts: `fonts/` (Armenian display faces) and `fonts/google/` (open licence, local). `fonts/coronet.ttf` has an unknown licence: samples only.
+
+## 7. Where things are
+| Path | What |
+|---|---|
+| `WORKFLOW.md` | the authoritative stages |
+| `kit/aram_flow.py` | the only production path (orchestrator) |
+| `kit/gate.py` | onboarding evidence gate (O1–O6) |
+| `kit/brand.py` | one brand's context, rules, facts guard |
+| `kit/quality.py` | the one quality system: roles, rubric, thresholds, independence |
+| `kit/make.py`, `kit/shot.mjs` | the renderer and its technical checks |
+| `kit/aram_model.py` | model backends (api, cli, handoff) |
+| `skills/` | role skills, craft knowledge, one skill per brand, vendored design skills |
+| `brands/<brand>/` | brand.json, onboarding.json, refs/deep, flow/ runs, every render (history) |
+| `photos/<brand>/own/` | the brand's photos; `photos/stock/` only with a recorded owner yes per brand |
+| `docs/plans/`, `docs/research-notes/` | research and plans; `docs/owner-rules/` the owner's rules |
+| `docs/ARCHITECTURE.md` | why the repo is shaped this way; what was consolidated and archived |
+| `archive/` | the old package system, one-off scripts, demo brands, the old "new post" door: history only |
+
+Client photos and research are private: never make this repo public.

@@ -1,11 +1,11 @@
 ---
 name: gotravel
-description: Make Instagram posts for GO TRAVEL (gotravel.am), a Yerevan travel agency at Parpetsi 15. Holds the facts read from its own Instagram on 9 Dec 2026, its photos (Unsplash destination photos, owner's yes), its look "The boarding pass", and open gaps. Use with the base skill aram-posts and the weekly flow (kit/aram_flow.py).
+description: Make Instagram posts for GO TRAVEL (gotravel.am), a Yerevan travel agency at Parpetsi 15. Holds the facts read from its own Instagram on 9 Dec 2026, its photos (Unsplash destination photos, owner's yes), its look "The boarding pass", and open gaps. Use within the one workflow (AGENTS.md, kit/aram_flow.py).
 ---
 
 # GO TRAVEL — brand skill
 
-Base method: `skills/aram-posts/SKILL.md`. Weekly flow: `skills/aram-planner|aram-architect|aram-art-director`. Short name `gotravel` (`brands/gotravel/`). Written 9 Dec 2026.
+Entry: `AGENTS.md` → `WORKFLOW.md`; craft: `skills/aram-craft/SKILL.md`. Weekly flow: `skills/aram-planner|aram-architect|aram-art-director`. Short name `gotravel` (`brands/gotravel/`). Written 9 Dec 2026.
 
 ## Facts (read on instagram.com/gotravel.am in the owner's Chrome, 9 Dec 2026)
 - Bio: «GO TRAVEL - 17 տարի Հայաստանում»; «Վստահություն», «Պրոֆեսիոնալ թիմ», «Հաճելի միջավայր», «Մրցունակ գներ». Parpetsi 15, Yerevan. 2,530 posts, 127K followers. Website gotravel.am. A Telegram channel «Էլ ավելի մատչելի առաջարկներ» and a YouTube channel (@LianaSahakyanGo) are named in captions.
