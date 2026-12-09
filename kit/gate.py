@@ -55,7 +55,16 @@ def _text(d, keys, label):
 def _o1(root, base, d, cfg):
     r = d['research']
     _file(root, r['report']); _text(r, ('read_at', 'by'), 'O1')
-    _urls(r['own_posts'], 40, 'O1 own posts read'); _urls(r['competitors'], 8, 'O1 competitor accounts')
+    need = 40
+    ex = r.get('fewer_posts_approval')       # an account with fewer than 40 posts: every post read + the owner's recorded yes
+    if ex is not None:
+        total = r.get('profile_post_count')
+        if not (isinstance(ex, dict) and ex.get('by') == 'owner' and isinstance(total, int) and 0 < total < 40):
+            raise ValueError('O1: fewer_posts_approval needs by: owner and a profile_post_count below 40')
+        _text(ex, ('at', 'words'), 'O1 fewer_posts_approval'); _text(r, ('profile_post_count_seen',), 'O1')
+        need = total                         # all of them, not fewer
+    _urls(r['own_posts'], need, 'O1 own posts read' + ('' if need == 40 else f' (all {need} the profile has, owner-approved)'))
+    _urls(r['competitors'], 8, 'O1 competitor accounts')
 
 
 def _o2(root, base, d, cfg):

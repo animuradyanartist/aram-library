@@ -122,6 +122,21 @@ class Renderer(unittest.TestCase):
             os.remove(B / f'weeks/{wk}.json'); shutil.rmtree(B / f'kit-{wk}', ignore_errors=True)
 
 
+class FewerPosts(unittest.TestCase):
+    """An account with fewer than 40 posts passes O1 only with every post read AND the owner's recorded yes."""
+    def test_rule(self):
+        base = {'report': 'docs/plans/mygift-research.md', 'read_at': '2026-12-09', 'by': 'test', 'profile_post_count': 29,
+                'profile_post_count_seen': 'header', 'competitors': [f'https://www.instagram.com/c{i}/' for i in range(8)]}
+        posts = [f'https://www.instagram.com/p/x{i}/' for i in range(29)]
+        ok = {'by': 'owner', 'at': '2026-12-09', 'words': 'yes'}
+        run = lambda r: gate._o1(Path(L), Path(L) / 'brands/mygift', {'research': r}, {})
+        run(dict(base, own_posts=posts, fewer_posts_approval=ok))
+        with self.assertRaises(ValueError): run(dict(base, own_posts=posts))                                   # no owner yes
+        with self.assertRaises(ValueError): run(dict(base, own_posts=posts[:28], fewer_posts_approval=ok))     # not every post
+        with self.assertRaises(ValueError): run(dict(base, own_posts=posts, fewer_posts_approval=dict(ok, by='designer')))
+        with self.assertRaises(ValueError): run(dict(base, own_posts=posts, profile_post_count=45, fewer_posts_approval=ok))
+
+
 class Precheck(unittest.TestCase):
     """The two pre-review mistakes of the 9 Dec acceptance runs are caught before a fix is spent."""
     def run_pre(self, posts, caption=''):

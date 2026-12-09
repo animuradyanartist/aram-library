@@ -47,7 +47,13 @@
    "https://www.instagram.com/element.am/",
    "https://www.instagram.com/amio.bank/",
    "https://www.instagram.com/ameriabank/"
-  ]
+  ],
+  "fewer_posts_approval": {
+   "by": "owner",
+   "at": "2026-12-09",
+   "words": "Yes, 29 is enough",
+   "context": "asked: the account has only 29 posts and the gate needs 40; record that all 29 count as enough"
+  }
  },
  "draft_plan": "docs/plans/mygift-plan.md",
  "photos": {
