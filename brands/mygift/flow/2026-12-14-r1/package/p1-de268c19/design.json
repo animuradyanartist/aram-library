@@ -1,0 +1,142 @@
+{
+ "posts": [
+  {
+   "name": "p1",
+   "t": "flat",
+   "bg": "#6DCF39",
+   "ink": "#173F0E",
+   "brand_ink": "#173F0E",
+   "plan": "Wed 16 Dec, picture (look test): the recipient chooses",
+   "type_blocks": [
+    {
+     "role": "head",
+     "text": "Չգիտե՞ս՝|ինչ նվիրել։|Թող ինքն ընտրի",
+     "box": [
+      76,
+      170,
+      928
+     ],
+     "size": 88,
+     "align": "left",
+     "ink": "#173F0E"
+    },
+    {
+     "role": "sub",
+     "text": "Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը",
+     "box": [
+      76,
+      510,
+      928
+     ],
+     "size": 38,
+     "align": "left",
+     "ink": "#173F0E"
+    }
+   ],
+   "giftcard": {
+    "x": 150,
+    "y": 680,
+    "w": 800,
+    "h": 420,
+    "bg": "#FFFFFF",
+    "ribbon": "#173F0E",
+    "tiles": 5,
+    "tile": "#9ED67A",
+    "tilt": -4,
+    "band": 0.12,
+    "bow": 1.0,
+    "label": "MyGift",
+    "label_px": 30,
+    "tile_px": 84,
+    "tile_gap": 18,
+    "hband": 0.4,
+    "hband_w": 26,
+    "bow_at": "cross",
+    "label_gap": 150,
+    "bow_solid": true
+   },
+   "cta": "MyAmeria → Apps → MyGift",
+   "chrome_ink": "#173F0E",
+   "cta_x": 76,
+   "cta_bg": "#173F0E",
+   "cta_ink": "#FFFFFF"
+  }
+ ],
+ "caption": "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի 🎁\n\nMyGift-ով ընտրում ես առիթն ու գումարը, նշում մինչև 5 բրենդ և ավելացնում բարեմաղթանքդ։ Իսկ թե ինչ է նվերը, որոշում է ստացողը։\n\nՀղումն ուղարկիր ցանկացած մեսենջերով կամ էլ. փոստով։\n\nMyGift-ը հասանելի է Ամերիաբանկի MyAmeria հավելվածում՝ Apps բաժնում 💚",
+ "own_wording": [
+  "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի",
+  "Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը",
+  "caption, built from MyGift's own caption facts (25 Sep, 11 Nov, 7 Dec 2026)"
+ ],
+ "decisions": {
+  "alternatives": [
+   {
+    "name": "A: flat lime field, headline top, the MyGift card with five blank tiles below",
+    "reading_order": "headline, sub, card, action",
+    "weakness": "no people: the warmth must come from the words"
+   },
+   {
+    "name": "B: the card as an inset over a stock dinner-table photo (mg01)",
+    "reading_order": "photo, card, headline",
+    "weakness": "the photo would suggest a partner restaurant and a real event; the stock rule forbids that implication"
+   },
+   {
+    "name": "C: five tiles as a large grid filling the post, the headline inside one tile",
+    "reading_order": "grid, headline",
+    "weakness": "reads as an app screen or a template; the gift idea disappears"
+   }
+  ],
+  "chosen": "A",
+  "reason": "the identity recorded in O5: one object carries the idea, no photo implies a partner; checked first with precheck (debug render)",
+  "v2_by_eye": "after v1 was held at 8/10: sub 500 weight at 38 px (readable at 320 px); bow moved to the ribbon crossing so the wrap ties together; action pill flush left on the 76 px edge like all other type; card wordmark reduced to 28 px, below the 34 px name"
+ },
+ "fix_decisions": [
+  {
+   "alternatives": [
+    {
+     "name": "A: flat lime field, headline top, the MyGift card with five blank tiles below",
+     "reading_order": "headline, sub, card, action",
+     "weakness": "no people: the warmth must come from the words"
+    },
+    {
+     "name": "B: the card as an inset over a stock dinner-table photo (mg01)",
+     "reading_order": "photo, card, headline",
+     "weakness": "the photo would suggest a partner restaurant and a real event; the stock rule forbids that implication"
+    },
+    {
+     "name": "C: five tiles as a large grid filling the post, the headline inside one tile",
+     "reading_order": "grid, headline",
+     "weakness": "reads as an app screen or a template; the gift idea disappears"
+    }
+   ],
+   "chosen": "A",
+   "reason": "the identity recorded in O5: one object carries the idea, no photo implies a partner; checked first with precheck (debug render)",
+   "v2_by_eye": "after v1 was held at 8/10: sub 500 weight at 38 px (readable at 320 px); bow moved to the ribbon crossing so the wrap ties together; action pill flush left on the 76 px edge like all other type; card wordmark reduced to 28 px, below the 34 px name",
+   "v2_fix": "all five reviewers: the brief says five blank tiles, so the check mark is removed (the sub line carries «she chooses»); card larger and higher (gap to the sub closed); action pill filled dark green with white type (readable at 320 px); sub 600 weight; card wordmark moved clear of the bow"
+  },
+  {
+   "alternatives": [
+    {
+     "name": "A: flat lime field, headline top, the MyGift card with five blank tiles below",
+     "reading_order": "headline, sub, card, action",
+     "weakness": "no people: the warmth must come from the words"
+    },
+    {
+     "name": "B: the card as an inset over a stock dinner-table photo (mg01)",
+     "reading_order": "photo, card, headline",
+     "weakness": "the photo would suggest a partner restaurant and a real event; the stock rule forbids that implication"
+    },
+    {
+     "name": "C: five tiles as a large grid filling the post, the headline inside one tile",
+     "reading_order": "grid, headline",
+     "weakness": "reads as an app screen or a template; the gift idea disappears"
+    }
+   ],
+   "chosen": "A",
+   "reason": "the identity recorded in O5: one object carries the idea, no photo implies a partner; checked first with precheck (debug render)",
+   "v2_by_eye": "after v1 was held at 8/10: sub 500 weight at 38 px (readable at 320 px); bow moved to the ribbon crossing so the wrap ties together; action pill flush left on the 76 px edge like all other type; card wordmark reduced to 28 px, below the 34 px name",
+   "v2_fix": "all five reviewers: the brief says five blank tiles, so the check mark is removed (the sub line carries «she chooses»); card larger and higher (gap to the sub closed); action pill filled dark green with white type (readable at 320 px); sub 600 weight; card wordmark moved clear of the bow",
+   "v2_fix2": "verifier: tiles stay #9ED67A, now recorded in the identity (skills/mygift, onboarding look) because #DDF3CF was invisible at 320 px in round 1; bow drawn as solid flat loops, like the flat references (Headspace, Pointiti)"
+  }
+ ]
+}

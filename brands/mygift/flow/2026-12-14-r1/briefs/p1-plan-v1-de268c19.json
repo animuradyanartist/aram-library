@@ -1,0 +1,87 @@
+{
+ "status": "ready",
+ "return_reason": null,
+ "first_glance": "a white MyGift card with a dark-green bow and five empty places, on the brand's lime field",
+ "action": "open MyAmeria → Apps → MyGift",
+ "format": "picture",
+ "needs_picture": false,
+ "photo": null,
+ "type_solution": "the brand's own look: Noto Sans Armenian 800 flush left in #173F0E on the lime field, 2–3 lines at 80–88 px; sub in 400 at 36 px; the name «MyGift» top left; one quiet action line at the bottom",
+ "on_picture": {
+  "headline": "Չգիտե՞ս՝|ինչ նվիրել։|Թող ինքն ընտրի",
+  "sub": "Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը",
+  "label": "MyAmeria → Apps → MyGift"
+ },
+ "caption": "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի 🎁\n\nMyGift-ով ընտրում ես առիթն ու գումարը, նշում մինչև 5 բրենդ և ավելացնում բարեմաղթանքդ։ Իսկ թե ինչ է նվերը, որոշում է ստացողը։\n\nՀղումն ուղարկիր ցանկացած մեսենջերով կամ էլ. փոստով։\n\nMyGift-ը հասանելի է Ամերիաբանկի MyAmeria հավելվածում՝ Apps բաժնում 💚",
+ "main_visual": "the flat MyGift card (engine giftcard): five blank tiles = the brands still to be chosen",
+ "headline_place": "top half, flush left on the lime field",
+ "empty_space": "lime field between the sub and the card",
+ "reading_order": [
+  "headline",
+  "sub",
+  "the card with five empty places",
+  "MyAmeria → Apps → MyGift"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "«՞» on «Չգիտե՞ս» and «՝» after it, «։» after «նվիրել»",
+  "the card never under type; bow inside the post",
+  "tiles blank, no logos",
+  "the action line readable at 320 px",
+  "no phone mock-up, no gradient"
+ ],
+ "own_wording": [
+  "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի",
+  "Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը",
+  "caption, built from MyGift's own caption facts (25 Sep, 11 Nov, 7 Dec 2026)"
+ ],
+ "brand": "mygift",
+ "week": "2026-12-14-r1",
+ "plan_version": 1,
+ "post_id": "p1",
+ "post_rev": "de268c19",
+ "post": {
+  "day": "2026-12-16",
+  "format": "picture",
+  "audience": "MyAmeria users who have to give a gift and do not know what the person wants",
+  "goal": "make the core promise land in two seconds: you pick up to 5 brands, the recipient picks the gift; then open MyAmeria → MyGift",
+  "idea": "the doubt «what do I give?» answered by handing the choice over: a closed gift card with five empty places",
+  "question": "Չգիտե՞ս՝ ինչ նվիրել",
+  "promise": "Թող ինքն ընտրի",
+  "angle": "the giver's doubt, solved by letting go of the choice",
+  "topic": "the core promise: the recipient chooses",
+  "headline_draft": "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի",
+  "materials": [
+   {
+    "kind": "fact",
+    "need": "up to 5 brands, the recipient chooses",
+    "have": "captions 6 Jun, 11 Nov, 7 Dec 2026"
+   },
+   {
+    "kind": "fact",
+    "need": "where to find it",
+    "have": "MyAmeria → Apps → MyGift (3 Apr, 2 Oct 2026)"
+   }
+  ],
+  "unconfirmed": [
+   {
+    "what": "whether the bank's legal line must be on MyGift's own posts",
+    "why": "it is on the bank's posts, not on most of MyGift's own"
+   }
+  ],
+  "differs_from": [
+   {
+    "earlier": "MyGift 7 Dec «Ամանորյա լավագույն նվերը նա է, որն ընտրում է հենց ստացողը»",
+    "how": "same promise but without the season and without photos of people: the question a giver asks all year, answered by one object"
+   },
+   {
+    "earlier": "MyGift 2 Oct «Ինչպե՞ս ստեղծել անակնկալ» (how-to with phones)",
+    "how": "not how-to; one promise, no phone mock-up"
+   }
+  ],
+  "id": "p1",
+  "rev": "de268c19"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T17:19:28+00:00"
+}

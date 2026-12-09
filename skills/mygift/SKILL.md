@@ -19,7 +19,7 @@ Entry: `AGENTS.md` → `WORKFLOW.md`. Research: `docs/plans/mygift-research.md`.
 ## The brand's OWN look: «Ընտրությունը ներսում է» (the choice is inside)
 - Concept: the gift is a CHOICE, not an object. One flat MyGift card with a bow carries it, and five empty tiles on it stand for «մինչև 5 բրենդ».
 - Type: Noto Sans Armenian 800, width 100%, flush left, sentence case, 72–88 px, 2–3 lines. A sub line in 400 weight at 34–38 px. The name «MyGift» at the top left in 800, as the brand writes it.
-- Colour: the logo's lime #6DCF39 (measured from a screenshot; the exact value comes from the client's logo) as the flat field. Ink #173F0E (the logo green, darkened) for type and ribbon. Card white, tiles #DDF3CF.
+- Colour: the logo's lime #6DCF39 (measured from a screenshot; the exact value comes from the client's logo) as the flat field. Ink #173F0E (the logo green, darkened) for type and ribbon. Card white, tiles #9ED67A (#DDF3CF was invisible at 320 px in the 9 Dec look test).
 - Layout: headline in the top half on the flat field. The card in the lower half, tilted -5°, never under the type.
 - Device: the engine's `giftcard` (kit/make.py). Tiles are always blank, never real logos.
 - Photos (stock, owner's yes 9 Dec 2026): only as an inset showing an occasion (a dinner table, a wedding cake, a classroom, a living room), never as a MyGift customer or partner.

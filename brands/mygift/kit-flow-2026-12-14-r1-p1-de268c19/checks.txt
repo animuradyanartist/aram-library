@@ -1,0 +1,6 @@
+p1 "MyGift" x 76 197 y 72 118 34px 
+p1 "MyAmeria → Apps → MyGift" x 76 636 y 1212 1285 32px 
+p1 "Չգիտե՞ս՝ինչ նվիրել։Թող ի" x 76 855 y 161 485 88px 
+p1 "Դու ընտրում ես մինչև 5 բ" x 76 824 y 508 560 38px 
+p1 "MyGift" x 439 543 y 728 776 30px 
+CHECKS OK: 5 text boxes, 1 pictures

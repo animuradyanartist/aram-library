@@ -1,8 +1,8 @@
 # Aram internal notes: mygift, week 2026-12-14-r1
 
-Approved version: none yet. Model of the first plan: handoff (every later step: its own entry in state.json log, briefs, builds).
+Approved version: 1. Model of the first plan: handoff (every later step: its own entry in state.json log, briefs, builds).
 
-## Version 1 (planner, sent)
+## Version 1 (planner, approved)
 
 **p1 2026-12-16 picture** «Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի» (rev de268c19)
 - question: Չգիտե՞ս՝ ինչ նվիրել

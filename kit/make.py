@@ -57,7 +57,7 @@ CSS = ("html,body{margin:0;background:#1b1b1b}main{display:grid;grid-template-co
 def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*word*" means
     if b.get('head_font') == 'sans':
         return (f".h{{font-family:'Noto Sans Armenian',sans-serif;font-stretch:{b.get('head_stretch', 85)}%;font-weight:{b.get('head_weight', 300)};line-height:1.16;letter-spacing:-.005em}}"
-                f".h i{{font-style:normal;font-weight:{b.get('head_strong', 600)}}}.sub{{font-weight:400;font-stretch:90%}}.lab{{font-weight:500;letter-spacing:.2em}}")
+                f".h i{{font-style:normal;font-weight:{b.get('head_strong', 600)}}}.sub{{font-weight:{b.get('sub_weight', 400)};font-stretch:90%}}.lab{{font-weight:500;letter-spacing:.2em}}")
     if b.get('head_font') == 'display':   # one of Aram's own Armenian display fonts (fonts/*.ttf, caps designs) + its matched Latin partner
         return (f"@font-face{{font-family:'AramHead';src:url('head.ttf');unicode-range:U+0530-058F,U+002D}}"   # the hyphen too: Train One draws it as two strokes, which reads as '='
                 f".h{{font-family:'AramHead','{b.get('head_latin', 'Train One')}',sans-serif;font-stretch:100%;font-weight:400;line-height:{b.get('head_lh', 1.16)};letter-spacing:{b.get('head_track', '.02em')}}}"
@@ -120,7 +120,9 @@ def chrome(p, b, c):
     l, r = p.get('foot', b.get('foot', ['', '']))
     if l: out += f'<div class="t lab" style="left:{p.get("foot_x", b.get("foot_x", 76))}px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{l}</div>'
     if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{r}</div>'
-    if p.get('cta'): out += f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>'
+    pill_style = ('background:' + p['cta_bg'] + ';color:' + p.get('cta_ink', '#fff') + ';border-color:' + p['cta_bg']) if p.get('cta_bg') else ''   # a filled pill reads at 320 px
+    if p.get('cta'): out += (f'<div class="t" style="left:{p["cta_x"]}px;top:1212px;color:{c}"><span class="pill" style="{pill_style}">{p["cta"]}</span></div>' if p.get('cta_x') is not None
+                             else f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>')   # cta_x: the pill on the brand's own left edge
     return out
 
 def extras(p, c):
@@ -198,14 +200,24 @@ def extras(p, c):
         x, y, w, h = gc['x'], gc['y'], gc['w'], gc['h']; r = gc.get('r', 40); rb = gc.get('ribbon', c); bx = x + round(w * gc.get('band', .28)); bw = gc.get('band_w', 54)
         n = gc.get('tiles', 0); ts = gc.get('tile_px', 92); gap = gc.get('tile_gap', 22); tx0 = x + w - 48 - n * ts - (n - 1) * gap; ty = y + h - 48 - ts
         tiles = ''.join(f'<rect x="{tx0 + i * (ts + gap)}" y="{ty}" width="{ts}" height="{ts}" rx="18" fill="{gc.get("tile", "#EEEEEE")}"/>' for i in range(n))
-        k = gc.get('bow', 1.0)
-        bow = (f'<path d="M{bx + bw / 2} {y + 6} C {bx - 150 * k} {y - 170 * k}, {bx - 210 * k} {y + 40 * k}, {bx + bw / 2} {y + 6} Z" fill="{rb}"/>'
-               f'<path d="M{bx + bw / 2} {y + 6} C {bx + bw + 150 * k} {y - 170 * k}, {bx + bw + 210 * k} {y + 40 * k}, {bx + bw / 2} {y + 6} Z" fill="{rb}"/>'
-               f'<rect x="{bx - 10}" y="{y - 26}" width="{bw + 20}" height="52" rx="14" fill="{rb}"/>')
+        pk = gc.get('pick')                   # one tile chosen (0-based): filled with the ribbon colour and a check, the rest stay open
+        if pk is not None:
+            px_ = tx0 + pk * (ts + gap)
+            tiles += (f'<rect x="{px_}" y="{ty}" width="{ts}" height="{ts}" rx="18" fill="{rb}"/>'
+                      f'<path d="M{px_ + ts * .27} {ty + ts * .52} L{px_ + ts * .44} {ty + ts * .68} L{px_ + ts * .74} {ty + ts * .34}" fill="none" stroke="#FFFFFF" stroke-width="{ts * .11}" stroke-linecap="round" stroke-linejoin="round"/>')
+        k = gc.get('bow', 1.0); cx = bx + bw / 2; cy = (y + round(h * gc['hband']) + gc.get('hband_w', 30) / 2) if gc.get('bow_at') == 'cross' and gc.get('hband') is not None else y + 4   # a real bow: two loops leaning out, a knot, two ribbon tails
+        loop = lambda sgn: (f'<path fill-rule="evenodd" fill="{rb}" d="M{cx} {cy} C {cx + sgn * 40 * k} {cy - 110 * k}, {cx + sgn * 150 * k} {cy - 100 * k}, {cx + sgn * 140 * k} {cy - 30 * k} C {cx + sgn * 132 * k} {cy + 10 * k}, {cx + sgn * 60 * k} {cy + 8 * k}, {cx} {cy} Z '
+                            + ('' if gc.get('bow_solid') else f'M{cx + sgn * 22 * k} {cy - 12 * k} C {cx + sgn * 50 * k} {cy - 74 * k}, {cx + sgn * 118 * k} {cy - 70 * k}, {cx + sgn * 112 * k} {cy - 32 * k} C {cx + sgn * 106 * k} {cy - 10 * k}, {cx + sgn * 60 * k} {cy - 6 * k}, {cx + sgn * 22 * k} {cy - 12 * k} Z') + '"/>')
+        tail = lambda sgn: f'<path fill="{rb}" d="M{cx - sgn * 8 * k} {cy + 6} C {cx + sgn * 20 * k} {cy + 50 * k}, {cx + sgn * 50 * k} {cy + 80 * k}, {cx + sgn * 80 * k} {cy + 118 * k} L{cx + sgn * 62 * k} {cy + 100 * k} L{cx + sgn * 46 * k} {cy + 128 * k} C {cx + sgn * 26 * k} {cy + 90 * k}, {cx + sgn * 8 * k} {cy + 50 * k}, {cx - sgn * 14 * k} {cy + 18 * k} Z"/>'
+        bow = loop(-1) + loop(1) + tail(-1) + tail(1) + f'<rect x="{cx - 24 * k}" y="{cy - 24 * k}" width="{48 * k}" height="{44 * k}" rx="{12 * k}" fill="{rb}"/>'
         out += (f'<svg class="a" style="left:0;top:0;transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2}px {y + h / 2}px" width="1080" height="1350" viewBox="0 0 1080 1350">'
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{gc.get("bg", "#FFFFFF")}"/>'
-                f'<rect x="{bx}" y="{y}" width="{bw}" height="{h}" fill="{rb}"/>{tiles}{bow}</svg>')
-        if gc.get('label'): out += f'<div class="t lab" style="left:{x + 48}px;top:{y + 44}px;font-size:{gc.get("label_px", 26)}px;color:{gc.get("label_ink", rb)};transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2 - x - 48}px {y + h / 2 - y - 44}px">{gc["label"]}</div>'
+                f'<rect x="{bx}" y="{y}" width="{bw}" height="{h}" fill="{rb}"/>'
+                + (f'<rect x="{x}" y="{y + round(h * gc["hband"])}" width="{w}" height="{gc.get("hband_w", 30)}" fill="{rb}"/>' if gc.get('hband') is not None else '')   # the ribbon also wraps the card across
+                + f'{tiles}{bow}</svg>')
+        if gc.get('label'):                    # text printed ON the card (the brand's wordmark), turning with it
+            out += (f'<div class="t" style="left:{x + round(w * gc.get("band", .28)) + bw + gc.get("label_gap", 110)}px;top:{y + 48}px;font-size:{gc.get("label_px", 52)}px;font-weight:800;letter-spacing:-.01em;color:{gc.get("label_ink", rb)};'
+                    f'transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2 - (x + round(w * gc.get("band", .28)) + bw + gc.get("label_gap", 110))}px {y + h / 2 - y - 48}px">{gc["label"]}</div>')
     if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
     return out
 

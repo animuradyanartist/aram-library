@@ -17,5 +17,6 @@
  "head_strong": 800,
  "name_style": "toprow",
  "top_px": 34,
- "name_case": "keep"
+ "name_case": "keep",
+ "sub_weight": 600
 }

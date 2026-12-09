@@ -152,9 +152,9 @@
   "source": "brand_research_and_references",
   "concept": "«Ընտրությունը ներսում է»: the gift is a choice; one flat MyGift card with a bow and five blank tiles (up to 5 brands) carries every post",
   "typeface": "Noto Sans Armenian 800, width 100%, flush left, sentence case, 72-88 px; sub 400 at 34-38 px; name «MyGift» in 800",
-  "graphic_device": "the flat MyGift card (engine giftcard): white rounded card, dark-green ribbon and bow, five blank tiles, tilted -5°",
+  "graphic_device": "the flat MyGift card (engine giftcard): white rounded card, dark-green ribbon wrapping it both ways with a solid flat bow at the crossing, five blank tiles, tilted -5°",
   "distinction": "only brand on a flat lime field with a drawn object; no photo needed; Noto Sans 800 headline used by no other brand (Ket uses Noto Sans only for small labels)",
-  "colour_logic": "logo lime #6DCF39 (measured, approximate) as the field; #173F0E (logo green darkened) for type and ribbon; white card; #DDF3CF tiles",
+  "colour_logic": "logo lime #6DCF39 (measured, approximate) as the field; #173F0E (logo green darkened) for type and ribbon; white card; #9ED67A tiles (#DDF3CF was invisible at 320 px in the 9 Dec look test)",
   "layout_rules": "headline top half on the field, card lower half, never under type; stock photos only as an inset showing an occasion",
   "carousel_rules": "cover = closed card + question; inner slides = the card step by step (occasion, amount, brands, link); last = MyAmeria → Apps → MyGift",
   "avoid": "phone mock-ups, gradients, stock people with boxes, partner logos, ended promotions (1000 AMP, Eventhub), giant type"
