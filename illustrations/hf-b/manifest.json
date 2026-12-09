@@ -1,0 +1,276 @@
+[
+ {
+  "name": "hello",
+  "file": "svg/hello.svg",
+  "colours": [
+   "#FEC219",
+   "#07B15B"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 24.4
+ },
+ {
+  "name": "shopping",
+  "file": "svg/shopping.svg",
+  "colours": [
+   "#FC5C55",
+   "#1289FE"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 31.3
+ },
+ {
+  "name": "love",
+  "file": "svg/love.svg",
+  "colours": [
+   "#5DE0DF",
+   "#FC5A53"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 34.5
+ },
+ {
+  "name": "thumbs-up",
+  "file": "svg/thumbs-up.svg",
+  "colours": [
+   "#1189FE",
+   "#FEC21B",
+   "#07AF59"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 22.1
+ },
+ {
+  "name": "coffee",
+  "file": "svg/coffee.svg",
+  "colours": [
+   "#05C88A",
+   "#FEC823"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 32.9
+ },
+ {
+  "name": "gift",
+  "file": "svg/gift.svg",
+  "colours": [
+   "#FEC220",
+   "#FD6152",
+   "#0B82FD"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 46.5
+ },
+ {
+  "name": "discount",
+  "file": "svg/discount.svg",
+  "colours": [
+   "#FD6052",
+   "#FEC321"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0122,
+  "kb": 34.5
+ },
+ {
+  "name": "calendar",
+  "file": "svg/calendar.svg",
+  "colours": [
+   "#4FE1E3",
+   "#1288FE"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0127,
+  "kb": 58.8
+ },
+ {
+  "name": "delivery",
+  "file": "svg/delivery.svg",
+  "colours": [
+   "#1089FE",
+   "#FEC31E"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 51.2
+ },
+ {
+  "name": "star",
+  "file": "svg/star.svg",
+  "colours": [
+   "#05C98A",
+   "#FEC21E"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0118,
+  "kb": 25.7
+ },
+ {
+  "name": "support",
+  "file": "svg/support.svg",
+  "colours": [
+   "#FEC21D",
+   "#0985FE"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 29.5
+ },
+ {
+  "name": "clock",
+  "file": "svg/clock.svg",
+  "colours": [
+   "#FC6154",
+   "#53E9E4"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 34.1
+ },
+ {
+  "name": "celebrate",
+  "file": "svg/celebrate.svg",
+  "colours": [
+   "#54DEDF",
+   "#FC6561",
+   "#FDBE05"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 26.7
+ },
+ {
+  "name": "question",
+  "file": "svg/question.svg",
+  "colours": [
+   "#1187FE",
+   "#FEBE04"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.012,
+  "kb": 24.8
+ },
+ {
+  "name": "idea",
+  "file": "svg/idea.svg",
+  "colours": [
+   "#05C58B",
+   "#FEC01B"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0116,
+  "kb": 28.1
+ },
+ {
+  "name": "sleep",
+  "file": "svg/sleep.svg",
+  "colours": [
+   "#FEC11F",
+   "#0E88FD",
+   "#EFD7A2"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0113,
+  "kb": 28.6
+ },
+ {
+  "name": "card",
+  "file": "svg/card.svg",
+  "colours": [
+   "#FD5F51",
+   "#0D89FE"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0122,
+  "kb": 36.5
+ },
+ {
+  "name": "flowers",
+  "file": "svg/flowers.svg",
+  "colours": [
+   "#0E88FE",
+   "#FD6051",
+   "#FEC014",
+   "#26D08C"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0124,
+  "kb": 50.4
+ },
+ {
+  "name": "cake",
+  "file": "svg/cake.svg",
+  "colours": [
+   "#FEC013",
+   "#FD5E50",
+   "#31DC92"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 45.9
+ },
+ {
+  "name": "key",
+  "file": "svg/key.svg",
+  "colours": [
+   "#0BBD7A",
+   "#FEC014"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0125,
+  "kb": 23.8
+ },
+ {
+  "name": "handshake",
+  "file": "svg/handshake.svg",
+  "colours": [
+   "#1186FE",
+   "#FEC11C",
+   "#6DC1F0"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0122,
+  "kb": 33.6
+ },
+ {
+  "name": "search",
+  "file": "svg/search.svg",
+  "colours": [
+   "#FD5D53",
+   "#48E1DC"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 25.5
+ },
+ {
+  "name": "growth",
+  "file": "svg/growth.svg",
+  "colours": [
+   "#04CF8B",
+   "#0C79F5",
+   "#FDC41E"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.013,
+  "kb": 44.9
+ },
+ {
+  "name": "checklist",
+  "file": "svg/checklist.svg",
+  "colours": [
+   "#4BE1DD",
+   "#FEC11E",
+   "#0F81FC"
+  ],
+  "ink": "#1E2530",
+  "line_share": 0.0131,
+  "kb": 40.1
+ }
+]

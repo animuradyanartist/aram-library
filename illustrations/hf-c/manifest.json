@@ -1,0 +1,479 @@
+[
+ {
+  "name": "phone",
+  "file": "svg/phone.svg",
+  "colours": [
+   "#9EAB80",
+   "#FDFDFD",
+   "#FBEFDA",
+   "#FB8476",
+   "#C44E3C",
+   "#FDC6A7"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 117.5
+ },
+ {
+  "name": "laptop",
+  "file": "svg/laptop.svg",
+  "colours": [
+   "#FDE8CF",
+   "#9EAC81",
+   "#C44E3C",
+   "#FDFCFC",
+   "#FEC6A7",
+   "#FB8476"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 98.4
+ },
+ {
+  "name": "shopping",
+  "file": "svg/shopping.svg",
+  "colours": [
+   "#FDE9D0",
+   "#9DAB7F",
+   "#FEFDFE",
+   "#FB8476",
+   "#FEC5A6",
+   "#C54F3C"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 136.3
+ },
+ {
+  "name": "announce",
+  "file": "svg/announce.svg",
+  "colours": [
+   "#9EAB80",
+   "#FDE4C6",
+   "#FEFDFD",
+   "#C34E3C",
+   "#FEC6A6"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0053,
+  "kb": 141.4
+ },
+ {
+  "name": "barista",
+  "file": "svg/barista.svg",
+  "colours": [
+   "#FCE8CF",
+   "#9DA981",
+   "#FCBC9F",
+   "#CA5643",
+   "#FCFAFA",
+   "#F7897A"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 140.2
+ },
+ {
+  "name": "florist",
+  "file": "svg/florist.svg",
+  "colours": [
+   "#FCE9D1",
+   "#9DA881",
+   "#F8897A",
+   "#FCBC9F",
+   "#FDFDFD",
+   "#CA5644"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 181.6
+ },
+ {
+  "name": "baker",
+  "file": "svg/baker.svg",
+  "colours": [
+   "#FDF7F1",
+   "#FCE7CD",
+   "#9EA982",
+   "#FCBC9F",
+   "#F78979",
+   "#CA5743"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 138.5
+ },
+ {
+  "name": "hairdresser",
+  "file": "svg/hairdresser.svg",
+  "colours": [
+   "#FCE8CD",
+   "#9DA981",
+   "#CA5643",
+   "#FCBC9F",
+   "#FDFDFD",
+   "#F88A7C"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 173.3
+ },
+ {
+  "name": "courier",
+  "file": "svg/courier.svg",
+  "colours": [
+   "#FDE9CE",
+   "#9CAA7D",
+   "#D5604D",
+   "#FCC09E",
+   "#FCF9F6",
+   "#F78878"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 119.3
+ },
+ {
+  "name": "payment",
+  "file": "svg/payment.svg",
+  "colours": [
+   "#9CAA7D",
+   "#FDE3C7",
+   "#FCFAF7",
+   "#F88B7C",
+   "#FCBF9D",
+   "#E6715E"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 128.1
+ },
+ {
+  "name": "photographer",
+  "file": "svg/photographer.svg",
+  "colours": [
+   "#9BAA7D",
+   "#FDE6CA",
+   "#FCFAF7",
+   "#FCC09E",
+   "#D05947",
+   "#F68575"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 152.9
+ },
+ {
+  "name": "gift",
+  "file": "svg/gift.svg",
+  "colours": [
+   "#9BAA7D",
+   "#FDEACF",
+   "#FDFAF7",
+   "#FCBF9D",
+   "#B84D3E",
+   "#F88C7C",
+   "#E97562"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 141.6
+ },
+ {
+  "name": "review",
+  "file": "svg/review.svg",
+  "colours": [
+   "#9CAA80",
+   "#FBE4CA",
+   "#FEBD9B",
+   "#FDFDFD",
+   "#C54F3A",
+   "#FD8679"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 114.6
+ },
+ {
+  "name": "hello",
+  "file": "svg/hello.svg",
+  "colours": [
+   "#FBE5CB",
+   "#9CAA80",
+   "#FEFDFE",
+   "#FDBD9C",
+   "#FD8579",
+   "#C54E38"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 110.1
+ },
+ {
+  "name": "support",
+  "file": "svg/support.svg",
+  "colours": [
+   "#FD857A",
+   "#FDE9CF",
+   "#FEBC9A",
+   "#FDFCFD",
+   "#CD533E"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 124.2
+ },
+ {
+  "name": "calendar",
+  "file": "svg/calendar.svg",
+  "colours": [
+   "#FCE7CD",
+   "#9CAA80",
+   "#FEFDFD",
+   "#FEBD9B",
+   "#C8513C",
+   "#FD8579"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0055,
+  "kb": 157.1
+ },
+ {
+  "name": "handshake",
+  "file": "svg/handshake.svg",
+  "colours": [
+   "#FDE8CC",
+   "#9AA780",
+   "#FD8277",
+   "#FEFCFA",
+   "#FDBD9C",
+   "#C64F3E"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0055,
+  "kb": 132.3
+ },
+ {
+  "name": "question",
+  "file": "svg/question.svg",
+  "colours": [
+   "#9BA881",
+   "#FDE8CC",
+   "#FDFCF9",
+   "#FEBD9D",
+   "#FC8277",
+   "#C6503E"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0054,
+  "kb": 96.9
+ },
+ {
+  "name": "idea",
+  "file": "svg/idea.svg",
+  "colours": [
+   "#FDE8CB",
+   "#9AA780",
+   "#FDFCFA",
+   "#FEBE9D",
+   "#C54F3E",
+   "#FD8176"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0051,
+  "kb": 101.1
+ },
+ {
+  "name": "trophy",
+  "file": "svg/trophy.svg",
+  "colours": [
+   "#FDE8CB",
+   "#FD8378",
+   "#FEFCFA",
+   "#FDBC9C",
+   "#9EAC85",
+   "#C7523F"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 131.5
+ },
+ {
+  "name": "fitness",
+  "file": "svg/fitness.svg",
+  "colours": [
+   "#FDEAD1",
+   "#FDBC9F",
+   "#9CA87E",
+   "#FCFBFA",
+   "#C44E3C",
+   "#F9877A"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0055,
+  "kb": 116.9
+ },
+ {
+  "name": "doctor",
+  "file": "svg/doctor.svg",
+  "colours": [
+   "#FEFDFD",
+   "#FDEAD0",
+   "#F88579",
+   "#FDBEA1",
+   "#9AA67B",
+   "#C24D3B"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0054,
+  "kb": 129.7
+ },
+ {
+  "name": "teacher",
+  "file": "svg/teacher.svg",
+  "colours": [
+   "#9BA77D",
+   "#FDEED7",
+   "#FDFCFC",
+   "#C34E3C",
+   "#FDBDA0",
+   "#F9887B"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0052,
+  "kb": 135.3
+ },
+ {
+  "name": "artist",
+  "file": "svg/artist.svg",
+  "colours": [
+   "#FDEED7",
+   "#9BA77D",
+   "#FDBEA1",
+   "#F9877B",
+   "#FDFCFC",
+   "#C4503D"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0049,
+  "kb": 130.8
+ },
+ {
+  "name": "writing",
+  "file": "svg/writing.svg",
+  "colours": [
+   "#9BA77C",
+   "#FAE9D0",
+   "#FDFCFC",
+   "#FDBEA2",
+   "#C04C37",
+   "#F9816D"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 121.3
+ },
+ {
+  "name": "clock",
+  "file": "svg/clock.svg",
+  "colours": [
+   "#FDF1E0",
+   "#9CA87D",
+   "#FDBDA2",
+   "#C14B38",
+   "#D15D49",
+   "#F8826E"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 133.9
+ },
+ {
+  "name": "house-key",
+  "file": "svg/house-key.svg",
+  "colours": [
+   "#FCEBD2",
+   "#9BA77C",
+   "#FDBFA3",
+   "#FDFCFB",
+   "#C24D39",
+   "#F9826D"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 157.5
+ },
+ {
+  "name": "repair",
+  "file": "svg/repair.svg",
+  "colours": [
+   "#FDBDA2",
+   "#FBEAD1",
+   "#FEFBF8",
+   "#9CA77C",
+   "#FA8571",
+   "#B94B33"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0052,
+  "kb": 133.2
+ },
+ {
+  "name": "plant",
+  "file": "svg/plant.svg",
+  "colours": [
+   "#9DA876",
+   "#FCEACF",
+   "#FDBD9F",
+   "#FDFDFD",
+   "#C54B3A",
+   "#F98C7B",
+   "#F57C63"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0053,
+  "kb": 134.2
+ },
+ {
+  "name": "pizza",
+  "file": "svg/pizza.svg",
+  "colours": [
+   "#FBE9D2",
+   "#9EA976",
+   "#FA8C7A",
+   "#FDBEA0",
+   "#C54C3A"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.005,
+  "kb": 139.2
+ },
+ {
+  "name": "makeup",
+  "file": "svg/makeup.svg",
+  "colours": [
+   "#FCF1E4",
+   "#C54B3A",
+   "#FDBC9E",
+   "#F98874"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0053,
+  "kb": 130.6
+ },
+ {
+  "name": "search",
+  "file": "svg/search.svg",
+  "colours": [
+   "#9EA977",
+   "#FCEBD5",
+   "#FDBEA0",
+   "#C44A39",
+   "#FCFBFA",
+   "#F98C7A"
+  ],
+  "ink": "#6B4423",
+  "line_share": 0.0056,
+  "kb": 134.8
+ }
+]

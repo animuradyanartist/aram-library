@@ -1,0 +1,105 @@
+coffee-hug sheet-01.png ['#FBE7D1', '#027963', '#FE5417', '#0B9BDA'] 33.1
+coffee-run sheet-01.png ['#FCE8D2', '#0C9ADA', '#FC5316', '#FC8A9F', '#087B66'] 23.8
+croissant sheet-01.png ['#FE8F50', '#FAE5CF', '#0B99D9', '#077E68', '#FC7D96'] 24.8
+teapot sheet-01.png ['#FBE6D0', '#FEA0AD', '#FE5113', '#027A63'] 21.1
+pizza sheet-02.png ['#FBE9D5', '#1398CF', '#FEA665', '#FE5519', '#037764'] 20.8
+burger sheet-02.png ['#FEA665', '#FBEAD7', '#027662', '#FE551A', '#FDAAB8'] 20.8
+ice-cream sheet-02.png ['#FBE9D6', '#FDA9B7', '#FD541A', '#FBA667', '#037663', '#129FD8'] 25.6
+chef sheet-02.png ['#FBEAD8', '#037663', '#FDAAB8', '#FE5419', '#FDA565'] 16.7
+shopping-bags sheet-03.png ['#FBE9D3', '#FE5118', '#027258', '#F9ACB2', '#029CD5', '#FAB074'] 21.9
+cart sheet-03.png ['#FBE9D3', '#19A4D8', '#FC6013', '#027358', '#FBB3BA', '#FCB278', '#F38F56'] 17.2
+gift-jump sheet-03.png ['#FCEAD5', '#059ED5', '#FAABB3', '#027056', '#FD5017', '#F48D54'] 20.2
+discount sheet-03.png ['#FD5018', '#FCEAD4', '#029DD6', '#077356', '#F28C98'] 17.9
+price-tag sheet-04.png ['#FE581F', '#F8E9D4', '#04745B', '#FC84A0', '#099DDB'] 23.4
+coupon sheet-04.png ['#FAEBD6', '#0B9CD9', '#FD4B0A', '#FC97AD', '#06775B'] 21.3
+boxes sheet-04.png ['#F9E9D4', '#FEA1B4', '#FEA766', '#04755C', '#FE561D', '#09A0DE'] 20.0
+bank-card sheet-04.png ['#04755C', '#F8E9D4', '#0B9BD8', '#FEA2B3', '#FE5720'] 23.8
+scooter sheet-05.png ['#FBEBD7', '#1097D7', '#FEAA72', '#027460', '#FD5017', '#53B6D8'] 30.8
+parcel sheet-05.png ['#FCEAD6', '#FBAAB3', '#1198D8', '#FC5B13'] 23.2
+paper-plane sheet-05.png ['#FBEBD7', '#FE6617', '#027560'] 27.9
+location sheet-05.png ['#FE5416', '#FCEAD6', '#027760', '#0797DA'] 22.2
+lipstick sheet-06.png ['#FBECD6', '#037D64', '#FE4E10', '#0A9ED7', '#FA9758'] 21.2
+hairdresser sheet-06.png ['#FAEBD6', '#FE5010', '#02775C', '#46BDF4'] 19.4
+bath sheet-06.png ['#FBEBD5', '#FDA5B7', '#FD5212'] 20.1
+nail-polish sheet-06.png ['#FBECD6', '#FCA4B5', '#FE4E11', '#0B9FD8', '#027960'] 22.1
+dumbbell sheet-07.png ['#FBEAD5', '#027A64', '#FE5520', '#FA8294'] 20.2
+yoga sheet-07.png ['#FE9FB3', '#FAE9D5', '#0CA4DE', '#086856', '#FA8395'] 23.0
+stopwatch sheet-07.png ['#FBEAD6', '#027963', '#FE5317', '#0899D4'] 20.8
+jump-rope sheet-07.png ['#027B65', '#FE9EB1', '#FAE9D5', '#F34809', '#089DD8', '#FB7C8F'] 21.2
+heart-pulse sheet-08.png ['#FE5613', '#FCEAD4', '#027669', '#FCB9C1'] 30.2
+tooth sheet-08.png ['#FCECD5', '#099EDB', '#FE5513', '#FCB8C0', '#086A5C'] 18.7
+pill sheet-08.png ['#FCEBD4', '#0A9EDC', '#FEA7B4', '#076457', '#F17582'] 24.7
+apple sheet-08.png ['#FE5513', '#02776A', '#FDACB8', '#FCEBD5', '#F17683'] 26.5
+books-read sheet-09.png ['#FAE9D3', '#12A1D9', '#FDB17F', '#02796C', '#FE511B'] 21.8
+book-fly sheet-09.png ['#FAEAD3', '#027566', '#FE541D', '#0894CF', '#FCB6C3'] 18.3
+pencil sheet-09.png ['#F9E8D2', '#FE5720', '#02715D', '#FDAEBE', '#FCA86B'] 21.5
+graduate sheet-09.png ['#026D59', '#FAE9D3', '#FE5815', '#19A8E5', '#FCB6C2'] 22.3
+laptop sheet-10.png ['#FCECD7', '#027661', '#FEB77D', '#019EDD', '#FD5B20'] 20.7
+light-bulb sheet-10.png ['#FCECD7', '#FEB77D', '#FE5B20', '#037963'] 20.7
+chart sheet-10.png ['#FCECD7', '#047B66', '#FE5920', '#FDAAB9', '#02A0DD'] 22.1
+calendar sheet-10.png ['#FCECD7', '#029FDD', '#FDABBA', '#FE5B20', '#077A67'] 17.4
+megaphone sheet-11.png ['#FCEDD9', '#FE5418', '#0597D6', '#027965'] 26.7
+speech-bubble sheet-11.png ['#FEA7B9', '#FCEDD9', '#027A66', '#FE5519'] 20.6
+smartphone sheet-11.png ['#FCECD9', '#037965', '#FE5217', '#FC8BA1'] 22.7
+envelope sheet-11.png ['#FCEDD9', '#FE5418', '#0698D7', '#FC8BA1', '#07725D'] 21.6
+heart sheet-12.png ['#FE5417', '#FCE9D5', '#027462', '#FB9E52'] 24.7
+selfie sheet-12.png ['#FCE9D6', '#0399CF', '#FD8DA1', '#FC5418', '#067162'] 26.9
+star sheet-12.png ['#FEA764', '#049AD0', '#FE5317', '#FBE9D5', '#077062', '#FB8E9E'] 24.9
+thumbs-up sheet-12.png ['#FDA8BA', '#027562', '#FCE9D5'] 20.1
+clock sheet-13.png ['#FAE9D6', '#FE541B', '#067862'] 21.8
+moon sheet-13.png ['#FEB577', '#FAE8D5', '#03A0D5', '#FA5708', '#077361'] 22.1
+hourglass sheet-13.png ['#FAE8D5', '#057762', '#FE93A4', '#FE531B'] 23.3
+calendar-pages sheet-13.png ['#FAE8D5', '#FD5B11', '#03A0D5', '#FB858F', '#077663'] 19.4
+coin sheet-14.png ['#FCEAD5', '#FEB076', '#FE5217', '#077158'] 20.7
+coin-stack sheet-14.png ['#FCEAD4', '#038A6D', '#FD5317', '#FEB278', '#0DA2D7', '#FD914F'] 20.5
+piggy-bank sheet-14.png ['#FEAAB9', '#FCEAD5', '#02886C', '#FE5318', '#F195A4'] 26.3
+wallet sheet-14.png ['#FCEAD5', '#02876B', '#0FA3D6', '#FE5117', '#F98D72'] 21.0
+balloons sheet-15.png ['#FDECD5', '#02745E', '#FE5412', '#0699D5', '#FEAD6D', '#FDA5B5'] 20.1
+confetti sheet-15.png ['#FDECD5', '#FE5310', '#03745D', '#FDAAB8', '#0598D3', '#FAAE70'] 19.1
+cake sheet-15.png ['#FDEBD4', '#FEAA6A', '#FDA5B4', '#0698D4', '#02745D', '#FD5711'] 19.6
+trophy sheet-15.png ['#FE5311', '#FDECD5', '#02735C', '#079AD5'] 18.3
+umbrella sheet-16.png ['#129BD5', '#FCEBD4', '#FE4F1B', '#FEAA69', '#02705C'] 18.9
+christmas-tree sheet-16.png ['#02705B', '#FCEBD4', '#FD4C1A', '#FCB3C1', '#F6707D'] 17.3
+beach sheet-16.png ['#FCEBD4', '#FEA677', '#FE5019', '#FDABBA', '#139AD4', '#02705C'] 19.1
+pumpkin sheet-16.png ['#FE5417', '#FCECD5', '#149BD5', '#FDA46B', '#026B57'] 16.3
+book-seat sheet-17.png ['#FCECDA', '#FE531E', '#027660', '#08A1DB'] 19.8
+cup-love sheet-17.png ['#FDAFBC', '#FCECDA', '#08A0DB', '#FE541E'] 24.8
+cup-read sheet-17.png ['#037862', '#FCEDDA', '#079ED9', '#FE521D', '#FD9C5E', '#F9B0BC'] 25.1
+pencil-run sheet-17.png ['#037862', '#079EDA', '#FBECD9', '#FE521E', '#FDAEBC'] 19.8
+key sheet-18.png ['#FCE7D0', '#FE5A1F', '#027B66', '#FB7A89'] 26.6
+house sheet-18.png ['#FDE8D1', '#099BD5', '#FE591F', '#027B65', '#FD859A', '#63BDE9'] 20.7
+paint-roller sheet-18.png ['#FEA26A', '#0A9BD5', '#FCE7CF', '#FD97A9', '#FE591F', '#037663'] 19.9
+plant sheet-18.png ['#027C66', '#FD9EAF', '#FCE7D0', '#FE5B21'] 22.9
+dog sheet-19.png ['#FCECD6', '#0B98D6', '#FD5F22', '#03725D', '#FCA379'] 24.1
+cat sheet-19.png ['#FE5F22', '#FCECD6', '#027E65', '#FB87A4', '#0A9AD8'] 21.3
+stroller sheet-19.png ['#FCECD6', '#037E65', '#FDAEB4', '#FE5E22', '#0C97D5', '#FCA378'] 25.0
+kite sheet-19.png ['#FCECD6', '#FEAEB4', '#02735B', '#FE5B20', '#FD9968', '#0D97D5'] 24.2
+guitar sheet-20.png ['#FDEDD8', '#FE561A', '#02755F', '#FB7D9C'] 27.5
+canvas sheet-20.png ['#FDEDD8', '#1AA1D4', '#FE561A', '#03755F', '#FEA0B5', '#FD8849', '#FC7F9C'] 18.9
+headphones sheet-20.png ['#FDEDD8', '#1AA0D3', '#FD561A', '#FC7D9C'] 27.8
+camera sheet-20.png ['#FDEDD8', '#02755F', '#FD9FB5', '#FD6121'] 28.1
+wrench sheet-21.png ['#FCEAD4', '#067F68', '#FE550A', '#11A3DA', '#FD6628'] 21.4
+car-wash sheet-21.png ['#FCEBD8', '#11A3DA', '#FDACAD', '#047A65', '#FC6D2B'] 20.6
+bicycle sheet-21.png ['#FDECD9', '#FD6222', '#13A3DA', '#077D66'] 28.2
+tyre sheet-21.png ['#FDEBD6', '#FE5B14', '#067F67'] 56.2
+bouquet sheet-22.png ['#FBE9D4', '#FE5114', '#02745E', '#FDA2AE', '#0292CB'] 20.2
+flower-seat sheet-22.png ['#FE5013', '#02765F', '#FBE9D4', '#FDA3AE'] 21.0
+tulip sheet-22.png ['#02765F', '#FDA3AE', '#FBE9D4', '#FD5316', '#FC6673'] 18.2
+ribbon sheet-22.png ['#FBE9D4', '#FE5013', '#02765F', '#FEA87C', '#0293CB'] 17.9
+joy sheet-23.png ['#F9E8D5', '#FD5115'] 25.1
+question sheet-23.png ['#1398D5', '#F9E8D6', '#036D59', '#F66810', '#FCA4B0'] 18.9
+hello sheet-23.png ['#F9E7D5', '#1397D4', '#076451', '#F75313'] 28.5
+high-five sheet-23.png ['#F9E8D5', '#FC5116', '#036D58', '#FDA6B1', '#E5496C'] 25.6
+support sheet-24.png ['#FBEBD6', '#FDA5B6', '#027460', '#FD5412', '#0794D2'] 25.0
+handshake sheet-24.png ['#FBEBD6', '#027462', '#FE5516', '#0A9AD5', '#075E45', '#F98796'] 25.6
+checklist sheet-24.png ['#FBEBD6', '#0D9CD6', '#FE5415', '#FCA7B6', '#02755F'] 21.6
+magnifier sheet-24.png ['#FBEBD6', '#FE6628', '#027660', '#F98695', '#0695D2', '#055D43'] 27.7
+scissors-ribbon sheet-25.png ['#FAEBD8', '#FCA8BB', '#FD581E', '#02785D', '#0B96D3'] 21.0
+bell sheet-25.png ['#FEB879', '#FBEBD7', '#FE571E', '#FB86A1', '#0C97D4'] 30.5
+rocket sheet-25.png ['#FBEBD7', '#FDAABD', '#037A5F', '#1398D5', '#FE581F', '#FBA35B'] 18.1
+badge sheet-25.png ['#FBEBD6', '#FD9DB7', '#0B94D0'] 21.7
+suitcase sheet-26.png ['#FE551D', '#FBEBD7', '#28A8E2', '#026F57', '#FB7D8D'] 21.0
+ticket sheet-26.png ['#FBEBD7', '#FE561D', '#2AA9E3', '#037059', '#FA8990'] 18.3
+map sheet-26.png ['#FCEBD7', '#FE561D', '#027059', '#29A8E2', '#FB8691'] 19.9
+globe sheet-26.png ['#2AA9E4', '#03715A', '#FBEBD7', '#FD98A4', '#FE571E', '#F99C62'] 19.2
+104 drawings; line share 0.0113 0.0079 0.0236

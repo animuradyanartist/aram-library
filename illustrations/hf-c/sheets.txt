@@ -1,0 +1,8 @@
+sheet-01.png phone laptop shopping announce
+sheet-02.png barista florist baker hairdresser
+sheet-03.png courier payment photographer gift
+sheet-04.png review hello support calendar
+sheet-05.png handshake question idea trophy
+sheet-06.png fitness doctor teacher artist
+sheet-07.png writing clock house-key repair
+sheet-08.png plant pizza makeup search

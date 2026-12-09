@@ -1,0 +1,410 @@
+[
+ {
+  "name": "coffee",
+  "file": "svg/coffee.svg",
+  "accent": "#FE6D5C",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 24.3
+ },
+ {
+  "name": "bag",
+  "file": "svg/bag.svg",
+  "accent": "#8AE5D2",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 30.4
+ },
+ {
+  "name": "announce",
+  "file": "svg/announce.svg",
+  "accent": "#D5A5FC",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 26.8
+ },
+ {
+  "name": "phone-chat",
+  "file": "svg/phone-chat.svg",
+  "accent": "#FD6555",
+  "ink": "#33235C",
+  "line_share": 0.0195,
+  "kb": 25.3
+ },
+ {
+  "name": "calendar",
+  "file": "svg/calendar.svg",
+  "accent": "#FECB63",
+  "ink": "#33235C",
+  "line_share": 0.0187,
+  "kb": 42.5
+ },
+ {
+  "name": "gift",
+  "file": "svg/gift.svg",
+  "accent": "#81E3D0",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 31.2
+ },
+ {
+  "name": "heart",
+  "file": "svg/heart.svg",
+  "accent": "#D9ACFB",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 24.6
+ },
+ {
+  "name": "thumbs-up",
+  "file": "svg/thumbs-up.svg",
+  "accent": "#FE6F60",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 19.9
+ },
+ {
+  "name": "clock",
+  "file": "svg/clock.svg",
+  "accent": "#FECF6D",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 33.7
+ },
+ {
+  "name": "location",
+  "file": "svg/location.svg",
+  "accent": "#8CE6CE",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 21.2
+ },
+ {
+  "name": "cart",
+  "file": "svg/cart.svg",
+  "accent": "#DAABFC",
+  "ink": "#33235C",
+  "line_share": 0.0191,
+  "kb": 37.5
+ },
+ {
+  "name": "card",
+  "file": "svg/card.svg",
+  "accent": "#FE6A57",
+  "ink": "#33235C",
+  "line_share": 0.0202,
+  "kb": 24.6
+ },
+ {
+  "name": "delivery",
+  "file": "svg/delivery.svg",
+  "accent": "#FEC85C",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 39.9
+ },
+ {
+  "name": "key",
+  "file": "svg/key.svg",
+  "accent": "#81E1CE",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 22.5
+ },
+ {
+  "name": "idea",
+  "file": "svg/idea.svg",
+  "accent": "#D9ADFA",
+  "ink": "#33235C",
+  "line_share": 0.0201,
+  "kb": 27.7
+ },
+ {
+  "name": "camera",
+  "file": "svg/camera.svg",
+  "accent": "#FE6E5E",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 27.7
+ },
+ {
+  "name": "write",
+  "file": "svg/write.svg",
+  "accent": "#FECC61",
+  "ink": "#33235C",
+  "line_share": 0.0204,
+  "kb": 32.1
+ },
+ {
+  "name": "scissors",
+  "file": "svg/scissors.svg",
+  "accent": "#8DE3CC",
+  "ink": "#33235C",
+  "line_share": 0.0193,
+  "kb": 33.6
+ },
+ {
+  "name": "flowers",
+  "file": "svg/flowers.svg",
+  "accent": "#DCACFB",
+  "ink": "#33235C",
+  "line_share": 0.019,
+  "kb": 38.8
+ },
+ {
+  "name": "cupcake",
+  "file": "svg/cupcake.svg",
+  "accent": "#FE685A",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 25.0
+ },
+ {
+  "name": "pizza",
+  "file": "svg/pizza.svg",
+  "accent": "#FECB62",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 24.2
+ },
+ {
+  "name": "ice-cream",
+  "file": "svg/ice-cream.svg",
+  "accent": "#84E9D4",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 29.2
+ },
+ {
+  "name": "croissant",
+  "file": "svg/croissant.svg",
+  "accent": "#DCABFC",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 24.2
+ },
+ {
+  "name": "hello",
+  "file": "svg/hello.svg",
+  "accent": "#FE736D",
+  "ink": "#33235C",
+  "line_share": 0.0196,
+  "kb": 20.0
+ },
+ {
+  "name": "handshake",
+  "file": "svg/handshake.svg",
+  "accent": "#FECC6B",
+  "ink": "#33235C",
+  "line_share": 0.0198,
+  "kb": 27.0
+ },
+ {
+  "name": "high-five",
+  "file": "svg/high-five.svg",
+  "accent": "#96EBD6",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 22.1
+ },
+ {
+  "name": "fist-bump",
+  "file": "svg/fist-bump.svg",
+  "accent": "#D7A9FC",
+  "ink": "#33235C",
+  "line_share": 0.0178,
+  "kb": 21.7
+ },
+ {
+  "name": "ok",
+  "file": "svg/ok.svg",
+  "accent": "#FE6B5C",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 22.5
+ },
+ {
+  "name": "victory",
+  "file": "svg/victory.svg",
+  "accent": "#FED46E",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 20.2
+ },
+ {
+  "name": "trophy",
+  "file": "svg/trophy.svg",
+  "accent": "#85E8CE",
+  "ink": "#33235C",
+  "line_share": 0.0204,
+  "kb": 28.8
+ },
+ {
+  "name": "discount",
+  "file": "svg/discount.svg",
+  "accent": "#DCB0FD",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 23.6
+ },
+ {
+  "name": "coupon",
+  "file": "svg/coupon.svg",
+  "accent": "#FE6B5A",
+  "ink": "#33235C",
+  "line_share": 0.0203,
+  "kb": 25.7
+ },
+ {
+  "name": "price-tag",
+  "file": "svg/price-tag.svg",
+  "accent": "#FECB65",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 23.3
+ },
+ {
+  "name": "receipt",
+  "file": "svg/receipt.svg",
+  "accent": "#81DFCC",
+  "ink": "#33235C",
+  "line_share": 0.0199,
+  "kb": 24.1
+ },
+ {
+  "name": "coins",
+  "file": "svg/coins.svg",
+  "accent": "#DAABFB",
+  "ink": "#33235C",
+  "line_share": 0.0199,
+  "kb": 24.5
+ },
+ {
+  "name": "laptop",
+  "file": "svg/laptop.svg",
+  "accent": "#FE6B62",
+  "ink": "#33235C",
+  "line_share": 0.0199,
+  "kb": 23.1
+ },
+ {
+  "name": "paper-plane",
+  "file": "svg/paper-plane.svg",
+  "accent": "#FED166",
+  "ink": "#33235C",
+  "line_share": 0.0203,
+  "kb": 27.9
+ },
+ {
+  "name": "bell",
+  "file": "svg/bell.svg",
+  "accent": "#8EE4D4",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 18.9
+ },
+ {
+  "name": "search",
+  "file": "svg/search.svg",
+  "accent": "#D8A4FC",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 22.1
+ },
+ {
+  "name": "fitness",
+  "file": "svg/fitness.svg",
+  "accent": "#FE7060",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 24.8
+ },
+ {
+  "name": "lipstick",
+  "file": "svg/lipstick.svg",
+  "accent": "#FECD6A",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 21.5
+ },
+ {
+  "name": "book",
+  "file": "svg/book.svg",
+  "accent": "#89E4D1",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 22.4
+ },
+ {
+  "name": "paint",
+  "file": "svg/paint.svg",
+  "accent": "#D19FFC",
+  "ink": "#33235C",
+  "line_share": 0.0207,
+  "kb": 19.4
+ },
+ {
+  "name": "plant",
+  "file": "svg/plant.svg",
+  "accent": "#FD6D5A",
+  "ink": "#33235C",
+  "line_share": 0.0205,
+  "kb": 25.9
+ },
+ {
+  "name": "balloon",
+  "file": "svg/balloon.svg",
+  "accent": "#FDC95D",
+  "ink": "#33235C",
+  "line_share": 0.0192,
+  "kb": 22.1
+ },
+ {
+  "name": "party",
+  "file": "svg/party.svg",
+  "accent": "#7CE0CA",
+  "ink": "#33235C",
+  "line_share": 0.0199,
+  "kb": 29.0
+ },
+ {
+  "name": "umbrella",
+  "file": "svg/umbrella.svg",
+  "accent": "#D6A7FA",
+  "ink": "#33235C",
+  "line_share": 0.0202,
+  "kb": 30.7
+ },
+ {
+  "name": "repair",
+  "file": "svg/repair.svg",
+  "accent": "#FE7465",
+  "ink": "#33235C",
+  "line_share": 0.0193,
+  "kb": 23.3
+ },
+ {
+  "name": "car-key",
+  "file": "svg/car-key.svg",
+  "accent": "#FECE6C",
+  "ink": "#33235C",
+  "line_share": 0.0178,
+  "kb": 33.2
+ },
+ {
+  "name": "pet",
+  "file": "svg/pet.svg",
+  "accent": "#9AE5D5",
+  "ink": "#33235C",
+  "line_share": 0.0198,
+  "kb": 28.1
+ },
+ {
+  "name": "rocket",
+  "file": "svg/rocket.svg",
+  "accent": "#DFB5FC",
+  "ink": "#33235C",
+  "line_share": 0.0181,
+  "kb": 32.4
+ }
+]

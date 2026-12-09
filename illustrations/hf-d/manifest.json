@@ -1,0 +1,366 @@
+[
+ {
+  "name": "barista",
+  "file": "png/barista.png",
+  "thumb": "png/thumb/barista.webp",
+  "px": 975,
+  "sheet": "sheet-01.png"
+ },
+ {
+  "name": "florist",
+  "file": "png/florist.png",
+  "thumb": "png/thumb/florist.webp",
+  "px": 978,
+  "sheet": "sheet-01.png"
+ },
+ {
+  "name": "baker",
+  "file": "png/baker.png",
+  "thumb": "png/thumb/baker.webp",
+  "px": 1015,
+  "sheet": "sheet-01.png"
+ },
+ {
+  "name": "chef",
+  "file": "png/chef.png",
+  "thumb": "png/thumb/chef.webp",
+  "px": 1069,
+  "sheet": "sheet-01.png"
+ },
+ {
+  "name": "hairdresser",
+  "file": "png/hairdresser.png",
+  "thumb": "png/thumb/hairdresser.webp",
+  "px": 992,
+  "sheet": "sheet-02.png"
+ },
+ {
+  "name": "makeup",
+  "file": "png/makeup.png",
+  "thumb": "png/thumb/makeup.webp",
+  "px": 950,
+  "sheet": "sheet-02.png"
+ },
+ {
+  "name": "nails",
+  "file": "png/nails.png",
+  "thumb": "png/thumb/nails.webp",
+  "px": 1038,
+  "sheet": "sheet-02.png"
+ },
+ {
+  "name": "spa",
+  "file": "png/spa.png",
+  "thumb": "png/thumb/spa.webp",
+  "px": 1040,
+  "sheet": "sheet-02.png"
+ },
+ {
+  "name": "doctor",
+  "file": "png/doctor.png",
+  "thumb": "png/thumb/doctor.webp",
+  "px": 1001,
+  "sheet": "sheet-03.png"
+ },
+ {
+  "name": "dentist",
+  "file": "png/dentist.png",
+  "thumb": "png/thumb/dentist.webp",
+  "px": 1007,
+  "sheet": "sheet-03.png"
+ },
+ {
+  "name": "pharmacist",
+  "file": "png/pharmacist.png",
+  "thumb": "png/thumb/pharmacist.webp",
+  "px": 1031,
+  "sheet": "sheet-03.png"
+ },
+ {
+  "name": "vet",
+  "file": "png/vet.png",
+  "thumb": "png/thumb/vet.webp",
+  "px": 1062,
+  "sheet": "sheet-03.png"
+ },
+ {
+  "name": "fitness",
+  "file": "png/fitness.png",
+  "thumb": "png/thumb/fitness.webp",
+  "px": 970,
+  "sheet": "sheet-04.png"
+ },
+ {
+  "name": "yoga",
+  "file": "png/yoga.png",
+  "thumb": "png/thumb/yoga.webp",
+  "px": 1002,
+  "sheet": "sheet-04.png"
+ },
+ {
+  "name": "dancer",
+  "file": "png/dancer.png",
+  "thumb": "png/thumb/dancer.webp",
+  "px": 1084,
+  "sheet": "sheet-04.png"
+ },
+ {
+  "name": "coach",
+  "file": "png/coach.png",
+  "thumb": "png/thumb/coach.webp",
+  "px": 1055,
+  "sheet": "sheet-04.png"
+ },
+ {
+  "name": "teacher",
+  "file": "png/teacher.png",
+  "thumb": "png/thumb/teacher.webp",
+  "px": 987,
+  "sheet": "sheet-05.png"
+ },
+ {
+  "name": "student",
+  "file": "png/student.png",
+  "thumb": "png/thumb/student.webp",
+  "px": 975,
+  "sheet": "sheet-05.png"
+ },
+ {
+  "name": "tutor",
+  "file": "png/tutor.png",
+  "thumb": "png/thumb/tutor.webp",
+  "px": 1004,
+  "sheet": "sheet-05.png"
+ },
+ {
+  "name": "musician",
+  "file": "png/musician.png",
+  "thumb": "png/thumb/musician.webp",
+  "px": 1071,
+  "sheet": "sheet-05.png"
+ },
+ {
+  "name": "photographer",
+  "file": "png/photographer.png",
+  "thumb": "png/thumb/photographer.webp",
+  "px": 980,
+  "sheet": "sheet-06.png"
+ },
+ {
+  "name": "designer",
+  "file": "png/designer.png",
+  "thumb": "png/thumb/designer.webp",
+  "px": 962,
+  "sheet": "sheet-06.png"
+ },
+ {
+  "name": "painter",
+  "file": "png/painter.png",
+  "thumb": "png/thumb/painter.webp",
+  "px": 1063,
+  "sheet": "sheet-06.png"
+ },
+ {
+  "name": "tailor",
+  "file": "png/tailor.png",
+  "thumb": "png/thumb/tailor.webp",
+  "px": 1070,
+  "sheet": "sheet-06.png"
+ },
+ {
+  "name": "courier",
+  "file": "png/courier.png",
+  "thumb": "png/thumb/courier.webp",
+  "px": 954,
+  "sheet": "sheet-07.png"
+ },
+ {
+  "name": "driver",
+  "file": "png/driver.png",
+  "thumb": "png/thumb/driver.webp",
+  "px": 959,
+  "sheet": "sheet-07.png"
+ },
+ {
+  "name": "mechanic",
+  "file": "png/mechanic.png",
+  "thumb": "png/thumb/mechanic.webp",
+  "px": 1033,
+  "sheet": "sheet-07.png"
+ },
+ {
+  "name": "builder",
+  "file": "png/builder.png",
+  "thumb": "png/thumb/builder.webp",
+  "px": 1031,
+  "sheet": "sheet-07.png"
+ },
+ {
+  "name": "realtor",
+  "file": "png/realtor.png",
+  "thumb": "png/thumb/realtor.webp",
+  "px": 945,
+  "sheet": "sheet-08.png"
+ },
+ {
+  "name": "lawyer",
+  "file": "png/lawyer.png",
+  "thumb": "png/thumb/lawyer.webp",
+  "px": 966,
+  "sheet": "sheet-08.png"
+ },
+ {
+  "name": "accountant",
+  "file": "png/accountant.png",
+  "thumb": "png/thumb/accountant.webp",
+  "px": 1074,
+  "sheet": "sheet-08.png"
+ },
+ {
+  "name": "office",
+  "file": "png/office.png",
+  "thumb": "png/thumb/office.webp",
+  "px": 1077,
+  "sheet": "sheet-08.png"
+ },
+ {
+  "name": "seller",
+  "file": "png/seller.png",
+  "thumb": "png/thumb/seller.webp",
+  "px": 1004,
+  "sheet": "sheet-09.png"
+ },
+ {
+  "name": "jeweller",
+  "file": "png/jeweller.png",
+  "thumb": "png/thumb/jeweller.webp",
+  "px": 964,
+  "sheet": "sheet-09.png"
+ },
+ {
+  "name": "boutique",
+  "file": "png/boutique.png",
+  "thumb": "png/thumb/boutique.webp",
+  "px": 1019,
+  "sheet": "sheet-09.png"
+ },
+ {
+  "name": "grocer",
+  "file": "png/grocer.png",
+  "thumb": "png/thumb/grocer.webp",
+  "px": 1037,
+  "sheet": "sheet-09.png"
+ },
+ {
+  "name": "waiter",
+  "file": "png/waiter.png",
+  "thumb": "png/thumb/waiter.webp",
+  "px": 1051,
+  "sheet": "sheet-10.png"
+ },
+ {
+  "name": "bartender",
+  "file": "png/bartender.png",
+  "thumb": "png/thumb/bartender.webp",
+  "px": 997,
+  "sheet": "sheet-10.png"
+ },
+ {
+  "name": "pizza",
+  "file": "png/pizza.png",
+  "thumb": "png/thumb/pizza.webp",
+  "px": 1031,
+  "sheet": "sheet-10.png"
+ },
+ {
+  "name": "ice-cream",
+  "file": "png/ice-cream.png",
+  "thumb": "png/thumb/ice-cream.webp",
+  "px": 986,
+  "sheet": "sheet-10.png"
+ },
+ {
+  "name": "travel",
+  "file": "png/travel.png",
+  "thumb": "png/thumb/travel.webp",
+  "px": 955,
+  "sheet": "sheet-11.png"
+ },
+ {
+  "name": "reception",
+  "file": "png/reception.png",
+  "thumb": "png/thumb/reception.webp",
+  "px": 935,
+  "sheet": "sheet-11.png"
+ },
+ {
+  "name": "guide",
+  "file": "png/guide.png",
+  "thumb": "png/thumb/guide.webp",
+  "px": 1038,
+  "sheet": "sheet-11.png"
+ },
+ {
+  "name": "host",
+  "file": "png/host.png",
+  "thumb": "png/thumb/host.webp",
+  "px": 1011,
+  "sheet": "sheet-11.png"
+ },
+ {
+  "name": "customer",
+  "file": "png/customer.png",
+  "thumb": "png/thumb/customer.webp",
+  "px": 989,
+  "sheet": "sheet-12.png"
+ },
+ {
+  "name": "gift",
+  "file": "png/gift.png",
+  "thumb": "png/thumb/gift.webp",
+  "px": 982,
+  "sheet": "sheet-12.png"
+ },
+ {
+  "name": "celebrate",
+  "file": "png/celebrate.png",
+  "thumb": "png/thumb/celebrate.webp",
+  "px": 1017,
+  "sheet": "sheet-12.png"
+ },
+ {
+  "name": "thumbs-up",
+  "file": "png/thumbs-up.png",
+  "thumb": "png/thumb/thumbs-up.webp",
+  "px": 1036,
+  "sheet": "sheet-12.png"
+ },
+ {
+  "name": "gardener",
+  "file": "png/gardener.png",
+  "thumb": "png/thumb/gardener.webp",
+  "px": 976,
+  "sheet": "sheet-13.png"
+ },
+ {
+  "name": "cleaner",
+  "file": "png/cleaner.png",
+  "thumb": "png/thumb/cleaner.webp",
+  "px": 990,
+  "sheet": "sheet-13.png"
+ },
+ {
+  "name": "it",
+  "file": "png/it.png",
+  "thumb": "png/thumb/it.webp",
+  "px": 1016,
+  "sheet": "sheet-13.png"
+ },
+ {
+  "name": "honey",
+  "file": "png/honey.png",
+  "thumb": "png/thumb/honey.webp",
+  "px": 1002,
+  "sheet": "sheet-13.png"
+ }
+]
