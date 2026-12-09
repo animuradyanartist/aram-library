@@ -27,6 +27,7 @@ Follow `pinterest-method.md` in full: 6–8 queries, real businesses and design 
 ## O5 Identity
 From O1, O3 and O4 only. Write "The brand's OWN look" in `skills/<long-name>/SKILL.md` and the `look` block:
 - concept (one sentence: what the look means for this business), typeface (from `fonts/` first; check its Armenian marks; not another brand's), colour logic (read from the brand's own photos or logo), layout rules (alignment, where text sits, sizes), ONE graphic device tied to the trade, carousel rules (how the three slides differ), what it must never do, and the distinction from every other brand (list them: `skills/README.md`).
+- Typeface, by eye: `python3 kit/fonts.py candidates --brand <brand> --needs "<marks its copy uses>"`, then `compare` the brand's real headline in 3–5 candidates in its colours, beside the saved references, and at 320 px (`docs/typography.md` §3). Record the choice in `look.typography` (with `why` and what was compared) and set `head_face` in brand.json. A client's own font: drop it in `fonts/client/<brand>/` with a licence note and run `kit/fonts.py build` (§2).
 - Put it in `brands/<brand>/brand.json`; if the engine lacks an option the look needs, add it to `kit/make.py` as an additive option (re-read the file first; other work may be editing it) and document it in `skills/aram-craft/engine-post.md`.
 
 ## O6 Look test

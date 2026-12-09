@@ -14,6 +14,7 @@ Levels:
 import json, re
 from pathlib import Path
 from urllib.parse import urlsplit
+import typography
 
 STAGES = ('O1 research', 'O2 draft plan', 'O3 photos', 'O4 references', 'O5 identity', 'O6 look approval')
 LOOK_FIELDS = ('concept', 'typeface', 'graphic_device', 'distinction', 'colour_logic', 'layout_rules', 'carousel_rules', 'avoid')
@@ -99,13 +100,17 @@ def _o5(root, base, d, cfg):
     look = d['look']
     if look.get('source') != 'brand_research_and_references': raise ValueError('O5: the identity must come from this brand\'s research and references, not a package')
     _text(look, LOOK_FIELDS, 'O5 identity'); _file(root, cfg['skill'])
-    mine = cfg.get('head_file') or cfg.get('head_font')
+    probs = typography.gate_problems(None, base.name, cfg, look)   # the repo's font library: licence, capitals, specimen, look.typography
+    if probs: raise ValueError('O5 typography: ' + '; '.join(probs))
+    mine = typography.head_id(cfg)                                   # the face itself (same file under another name is the same face)
     for other in (root / 'brands').glob('*/brand.json'):
         if other.parent == base or other.parent.name.startswith('test-'): continue
         o = json.loads(other.read_text(encoding='utf-8'))
-        if mine and (o.get('head_file') or o.get('head_font')) == mine and o.get('head_file'):
-            raise ValueError(f'O5: headline font {mine} is already {other.parent.name}\'s; every brand needs its own')
-        if o.get('flat') == cfg.get('flat') and o.get('head_font') == cfg.get('head_font') and o.get('head_file') == cfg.get('head_file'):
+        try: theirs = typography.head_id(o)
+        except typography.TypographyError: theirs = None
+        if theirs == mine and mine not in typography.DEFAULT_FACES:
+            raise ValueError(f'O5: headline face {mine} is already {other.parent.name}\'s; every brand needs its own')
+        if o.get('flat') == cfg.get('flat') and theirs == mine and o.get('head_font') == cfg.get('head_font'):
             raise ValueError(f'O5: same field colour and type as {other.parent.name}: a recoloured look is not an identity')
 
 
@@ -118,6 +123,10 @@ def _o6(root, base, d, cfg):
     for k in ('test_images', 'phone_images'):
         if not a.get(k): raise ValueError(f'O6: {k} missing')
         for f in a[k]: _file(root, f, base.resolve())
+    if a.get('typography'):                                          # the approved typography is part of the approved look
+        t, now = a['typography'], typography.decision(cfg)
+        moved = [f'{k}: {t[k]!r} -> {now.get(k)!r}' for k in typography.DECISION_KEYS if k in t and t[k] != now.get(k)]
+        if moved: raise ValueError(f'O6: typography changed after the owner approved the look ({"; ".join(moved)}); a new look test is needed')
 
 
 CHECKS = (_o1, _o2, _o3, _o4, _o5, _o6)

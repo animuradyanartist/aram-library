@@ -1,0 +1,12 @@
+p1 "ԻՆՉՈ՞Ւ Է ՏՈՐԹԸ ՍԵՂԱՆԻ ԿԵ" head  <-- MISSING-GLYPH «՞» U+055E not in bebas: rephrase or choose another face; never a fallback font
+p1 "TEST STUDIO" x 421 659 y 74 111 27px 
+p1 "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ" x 76 421 y 900 933 24px 
+p1 "ԻՆՉՈ՞Ւ Է ՏՈՐԹԸՍԵՂԱՆԻ ԿԵՆ" x 76 629 y 955 1123 84px 
+p1 "Հարսանյաց ձևավորում, Երև" x 76 617 y 1144 1190 34px 
+p2 "TEST STUDIO" x 421 659 y 74 111 27px 
+p2 "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ" x 76 421 y 900 933 24px 
+p2 "ՏՈՐԹԸ ՍԵՂԱՆԻԿԵՆՏՐՈՆՈՒՄ" x 76 478 y 955 1123 84px 
+p2 "Հարսանյաց ձևավորում, Երև" x 76 617 y 1144 1190 34px 
+p1 "՞"  <-- FONT-SUBST "Noto Sans Armenian" (system font) drew 1 glyphs instead of F-bebas
+FONTS USED: Noto Serif Armenian (22 glyphs), Noto Sans Armenian (84 glyphs), Arm Hmk's Bebas Neue (52 glyphs)
+CHECKS FAILED: 1 problems flagged

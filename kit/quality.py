@@ -1,7 +1,8 @@
 """The ONE quality system (WORKFLOW.md stage R, skills/aram-review/SKILL.md).
 
 Order for every rendered version:
-  1 technical   kit/make.py automatic checks (EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP) + facts guard + own-photo check
+  1 technical   kit/make.py automatic checks (EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP, FIT; MISSING-GLYPH and ARM-* before
+                rendering; FONT-LOAD / FONT-SUBST from the browser's own record of which font drew each letter) + facts guard + own-photo check
   2 judges      ONE round per version: five fresh reviewers (feed stranger, typographer, photo editor, fact and language
                 checker, art director); a simple post has no photo, so two (fact and language checker, art director)
   3 fix         at most MAX_FIXES design fixes, each followed by ONE verification that re-scores the whole rubric and
@@ -32,7 +33,9 @@ ROLES = {
     'feed': ('FEED STRANGER', 'phone', ('hook', 'action'),
              'You see only the 320 px copies, as in a feed. What is understood in two seconds, the eye order, what is unreadable, would the cover make one swipe.'),
     'type': ('TYPOGRAPHER', 'both', ('typography', 'craft'),
-             'Hierarchy (three levels at most), headline size within the brand\'s range (default 56–92 px; giant headlines were rejected), line breaks at meaning, spacing, punctuation and Armenian marks, type crossing an object.'),
+             'Hierarchy (three levels at most), headline size within the brand\'s range (default 56–92 px; giant headlines were rejected), line breaks at meaning, spacing, punctuation and Armenian marks, type crossing an object. '
+             'The face is the brand\'s recorded typography (context "typography"): every letter and mark in that face, none from another font (a mark that looks lighter, smaller or of another design is a substitution); '
+             'leading in the middle, lines and marks never touching, not loose (owner: Bebas 1.00 … Olive 1.16); tracking even; the Latin partner matching; capitals typed, never «ԵՒ».'),
     'photo': ('PHOTO EDITOR', 'both+originals', ('composition', 'craft'),
               'Compare the posts with the untouched source photos: muddy toning, crop, text on the calm zone, whether every drawn shape tells the truth about the picture.'),
     'facts': ('FACT AND LANGUAGE CHECKER', 'both', ('copy_truth', 'action'),

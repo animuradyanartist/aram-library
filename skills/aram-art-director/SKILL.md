@@ -19,7 +19,7 @@ Crop (`pos`), tone only behind the text, type size within the brand's range, lin
 ## How it builds
 0. Open the brand's saved reference images and the approved photo (they are attached to the request). Design three genuinely different compositions from the brand's own identity; compare them with the brief and the references; choose one and record all three in `decisions`. Never pick or recolour a package, template or another brand's layout.
 1. Write the engine post objects into a new week file `brands/<brand>/weeks/flow-<week>-<post>-<rev>.json` (the editable source; a delivered folder is never overwritten).
-2. `kit/make.py` renders `brands/<brand>/kit-<that week>/` (full-size JPG + PNG, 320 px copies, automatic checks: EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP).
+2. `kit/make.py` renders `brands/<brand>/kit-<that week>/` (full-size JPG + PNG, 320 px copies, automatic checks: EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP, FIT, MISSING-GLYPH, ARM-*, FONT-LOAD/FONT-SUBST; `docs/typography.md`).
 3. Open the FINAL file at full size AND at 320 px wide. Check: Armenian correct and readable at 320 px; no cut headline; the main part of the photo visible; the idea clear on a phone in two seconds; every point of the brief's `check_for_art_director`.
 4. A defect → refine only that element → render again; two fixes at most, then hold.
 5. Record which checks actually ran (`builds.<post>.steps[].checks_ran`); a check that did not run is reported as not run.

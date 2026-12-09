@@ -9,6 +9,7 @@ Knowledge for the art director (and the reviewers). It does not decide the order
 The owner's words on the standard: "until you are sure as art director that the post is good, don't send it to me".
 
 ## The engine (machinery shared by all brands)
+Typography machinery: `docs/typography.md` (registry, faces, pairing, leading, fitting, the font checks). Every letter is live text from a real font file; a face's missing mark is a rewrite, never a fallback.
 `kit/make.py` + `kit/shot.mjs` render engine post objects (`engine-post.md`) from `brands/<brand>/weeks/<file>.json` with the brand's `brand.json`; automatic checks EDGE, SMALL (<22 px), BIG/TINY-HEAD (outside the brand's range, default 56–92 px), UPPER-ԵՎ, OVERLAP must print CHECKS OK. Templates `photo` and `flat` and their options are tools, not looks: a layout need no option covers is added to the engine as an option, so the next brand has it too. The flow calls the engine; by hand it makes a debug render marked NOT-FOR-DELIVERY.
 
 ## EVERY BRAND HAS ITS OWN LOOK (owner, 9 Dec 2026)
@@ -54,7 +55,7 @@ Research, references and identity: `skills/aram-onboarding/` (WORKFLOW.md stage 
 - One small spaced-caps line near the headline. Facts (day, hour, address, phone) small, at the bottom.
 - Text sits where the photo is calm. Faces and hands stay free.
 - A carousel changes its ground per slide: photo → flat brand colour with text only → photo with a shape. The flat colour is read from the brand's own photos or logo.
-- Armenian: Noto Serif Armenian (variable width and weight; no true italic, the browser slants it), Noto Sans Armenian for labels. Bebas Armenian has no "՞". Line height in the middle (1.10–1.16).
+- Armenian: Noto Serif Armenian (variable width and weight; no true italic, the browser slants it), Noto Sans Armenian for labels. Bebas Armenian has no "՞"; Garun and Zaritap have none of «՞ ՜ ՝ ։»; Artsakh has no «և ՜ «»»; no display face has «֏» (`python3 kit/fonts.py audit`). Line height in the middle (owner: Bebas 1.00, Artsakh 1.05, Noto 1.08, ArmBahamas 1.10, Olive 1.16).
 - Rejected by the owner so far: ivory field with photo in a circle; whole week in black and white ("too gloomy"); colour-grade "moods" of the same post; English reference images mixed in with the posts.
 
 ## Checking by eye (every final picture)

@@ -1,0 +1,49 @@
+{
+ "week": "typeface trial: the same picture post in several registry faces (debug, TEST brand, never published); p1 asks with «՞», p2 has no Armenian marks so faces without them can be compared",
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "wed004",
+   "pos": "50% 40%",
+   "tone": {
+    "top": 0,
+    "bot": 0.62,
+    "mid": 0.04
+   },
+   "box": [
+    76,
+    900,
+    900
+   ],
+   "size": 84,
+   "fit": true,
+   "label": "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ",
+   "head": "ԻՆՉՈ՞Ւ Է ՏՈՐԹԸ|ՍԵՂԱՆԻ ԿԵՆՏՐՈՆՈՒՄ",
+   "sub": "Հարսանյաց ձևավորում, Երևան",
+   "sub_size": 34
+  },
+  {
+   "name": "p2",
+   "t": "photo",
+   "photo": "wed004",
+   "pos": "50% 40%",
+   "tone": {
+    "top": 0,
+    "bot": 0.62,
+    "mid": 0.04
+   },
+   "box": [
+    76,
+    900,
+    900
+   ],
+   "size": 84,
+   "fit": true,
+   "label": "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ",
+   "head": "ՏՈՐԹԸ ՍԵՂԱՆԻ|ԿԵՆՏՐՈՆՈՒՄ",
+   "sub": "Հարսանյաց ձևավորում, Երևան",
+   "sub_size": 34
+  }
+ ]
+}

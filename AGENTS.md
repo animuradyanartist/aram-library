@@ -40,7 +40,7 @@ npm run setup                                 # the renderer (playwright-core + 
 python3 -m pip install -r requirements.txt    # Pillow, numpy, opencv, anthropic
 python3 -m unittest discover tests            # the gates and the chain, offline
 ```
-Fonts: `fonts/` (Armenian display faces) and `fonts/google/` (open licence, local). `fonts/coronet.ttf` has an unknown licence: samples only.
+Fonts: `fonts/` (Armenian display faces) and `fonts/google/` (open licence, local), audited in `fonts/registry.json` with specimens in `fonts/specimens/` (`python3 kit/fonts.py build`; a new or client font is dropped in with a licence note, no engine change). `fonts/coronet.ttf` has an unknown licence: samples only. Typography reference: `docs/typography.md`.
 
 ## 7. Where things are
 | Path | What |
@@ -51,6 +51,7 @@ Fonts: `fonts/` (Armenian display faces) and `fonts/google/` (open licence, loca
 | `kit/brand.py` | one brand's context, rules, facts guard |
 | `kit/quality.py` | the one quality system: roles, rubric, thresholds, independence |
 | `kit/make.py`, `kit/shot.mjs` | the renderer and its technical checks |
+| `kit/fonts.py`, `kit/typography.py`, `kit/fontcheck.mjs` | font audit, registry and specimens; faces, glyph and Armenian checks, gate conditions; the in-browser proof of which font drew each letter (`docs/typography.md`) |
 | `kit/aram_model.py` | model backends (api, cli, handoff) |
 | `skills/` | role skills, craft knowledge, one skill per brand, vendored design skills |
 | `brands/<brand>/` | brand.json, onboarding.json, refs/deep, flow/ runs, every render (history) |

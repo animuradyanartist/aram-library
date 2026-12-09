@@ -13,7 +13,7 @@ A reviewer is FRESH: it did not design the post and has not seen the designer's 
 | Role | Sees | Scores | Looks for |
 |---|---|---|---|
 | Feed stranger | the 320 px copies only | hook, action | what is understood in 2 seconds; eye order; unreadable text; would the cover make one swipe |
-| Typographer | full size + 320 px | typography, craft | ≤ 3 levels; headline in the brand's range (default 56–92 px; giant was rejected); breaks at meaning; one slanted word; Armenian marks «՞ ։ ՝», capitals by hand, no «ԵՒ»; type crossing an object |
+| Typographer | full size + 320 px | typography, craft | ≤ 3 levels; headline in the brand's range (default 56–92 px; giant was rejected); breaks at meaning; one slanted word; Armenian marks «՞ ։ ՝», capitals by hand, no «ԵՒ»; every letter and mark in the brand's face (a mark of another design = a substituted font; `checks.txt` "FONTS USED"); leading in the middle; type crossing an object |
 | Photo editor | full + 320 + the untouched source photo | composition, craft | muddy toning; crop; text on the calm zone; a dark or bright area stealing the eye; every drawn shape true to the picture |
 | Fact and language checker | full + 320, brief, facts, caption | copy_truth, action | every phrase on the image AND in the caption against the brief and facts; natural Armenian; one form of address; anything implied but unknown; exact corrected text |
 | Art director | full + 320 + the brand's saved references | concept, brand, composition, format, hook | one idea or just a headline on a ground; beside the references or plainer; could it be another brand recoloured; the weakest picture; the ONE change that raises each most; the owner's rejected list |

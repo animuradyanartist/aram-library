@@ -34,6 +34,7 @@ import aram_model
 import brand as brand_ctx
 import gate
 import quality
+import typography
 
 CONFIG = L + 'brands/flow.json'
 STATE_ROOT = L + 'brands/'          # tests point this at a temporary folder
@@ -573,7 +574,7 @@ def build_post(brand, week, pid, cfg=None):
                   + read(L + 'skills/aram-craft/SKILL.md', 20000) + '\n\n' + brand_ctx.skills_prompt(skills) + '\n\n' + read(L + 'skills/aram-craft/engine-post.md'))
         look = read(L + ctx['b'].get('skill', ''), 9000)
         text = (f'BRAND FACTS, LOOK, VERDICTS:\n{look}\n\nAPPROVED IDENTITY (O5): {json.dumps(ctx["evidence"]["look"], ensure_ascii=False)}\n\nREFERENCE NOTES (O4):\n{ctx["evidence"]["notes"]}\n\n'
-                f'brand.json: {json.dumps(ctx["b"], ensure_ascii=False)}\n\nTHE APPROVED BRIEF (keep its facts and promise):\n{json.dumps(brief, ensure_ascii=False)}\n\n'
+                f'brand.json: {json.dumps(ctx["b"], ensure_ascii=False)}\n\n{typography.brief(ctx["b"])}\n\nTHE APPROVED BRIEF (keep its facts and promise):\n{json.dumps(brief, ensure_ascii=False)}\n\n'
                 'Look at the attached images: the approved photo first (if any), then this brand\'s saved references. Develop THREE genuinely different compositions '
                 '(not colour variations) from this brand\'s identity, compare them against the brief and the references, choose one, and record all three with the reason in "decisions". '
                 'Never select or recolour a package or another brand\'s layout.\n'
@@ -581,14 +582,15 @@ def build_post(brand, week, pid, cfg=None):
                 '"decisions": {"alternatives": [{"name", "reading_order", "weakness"} x3], "chosen", "reason"}}.')
         photo = (brief.get('photo') or {}).get('id')
         originals = [ctx['photos_dir'] + photo + '.jpg'] if photo else []
-        imgs = originals + ctx['evidence']['images']
+        spec = typography.registry()['faces'][typography.head_id(ctx['b'])].get('specimen')
+        imgs = originals + ctx['evidence']['images'] + ([L + spec] if spec and os.path.exists(L + spec) else [])   # the headline face's specimen, last
         n_calls = len(aram_model.CALLS)
         design = aram_model.ask(system, text, imgs, purpose='design', cwd=L)
         base = f'flow-{week}-{pid}-{br["rev"]}'; name = base; n = 0
         while os.path.exists(L + f'brands/{brand}/kit-{name}/posts') and not (have and have.get('week_file', '').endswith(name + '.json')):
             n += 1; name = f'{base}-{n}'   # a folder from an earlier attempt is never overwritten
         steps, fixes, judges, judge_defects, review_calls = [], 0, None, [], []
-        review_context = json.dumps({'approved_brief': brief, 'approved_identity': ctx['evidence']['look'], 'brand_facts': look, 'caption': None}, ensure_ascii=False)
+        review_context = json.dumps({'approved_brief': brief, 'approved_identity': ctx['evidence']['look'], 'typography': typography.brief(ctx['b']), 'brand_facts': look, 'caption': None}, ensure_ascii=False)
         while True:
             posts = design.get('posts') or []
             caption = design.get('caption') or brief.get('caption', '')
@@ -692,7 +694,8 @@ def approve_look(brand, week, words_file, verdict):
     p = L + f'brands/{brand}/onboarding.json'; d = json.load(open(p, encoding='utf-8'))
     files = [f for b in built for f in b['files']]
     d['approval'] = {'status': verdict, 'by': 'owner', 'at': now_iso(), 'verdict': words[:300], 'words_file': dst, 'run': week,
-                     'test_images': files, 'phone_images': [f[:-4] + '-320w.png' for f in files], 'reviews': [b['reviews'] for b in built]}
+                     'test_images': files, 'phone_images': [f[:-4] + '-320w.png' for f in files], 'reviews': [b['reviews'] for b in built],
+                     'typography': typography.decision(json.load(open(L + f'brands/{brand}/brand.json', encoding='utf-8')))}   # what was approved, for the brand's memory
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with Lock(brand, week):
         st = load(brand, week); log(st, 'look-verdict', verdict=verdict, words_file=dst); save(st)
