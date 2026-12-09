@@ -28,3 +28,14 @@ Visible preview (`package/<post>-<rev>/`), the caption (`caption.txt`), the fina
 
 ## Done when
 The post's status is `ready for publish approval` for its current brief `rev`, or it is held with the defects left written down.
+
+
+## Art direction before rendering
+Compare three distinct compositions internally using the approved brief and recorded brand references. Vary emphasis, crop or reading order while preserving the facts and selected photo. Record the alternatives, selected direction and reason in decisions. Explain why the chosen direction fits this particular business.
+
+Use the brand's recorded examples and verdicts as evaluation evidence. Assess hierarchy, image quality, typography, brand identity and the visual explanation of the promise. Give concrete observations; a self-assigned score alone cannot establish quality. Keep the approved action legible without giving it more prominence than the main idea.
+
+## Final visual review
+Read every rendered headline and caption against the approved brief. At 320 px identify the first element noticed and the idea understood. At full size inspect Armenian marks, crop boundaries and fine alignment. A clear technical pass is one requirement; also assess whether the image communicates the idea and whether the brand's recorded visual choices are present.
+
+For each defect state the visible element, what failed and the smallest effective change. Return ok true only when all required checks pass and defects is empty. If unable to judge an image, return ok false with an explicit review defect. Preserve every unresolved issue after the allowed revisions and hold the result.

@@ -42,3 +42,13 @@ Exactly the approved version (`state.approved`) and nothing else. Posts the arch
 
 ## Done when
 The week has an approved version, and no post of it is waiting in `returned`.
+
+
+## Editorial decisions before writing
+Choose one weekly business objective from the confirmed offers and the audience's next decision. State the intended action in each post's goal. Give each post a different job, such as answering a practical question, showing evidence, or resolving an objection. Choose the sequence deliberately within the approved formats.
+
+Compare candidate ideas with history by the underlying question and promised answer, including synonyms and translated wording. The code's word-overlap check is only a heuristic. In differs_from cite the closest earlier post and the concrete new information or decision this post supplies. Reject a paraphrase even if its wording passes the code check.
+
+For every topic, ask whether the available evidence can deliver its promise this week. Prefer feasible ideas; request the exact missing fact or photograph when it is essential. Treat missing metrics as unknown. Use recorded enquiries, bookings or saves when available and avoid inferring sales from likes. Explain the evidence and the expected action in goal; keep differs_from specific enough to audit.
+
+Before returning the plan, check that the week has one coherent objective, distinct audience questions, a feasible source for each claim, and a useful next action. Revise weak proposals yourself. Use the existing post fields so older callers can still consume the plan.

@@ -240,12 +240,12 @@ def plan_problems(posts, items, rejected, c, week, ctx, keep=()):
     return bad
 
 
-def ask_plan(system, text, check, purpose):
+def ask_plan(system, text, check, purpose, images=None):
     """Ask, check mechanically, ask again with the problems (twice at most)."""
     ans, probs = None, []
     for attempt in range(3):
         ans = aram_model.ask(system, text if attempt == 0 else text + '\n\nYOUR LAST ANSWER HAD THESE PROBLEMS, fix every one:\n- ' + '\n- '.join(probs) + '\n\nYour last answer:\n' + json.dumps(ans, ensure_ascii=False),
-                             purpose=purpose if attempt == 0 else purpose + '-fix', cwd=L)
+                             images=images, purpose=purpose if attempt == 0 else purpose + '-fix', cwd=L)
         probs = check(ans)
         if not probs: return ans, []
     return ans, probs
@@ -479,7 +479,7 @@ def make_briefs(brand, week, cfg=None):
             if have and have['rev'] == post['rev']:
                 out.append({'post': pid, 'result': f'kept (unchanged since plan v{have["plan_v"]})', 'file': have['file']}); continue
             system, text, imgs, ctx = architect_prompt(brand, st, post, v)
-            b, probs = ask_plan(system, text, lambda a: brief_problems(a, post, ctx), 'brief')
+            b, probs = ask_plan(system, text, lambda a: brief_problems(a, post, ctx), 'brief', images=imgs)
             if b.get('status') == 'return_to_planner':
                 st['returned'][pid] = {'rev': post['rev'], 'reason': b['return_reason'], 'missing_shot': b.get('missing_shot'), 'plan_v': v}
                 log(st, 'returned-to-planner', post=pid, reason=b['return_reason'])
@@ -511,6 +511,20 @@ def engine_texts(posts):
     return [re.sub(r'[*|]', ' ', t) for t in out if t]
 
 
+def review_defects(review):
+    """Accept an explicit pass only when the reviewer reports no defects."""
+    if not isinstance(review, dict):
+        return [{'element': 'review', 'problem': 'Invalid visual review; inspect the images again.'}]
+    defects = review.get('defects')
+    if not isinstance(defects, list):
+        return [{'element': 'review', 'problem': 'Visual review must include a defects list.'}]
+    if defects:
+        return defects
+    if review.get('ok') is not True:
+        return [{'element': 'review', 'problem': 'Reviewer did not pass the image. Supply a concrete defect and fix.'}]
+    return []
+
+
 def build_post(brand, week, pid, cfg=None):
     """Design, render, look at full size and at 320 px, fix (twice at most), package for the publish approval."""
     cfg = cfg or config()
@@ -526,6 +540,7 @@ def build_post(brand, week, pid, cfg=None):
                   + new_post.skills_prompt(skills) + '\n\n' + read(L + 'skills/aram-posts/adapters/engine-post.md'))
         look = read(L + ctx['b'].get('skill', ''), 9000)
         text = (f'BRAND LOOK, VERDICTS, FACTS:\n{look}\n\nbrand.json: {json.dumps(ctx["b"], ensure_ascii=False)}\n\nTHE APPROVED BRIEF (keep its facts and promise):\n{json.dumps(brief, ensure_ascii=False)}\n\n'
+                'Compare three distinct compositions internally, select one against the approved brief and brand references, and record the alternatives and selection reason in decisions.\n'
                 'Return {"posts": [engine post objects for kit/make.py, one per picture/slide, names "<id>" or "<id>-1".."<id>-3"], "caption", "own_wording": [...], "decisions": {...}}.')
         photo = (brief.get('photo') or {}).get('id')
         imgs = [ctx['photos_dir'] + photo + '.jpg'] if photo else []
@@ -549,16 +564,18 @@ def build_post(brand, week, pid, cfg=None):
                 pngs = [K + f'posts/{p["name"]}.png' for p in posts if os.path.exists(K + f'posts/{p["name"]}.png')]
                 smalls = [phone_copy(x) for x in pngs]   # 320 px WIDE (the engine's small/ copy is 320 px tall)
                 ran.append('kit/make.py automatic checks: ' + next((l for l in r.stdout.splitlines() if l.startswith('CHECKS')), 'no result: ' + (r.stdout + r.stderr)[-200:]))
+                if r.returncode != 0:
+                    defects.append({'element': 'engine', 'problem': 'Renderer failed: ' + (r.stdout + r.stderr)[-400:]})
                 if len(pngs) != len(posts): defects.append({'element': 'engine', 'problem': (r.stdout + r.stderr)[-400:]})
                 defects += [{'element': 'text', 'problem': l.strip()} for l in r.stdout.splitlines() if '<--' in l]
             if pngs and not defects:
                 v = aram_model.ask('You check a finished Instagram post exactly as its owner will see it. The text is Armenian. Be strict.',
                     f'Brief: {json.dumps({k: brief.get(k) for k in ("first_glance", "action", "on_picture", "slides", "check_for_art_director")}, ensure_ascii=False)}\n'
                     'The images: each picture at full size (1080x1350) and at 320 px wide. Check: Armenian correct and readable at 320 px, no cut headline, the main part of the photo visible, '
-                    'contrast, free space, balance, the idea clear on a phone, every point of check_for_art_director.\n'
+                    'contrast, free space, balance, the idea clear on a phone, every point of check_for_art_director. Judge whether the main visual communicates the promise and whether the composition expresses the recorded brand look. Give concrete visible evidence for each failure.\n'
                     'Return {"ok": true|false, "first_seen", "seen_at": ["full", "320"], "defects": [{"element", "problem", "fix"}]}.', pngs + smalls, purpose='check', cwd=L)
                 ran.append(f'look at full size and 320 px ({aram_model.backend()}): ' + ('ok' if v.get('ok') else 'defects'))
-                if not v.get('ok'): defects = v.get('defects', [])
+                defects = review_defects(v)
             steps.append({'attempt': fixes + 1, 'week_file': f'brands/{brand}/weeks/{name}.json', 'checks_ran': ran, 'defects': defects})
             if not defects or fixes == MAX_FIXES: break
             fixes += 1
@@ -618,3 +635,4 @@ if __name__ == '__main__':
     elif A.cmd == 'build': res = build_post(A.brand, A.week, A.post)
     else: res = chain(A.brand, A.week)
     print(json.dumps(res, ensure_ascii=False, indent=1))
+
