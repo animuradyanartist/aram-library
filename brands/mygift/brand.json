@@ -1,0 +1,11 @@
+{
+ "name": "MyGift",
+ "flat": "#6DCF39",
+ "ink": "#FFFFFF",
+ "tone": "30,70,20",
+ "foot": ["", ""],
+ "photos": "photos/mygift/own",
+ "refs": "brands/mygift/refs/deep",
+ "skill": "skills/mygift/SKILL.md",
+ "note": "flat green measured from the logo in a profile screenshot (9 Dec 2026), approximate; the exact value comes from the client's logo file. The bank's legal line and any footer need the client's confirmation."
+}
