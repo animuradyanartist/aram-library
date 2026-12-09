@@ -170,14 +170,14 @@ class Flow(unittest.TestCase):
         self.assertTrue(built['result'].startswith('held: the reviews were not from fresh reviewers'))
         self.assertFalse([m for m in self.st()['outbox'] if m['key'].startswith('post:')])      # nothing offered for publishing
 
-    def test_low_scores_are_held_after_two_fixes(self):
+    def test_low_scores_are_held_after_the_allowed_fix(self):
         f = Fake(); f.score = 7; self.go(f)
         F.handle_update(cb(1, f'approve:test-cafe:{WEEK}:1'), self.cfg); F.make_briefs('test-cafe', WEEK, self.cfg)
         built = F.build_post('test-cafe', WEEK, 'p1', self.cfg)
         self.assertEqual(built['result'], 'held: defects left after the allowed fixes')
         purposes = [p for p, *_ in self.fake.seen]
-        self.assertEqual(sum(p.startswith('judge-') for p in purposes), 5)       # ONE judges round, five roles
-        self.assertEqual(purposes.count('fix'), 2); self.assertEqual(purposes.count('verify'), 2)
+        self.assertEqual(sum(p.startswith('judge-') for p in purposes), 3)       # ONE judges round, at most three reviewers (owner, 9 Dec 2026)
+        self.assertEqual(purposes.count('fix'), quality.MAX_FIXES); self.assertEqual(purposes.count('verify'), quality.MAX_FIXES)
 
     def test_build_without_approved_plan_is_held(self):
         self.go()

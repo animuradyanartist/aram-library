@@ -100,6 +100,8 @@ class Lock:
     def __enter__(self):
         os.makedirs(os.path.dirname(self.p), exist_ok=True); self.f = open(self.p, 'w'); fcntl.flock(self.f, fcntl.LOCK_EX); return self
     def __exit__(self, *a): fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close()
+    def release(self): fcntl.flock(self.f, fcntl.LOCK_UN)      # let other posts of the same week work while this one waits on models
+    def acquire(self): fcntl.flock(self.f, fcntl.LOCK_EX)
 
 
 def log(st, event, **kw): st['log'].append(dict(at=now_iso(), event=event, **kw))
@@ -575,7 +577,7 @@ def build_post(brand, week, pid, cfg=None):
     """Art director: design from the approved brief, render with kit/make.py, technical checks, ONE judges round,
     at most MAX_FIXES fixes each verified, package. Delivered only if every review came from a fresh reviewer."""
     cfg = cfg or config()
-    with Lock(brand, week):
+    with Lock(brand, week) as lk:
         st = load(brand, week); br = (st or {}).get('briefs', {}).get(pid)
         if not br or br['status'] != 'ready' or not st.get('approved'): raise gate.WorkflowBlocked(f'{brand} {week} {pid}: HELD — no approved plan and ready brief (stages P and B come first)')
         approved_post = next((p for p in version(st, st['approved'])['posts'] if p['id'] == pid), None)
@@ -601,6 +603,7 @@ def build_post(brand, week, pid, cfg=None):
         originals = [ctx['photos_dir'] + photo + '.jpg'] if photo else []
         imgs = originals + ctx['evidence']['images']
         n_calls = len(aram_model.CALLS)
+        lk.release()   # the state is read; models and rendering run without the lock, so the posts of one week can be built at the same time
         design = aram_model.ask(system, text, imgs, purpose='design', cwd=L)
         base = f'flow-{week}-{pid}-{br["rev"]}'; name = base; n = 0
         while os.path.exists(L + f'brands/{brand}/kit-{name}/posts') and not (have and have.get('week_file', '').endswith(name + '.json')):
@@ -658,6 +661,7 @@ def build_post(brand, week, pid, cfg=None):
             fixed = aram_model.ask(system, text + f'\n\nYour design:\n{json.dumps({"posts": posts, "caption": caption}, ensure_ascii=False)}\n\nDefects found in the exported picture:\n{json.dumps(defects, ensure_ascii=False)}\n\n'
                                    'Resolve every named defect; if concept or brand fails, redesign the composition, not just margins. Return {"posts": [...], "caption", "decisions"}.', (pngs + smalls) or imgs, purpose='fix', cwd=L)
             design['posts'] = fixed.get('posts', posts); design['caption'] = fixed.get('caption', caption); design.setdefault('fix_decisions', []).append(fixed.get('decisions'))
+        lk.acquire(); st = load(brand, week)   # write back on the CURRENT state: another post may have finished meanwhile
         backends = sorted({b for b, _ in aram_model.CALLS[n_calls:]})
         fresh = quality.independent(review_calls)
         passed = bool(pngs) and not defects and judges is not None

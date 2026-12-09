@@ -2,8 +2,8 @@
 
 Order for every rendered version:
   1 technical   kit/make.py automatic checks (EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP) + facts guard + own-photo check
-  2 judges      ONE round per version: five fresh reviewers (feed stranger, typographer, photo editor, fact and language
-                checker, art director); a simple post has no photo, so two (fact and language checker, art director)
+  2 judges      ONE round per version: at most THREE fresh reviewers (typographer and photo editor, fact and language checker,
+                art director who also reads the 320 px copy as a stranger); a simple post has two (facts, art director). Owner, 9 Dec 2026.
   3 fix         at most MAX_FIXES design fixes, each followed by ONE verification that re-scores the whole rubric and
                 checks every judge defect individually
 Pass = every rubric dimension of every slide scored with concrete visible evidence, critical dimensions ≥ 9, the rest ≥ 8,
@@ -26,21 +26,19 @@ DIMENSIONS = {
 }
 CRITICAL = {'hook', 'concept', 'brand', 'copy_truth'}
 FLOOR, CRITICAL_FLOOR, MEAN_FLOOR = 8, 9, 9
-MAX_FIXES = 2
+MAX_FIXES = 1   # owner, 9 Dec 2026: time goes to design, not to review loops
 
-ROLES = {
-    'feed': ('FEED STRANGER', 'phone', ('hook', 'action'),
-             'You see only the 320 px copies, as in a feed. What is understood in two seconds, the eye order, what is unreadable, would the cover make one swipe.'),
-    'type': ('TYPOGRAPHER', 'both', ('typography', 'craft'),
-             'Hierarchy (three levels at most), headline size within the brand\'s range (default 56–92 px; giant headlines were rejected), line breaks at meaning, spacing, punctuation and Armenian marks, type crossing an object.'),
-    'photo': ('PHOTO EDITOR', 'both+originals', ('composition', 'craft'),
-              'Compare the posts with the untouched source photos: muddy toning, crop, text on the calm zone, whether every drawn shape tells the truth about the picture.'),
+ROLES = {   # owner, 9 Dec 2026: «at most 3 reviewers; the time goes to design; everything within 7 minutes»
+    'craft': ('TYPOGRAPHER AND PHOTO EDITOR', 'both+originals', ('typography', 'craft', 'composition'),
+              'Hierarchy (three levels at most), headline size within the brand\'s range (default 56–92 px; giant headlines were rejected), line breaks at meaning, spacing, Armenian marks, '
+              'type crossing an object; if there is a photo, compare with the untouched source: muddy toning, crop, text on the calm zone, every drawn shape true to the picture.'),
     'facts': ('FACT AND LANGUAGE CHECKER', 'both', ('copy_truth', 'action'),
               'Every phrase on the image and in the caption against the brief and the brand facts; natural Armenian, spelling, anything implied that is not known.'),
-    'art': ('ART DIRECTOR', 'both+refs', ('concept', 'brand', 'composition', 'format', 'hook'),
-            "The posts beside this brand's own saved references and recorded look: one idea per post or just a headline on a ground; would they sit beside the references or look plainer; "
+    'art': ('ART DIRECTOR', 'both+refs', ('concept', 'brand', 'composition', 'format', 'hook', 'action'),
+            "First the 320 px copy as a stranger in a feed: what is understood in two seconds. Then the posts beside this brand's own saved references and recorded look: one idea per post or just a headline on a ground; "
             'the weakest picture and the ONE change that raises each most. Rejected by the owner so far: giant headlines, ivory field with a photo in a circle, a whole week in '
-            'black and white, colour-grade moods, script fonts with frames and ornaments, template-looking gradients, phone mock-ups, one brand\'s look recoloured for another.'),
+            'black and white, colour-grade moods, script fonts with frames and ornaments, template-looking gradients, phone mock-ups, one brand\'s look recoloured for another, '
+            'the same template repeated across posts.'),
 }
 SIMPLE_EXTRA = {'facts': ('typography',), 'art': ('craft', 'typography', 'action')}   # a simple post has two reviewers; together they still cover every dimension
 

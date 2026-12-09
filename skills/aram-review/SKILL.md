@@ -1,6 +1,6 @@
 ---
 name: aram-review
-description: Aram's reviewers (WORKFLOW.md stage R) — the five fresh judges (feed stranger, typographer, photo editor, fact and language checker, art director; two for a simple post), the 9-dimension rubric with evidence, the 9/10 bar, one round per version, verified fixes. Use when reviewing any rendered Aram post, or when answering a judge-* or verify request.
+description: Aram's reviewers (WORKFLOW.md stage R) — at most THREE fresh judges (typographer and photo editor, fact and language checker, art director who also reads the 320 px copy; two for a simple post; owner 9 Dec 2026), the 9-dimension rubric with evidence, the 9/10 bar, one round per version, verified fixes. Use when reviewing any rendered Aram post, or when answering a judge-* or verify request.
 ---
 
 # Aram's reviewers

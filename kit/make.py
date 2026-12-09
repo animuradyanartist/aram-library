@@ -158,7 +158,7 @@ def extras(p, c):
          f'<div class="t h" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy - 64}px;font-size:54px;font-style:italic">{w}</div>'
          f'<div class="t lab" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy + 18}px;font-size:22px">{under}</div>')
     d = p.get('drape')                        # one hairline curve hanging from the top like a swag of cloth: {"d":"M-20 0 C 300 260, 760 260, 1100 40","ink":"#D9A9A0"}
-    if d: out += f'<svg class="a" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none"><path d="{d["d"]}" stroke="{d.get("ink", c)}" stroke-width="{d.get("w", 1.6)}"/></svg>'
+    if d: out += f'<svg class="a" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none"><path d="{d["d"]}" stroke="{d.get("ink", c)}" stroke-width="{d.get("w", 1.6)}" stroke-dasharray="{d.get("dash", "none")}" stroke-linecap="round"/></svg>'
     mn = p.get('menu')                        # a short list set like a menu, hairlines between: {"x":76,"y":640,"w":360,"items":["…"],"size":34,"gap":74}
     if mn:
         for i, it in enumerate(mn['items']):

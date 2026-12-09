@@ -50,7 +50,7 @@ Production for a brand is allowed only when O1–O6 are done. Before O6 is appro
 ## Stage R — Review (skill `skills/aram-review/`; `kit/quality.py`)
 
 1. **Technical**: `kit/make.py` checks (EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP) print `CHECKS OK`; facts guard on image and caption; only the brand's approved photos.
-2. **Judges, ONE round per version**: five fresh reviewers — feed stranger (320 px only), typographer, photo editor (with the source photos), fact and language checker, art director (with the brand's references). A simple post has no photo: two reviewers (fact and language checker, art director) who together score every dimension.
+2. **Judges, ONE round per version**: at most THREE fresh reviewers (owner, 9 Dec 2026: «max 3; the time goes to design; everything in 7 minutes») — typographer and photo editor (with the source photos), fact and language checker, art director (with the brand's references, who first reads the 320 px copy as a stranger in a feed). At most ONE fix, verified once. A simple post has no photo: two reviewers (fact and language checker, art director) who together score every dimension.
 3. **Rubric**: hook, concept, brand, composition, typography, craft, copy_truth, action, format; each scored per slide WITH a concrete visible observation. Pass: critical (hook, concept, brand, copy_truth) ≥ 9, the rest ≥ 8, mean ≥ 9, no open defect.
 4. **Fix**: at most two fixes. After each, ONE verification re-scores the whole rubric and checks every judge defect individually. Not a second judges round.
 5. **Independence**: a review counts only from a fresh reviewer (a new model request through the API or CLI, or a separate handoff answer). Authored answers and the designer's own opinion never count; such a build is held.
