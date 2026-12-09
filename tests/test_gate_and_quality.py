@@ -161,4 +161,25 @@ class Precheck(unittest.TestCase):
         self.assertTrue(any('not in the brand' in x for x in self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'stock-x', 'head': 'Փորձ'}])['problems']))
 
 
+
+class AcceptHeldLook(unittest.TestCase):
+    """A held look test is accepted only with --accept-held (the owner saw it under the bar), and that is recorded."""
+    def test_held_needs_explicit_flag(self):
+        import aram_flow as F
+        tmp = tempfile.mkdtemp(); old = (F.STATE_ROOT, F.L)
+        try:
+            F.STATE_ROOT = F.L = tmp + '/'
+            os.makedirs(tmp + '/brands/x/flow/w'); json.dump({'level': 'look-test', 'log': [], 'builds': {'p1': {'status': 'held: defects left after the allowed fixes', 'files': ['a.png'], 'reviews': []}}},
+                                                           open(tmp + '/brands/x/flow/w/state.json', 'w'))
+            json.dump({}, open(tmp + '/brands/x/onboarding.json', 'w')); open(tmp + '/w.txt', 'w').write('Approve the look')
+            F.STATE_ROOT = tmp + '/brands/'
+            with self.assertRaises(gate.WorkflowBlocked): F.approve_look('x', 'w', tmp + '/w.txt', 'approved')
+            try: F.approve_look('x', 'w', tmp + '/w.txt', 'approved', accept_held=True)
+            except Exception: pass   # the onboarding re-check of a synthetic brand may fail after the record is written
+            d = json.load(open(tmp + '/brands/x/onboarding.json'))
+            self.assertTrue(d['approval']['accepted_held']); self.assertEqual(d['approval']['by'], 'owner')
+        finally:
+            F.STATE_ROOT, F.L = old; shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == '__main__': unittest.main()

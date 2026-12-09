@@ -832,6 +832,12 @@
    "backends": [
     "handoff"
    ]
+  },
+  {
+   "at": "2026-12-09T17:37:56+00:00",
+   "event": "look-verdict",
+   "verdict": "approved",
+   "words_file": "brands/mygift/onboarding/owner-look-2026-12-14-r1.txt"
   }
  ],
  "model": "handoff"

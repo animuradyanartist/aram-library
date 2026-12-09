@@ -697,11 +697,13 @@ def onboarding(brand):
             'next': 'none' if not first else f'{first[0]}: {first[2]} (WORKFLOW.md stage O, skills/aram-onboarding/SKILL.md)'}
 
 
-def approve_look(brand, week, words_file, verdict):
-    """O6: record the OWNER's verdict on a finished look test, with her own words saved in the brand folder."""
+def approve_look(brand, week, words_file, verdict, accept_held=False):
+    """O6: record the OWNER's verdict on a finished look test, with her own words saved in the brand folder.
+    accept_held: the owner saw a look test that the reviewers HELD (it went through the whole chain but stayed under the bar)
+    and accepts the look anyway. Only with her words; the held status and its open defects are recorded next to the approval."""
     st = load(brand, week)
     if not st or st.get('level') != 'look-test': raise gate.WorkflowBlocked(f'{brand} {week}: not a look-test run')
-    built = [b for b in st['builds'].values() if b['status'] == LOOK_READY]
+    built = [b for b in st['builds'].values() if b['status'] == LOOK_READY or (accept_held and b['status'].startswith('held') and b.get('files'))]
     if not built: raise gate.WorkflowBlocked(f'{brand} {week}: no finished look test (it must pass the full chain and its reviews first)')
     words = open(words_file, encoding='utf-8').read().strip()
     if not words: raise gate.WorkflowBlocked('the owner\'s words are empty; record exactly what she said')
@@ -710,6 +712,7 @@ def approve_look(brand, week, words_file, verdict):
     p = L + f'brands/{brand}/onboarding.json'; d = json.load(open(p, encoding='utf-8'))
     files = [f for b in built for f in b['files']]
     d['approval'] = {'status': verdict, 'by': 'owner', 'at': now_iso(), 'verdict': words[:300], 'words_file': dst, 'run': week,
+                     'accepted_held': bool(accept_held and any(b['status'] != LOOK_READY for b in built)),
                      'test_images': files, 'phone_images': [f[:-4] + '-320w.png' for f in files], 'reviews': [b['reviews'] for b in built]}
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with Lock(brand, week):
@@ -738,7 +741,7 @@ if __name__ == '__main__':
     x = s.add_parser('update'); x.add_argument('file'); x.add_argument('--answers')
     x = s.add_parser('briefs'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('--answers')
     x = s.add_parser('build'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('post'); x.add_argument('--answers')
-    x = s.add_parser('approve-look'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('--words', required=True); x.add_argument('--verdict', required=True, choices=['approved', 'rejected'])
+    x = s.add_parser('approve-look'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('--words', required=True); x.add_argument('--verdict', required=True, choices=['approved', 'rejected']); x.add_argument('--accept-held', action='store_true', help='the owner saw a HELD look test and accepts the look anyway')
     x = s.add_parser('precheck'); x.add_argument('brand'); x.add_argument('design'); x.add_argument('--level', default='look-test')
     x = s.add_parser('show'); x.add_argument('brand'); x.add_argument('week')
     A = a.parse_args()
@@ -754,7 +757,7 @@ if __name__ == '__main__':
         elif A.cmd == 'briefs': res = make_briefs(A.brand, A.week)
         elif A.cmd == 'build': res = build_post(A.brand, A.week, A.post)
         elif A.cmd == 'precheck': res = precheck(A.brand, A.design, A.level)
-        elif A.cmd == 'approve-look': res = approve_look(A.brand, A.week, A.words, A.verdict)
+        elif A.cmd == 'approve-look': res = approve_look(A.brand, A.week, A.words, A.verdict, A.accept_held)
         else: res = chain(A.brand, A.week)
     except gate.WorkflowBlocked as exc:
         print(json.dumps({'result': 'HELD', 'why': str(exc)}, ensure_ascii=False, indent=1)); sys.exit(2)

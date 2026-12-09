@@ -160,7 +160,21 @@
   "avoid": "phone mock-ups, gradients, stock people with boxes, partner logos, ended promotions (1000 AMP, Eventhub), giant type"
  },
  "approval": {
-  "status": "pending",
-  "note": "onboarding started 2026-12-09; held at O1 (29 posts < 40) and O3 (no photos) until the owner decides"
+  "status": "approved",
+  "by": "owner",
+  "at": "2026-12-09T17:37:56+00:00",
+  "verdict": "Approve the look\n(9 Dec 2026, in chat, after seeing look test v2 held at 8/10 with two open points: thin sub at 320 px, tile colour #9ED67A)",
+  "words_file": "brands/mygift/onboarding/owner-look-2026-12-14-r1.txt",
+  "run": "2026-12-14-r1",
+  "accepted_held": true,
+  "test_images": [
+   "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/p1.png"
+  ],
+  "phone_images": [
+   "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/p1-320w.png"
+  ],
+  "reviews": [
+   "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/reviews.json"
+  ]
  }
 }
