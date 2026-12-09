@@ -1,0 +1,89 @@
+{
+ "status": "ready",
+ "return_reason": null,
+ "first_glance": "a woman bending back over a chair, arms open, in a warm orange room: the chair is holding her",
+ "action": "write to the studio to come to a first class (message)",
+ "format": "picture",
+ "needs_picture": true,
+ "photo": {
+  "id": "k01",
+  "shows": "a student in a supported back bend, hands on the seat of a folding chair at the right edge; behind her, out of focus, other students, more folding chairs, a blue block, orange curtains and a dark wall panel",
+  "calm_zone": "the upper third: soft out-of-focus wall and orange curtain, no faces (the second student's head sits around 20% from top, 25% from left: keep type away from it or let tone cover it lightly)",
+  "crop": "full frame, keep the hands and the chair edge at the right and the upside-down head lower-left visible; pos about 50% 40%"
+ },
+ "type_solution": "the brand's own: centred Noto Serif Armenian, medium size (about 80-92 px), one slanted word «յոգայի»; a small spaced-caps label above; one small line under; facts at the bottom; KET YOGA STUDIO small at the top centre",
+ "on_picture": {
+  "label": "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ",
+  "headline": "Աթոռն էլ|*յոգայի* մաս է",
+  "sub": "Այն պահում է, որ դիրքը հարմարվի քեզ"
+ },
+ "caption": "Մեր դասերին աթոռներ, բլոկներ և պարաններ կտեսնեք։ Ket-ում յոգան Այենգարի մոտեցմամբ է. ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին, իսկ աթոռն ու բլոկը օգնում են դիրքը գտնել քո մարմնի չափով։\n\nՈւզո՞ւմ եք գալ առաջին դասին. գրեք մեզ։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "main_visual": "the student's open arms and the chair seat under her hands",
+ "headline_place": "upper third, centred, over the out-of-focus wall and curtain, with a warm brown tone from the top edge only",
+ "empty_space": "the middle band between the headline block and the student's shoulder stays free",
+ "reading_order": [
+  "headline «Աթոռն էլ յոգայի մաս է»",
+  "the woman held by the chair",
+  "the small line",
+  "address and phone"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "the chair seat under her hands stays visible at the right edge (it carries the claim)",
+  "no type over her face or hands",
+  "headline readable at 320 px wide",
+  "the orange of the curtain is not muddied by the tone",
+  "one slanted word only",
+  "«ԱՅԵՆԳԱՐԻ» typed in capitals by hand, no «ԵՒ»"
+ ],
+ "own_wording": [
+  "Աթոռն էլ յոգայի մաս է (headline, our wording)",
+  "Այն պահում է, որ դիրքը հարմարվի քեզ (sub, our wording)",
+  "caption sentences 1 and 2 except «ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին», which is the studio's own words of 18 Oct 2026",
+  "Ուզո՞ւմ եք գալ առաջին դասին. գրեք մեզ։"
+ ],
+ "brand": "ket",
+ "week": "2026-12-14-r1",
+ "plan_version": 1,
+ "post_id": "p1",
+ "post_rev": "8b507541",
+ "post": {
+  "day": "2026-12-16",
+  "format": "picture",
+  "audience": "people who saw chairs, blocks and ropes in Ket's photos and wonder whether this class is for them",
+  "goal": "explain the Iyengar-inspired way of the studio through what is visible in its own room, so a beginner feels the class is adapted to them; a message to ask about a first class",
+  "idea": "Ket-ի դասերին աթոռը, բլոկը և պարանը դիրքը հարմարեցնում են մարմնին, ոչ թե հակառակը",
+  "question": "Ինչո՞ւ են Ket-ի դասերին աթոռներ և պարաններ",
+  "promise": "Աթոռը և բլոկը օգնում են մտնել դիրքի մեջ առանց ուժի՝ քո մարմնի չափով",
+  "angle": "a visible object of the room explains the method",
+  "topic": "props in Iyengar-inspired practice",
+  "headline_draft": "Աթոռն էլ յոգայի մաս է",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "a student in a pose supported by a chair",
+    "have": "k01"
+   },
+   {
+    "kind": "fact",
+    "need": "the studio's practice is Iyengar-inspired",
+    "have": "bio, read 8 Dec 2026"
+   }
+  ],
+  "unconfirmed": [],
+  "differs_from": [
+   {
+    "earlier": "ket-yoga-plan.md post 2 «Առաջին անգա՞մ ես յոգայի» and its slide «Այստեղ չկա «կատարյալ» մարմնի չափանիշ»",
+    "how": "that post answers a feeling (am I good enough) with a reassurance; this one answers a concrete question about the room (why the chairs and ropes) with the method, and uses a photo never used before (k01)"
+   },
+   {
+    "earlier": "rejected «Հինգ ուղղություն մեկ դահլիճում»",
+    "how": "not a list of styles: one object and what it does"
+   }
+  ],
+  "id": "p1",
+  "rev": "8b507541"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T16:16:11+00:00"
+}

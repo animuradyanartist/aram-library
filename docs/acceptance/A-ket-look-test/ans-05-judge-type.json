@@ -1,0 +1,38 @@
+{
+  "ok": false,
+  "seen_at": ["full", "320"],
+  "first_seen": "At 320 px the white serif headline «Աթոռն էլ / յոգայի մաս է» in the upper third reads first, then the grey-sleeved arm sweeping to the chair. The sub-line is the smallest text and is already hard to read at that size.",
+  "slides": [
+    {
+      "slide": 1,
+      "scores": {
+        "typography": {
+          "score": 7,
+          "evidence": "The centred regular serif headline is about 85-90 px, inside the brand's 68-104 range and not giant. The break «Աթոռն էլ | յոգայի մաս է» follows the meaning. Only «յոգայի» is slanted. Read letter by letter, the label «ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ» is in correct hand-typed capitals with no «ԵՒ». The sub «Այն պահում է, որ դիրքը հարմարվի քեզ» has a correct comma. The weak point is the upper stack. Brand name, label, headline and sub sit in one tight column with nearly equal gaps (about 45-50 px), so the sub reads as glued to the headline and not as a separate, quieter level. The bold sans spaced-caps footer (about 24 px, heavy) is visually louder than the 22 px label and the sub, so the bottom competes with the top-level hierarchy."
+        },
+        "craft": {
+          "score": 7,
+          "evidence": "The photo keeps its warm orange daylight, and the curtain is not muddied. The chair seat under her right hand stays visible at the right edge. The middle band between the sub and her shoulder is free, as briefed. The centre axis is accurate (brand name, label, headline and sub all centre on x≈540). But the sub-line at y≈460 runs across busy blurred material: a background student's body at the left (x≈250-330) and the dark chair frame at the right (x≈700-830). Its contrast drops there, and at 320 px it nearly disappears. At the bottom left, «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» sits directly on the curly hair and sleeve. «+374 93 228732» sits just above and right of her fingers, close enough that the phone number and the hand crowd each other."
+        }
+      },
+      "defects": [
+        {
+          "element": "sub-line «Այն պահում է, որ դիրքը հարմարվի քեզ»",
+          "problem": "Too close to the headline (the gap equals the label-to-headline gap), so there is no step down in hierarchy. It also crosses the blurred background student at the left and the dark chair frame at the right, which loses contrast. It is barely legible at 320 px.",
+          "fix": "Add about 20-28 px of space above the sub, or set it about 2 px smaller with slightly more tracking. Extend the warm brown top tone just enough to sit behind the sub's line, without reaching the curtain's orange core. Or shorten the measure so it clears the chair frame at the right."
+        },
+        {
+          "element": "footer (address and phone)",
+          "problem": "The heavy bold sans caps are louder than the label and the sub, so they pull the eye to the bottom. The address sits on the curly hair and sleeve, and the phone number crowds her fingertips on the chair.",
+          "fix": "Use the brand's lighter label weight, or step the footer down to about 20 px with wider tracking. Add a soft bottom edge tone only behind the footer line, and check that the phone number keeps at least 30 px clear of the fingers."
+        },
+        {
+          "element": "upper text stack (brand name, label, headline, sub)",
+          "problem": "Four text elements are stacked at almost equal intervals, which reads as one dense block, not as three clear levels.",
+          "fix": "Open the space between KET YOGA STUDIO and the label (about 70-80 px), keep the label tight to the headline, and open the space below the headline before the sub."
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

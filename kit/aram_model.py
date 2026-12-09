@@ -4,7 +4,9 @@ Backends, chosen by ARAM_MODEL_BACKEND or found automatically:
   api   the Claude API through the official SDK (`pip install anthropic`; credentials from ANTHROPIC_API_KEY
         or an `ant auth login` profile). This is the one a deployed Zarg uses: no Claude Code needed.
   cli   `claude -p` headless, for a machine that has Claude Code signed in but no API credentials.
-  fake  a Python function set with set_fake(), for tests.
+  fake  a Python function set with set_fake() (tests, or answers written in advance with `--answers`). If it raises
+        NoAnswer for a purpose, that request goes to the real backend: e.g. an operator's authored design, judged by
+        fresh reviewers. CALLS records which backend really answered each request.
   handoff  each request is written to $ARAM_HANDOFF_DIR/req-<n>-<purpose>.json and the answer is awaited in
         ans-<n>-<purpose>.json: another model process answers (used on 9 Dec 2026, when this Mac had no API
         credentials and the terminal's Claude sign-in had expired).
@@ -16,15 +18,19 @@ _fake = None
 CALLS = []   # what really ran: (backend, purpose)
 
 
+class NoAnswer(LookupError):
+    pass
+
+
 def set_fake(fn):
     global _fake
     _fake = fn
 
 
-def backend():
+def backend(real=False):
     b = os.environ.get('ARAM_MODEL_BACKEND')
     if b: return b
-    if _fake: return 'fake'
+    if _fake and not real: return 'fake'
     if os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('ANTHROPIC_AUTH_TOKEN'): return 'api'
     if shutil.which('claude'): return 'cli'
     raise RuntimeError('No model backend: set ANTHROPIC_API_KEY (or run `ant auth login`), or install Claude Code for the cli backend.')
@@ -69,10 +75,14 @@ def _cli(system, text, images, cwd):
 
 def ask(system, text, images=(), max_tokens=16000, purpose='', cwd=None):
     b = backend()
-    CALLS.append((b, purpose))
     images = [os.path.abspath(i) for i in images]
     tail = '\n\nAnswer with ONE JSON object and nothing else.'
-    if b == 'fake': return _fake(purpose, system, text, images)
+    if b == 'fake':
+        try:
+            out = _fake(purpose, system, text, images); CALLS.append((b, purpose)); return out
+        except NoAnswer:
+            b = backend(real=True)
+    CALLS.append((b, purpose))
     if b == 'handoff':
         d = os.environ['ARAM_HANDOFF_DIR']; n = len(os.listdir(d)) // 2 + 1; req, ans = f'{d}/req-{n:02d}-{purpose}.json', f'{d}/ans-{n:02d}-{purpose}.json'
         open(ans, 'w').close()

@@ -2,20 +2,25 @@
 # ARAM POST KIT: one engine for every brand and every day. Nothing is designed from zero.
 #   A brand   = brands/<brand>/brand.json   (name, colours, tone, footer, where its photos / references / skill are)
 #   A week    = brands/<brand>/weeks/<week>.json   (per post: template options, photo name, the words, the plan line)
-#   One command, from the library root:
-#       illustrations/.venv-trace/bin/python kit/make.py <brand> <week>
-#   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px), checks.txt, judges.md
+#   THE RENDERER ONLY. Production posts are made by kit/aram_flow.py, which calls this with ARAM_STAGE=flow-build.
+#   Run by hand (python3 kit/make.py <brand> <week>) it is a debug/trial render: the folder is marked NOT-FOR-DELIVERY.
+#   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px wide), checks.txt, judges.md
 #   and exits with 1 if an automatic check fails. A folder that already holds posts is never overwritten: pass a new week name (…-b, -c).
 # Words: "*word*" = slanted, "|" = line break. Templates: "photo" (text stacked on the photo's calm zone) and "flat" (brand colour, optional inset).
+# Fonts: only real font files from fonts/ through fonts/registry.json (kit/typography.py). Before rendering, every glyph is checked
+#   against the face that will set it (MISSING-GLYPH) and the Armenian marks and capitals are checked (ARM-*); after rendering,
+#   shot.mjs proves in the browser which font file drew every letter (FONT-LOAD, FONT-SUBST). Nothing falls back silently.
+#   Debug only: --face <registry id> renders the same week with another headline face into kit-<week>--<id>/ (typeface trials).
 import glob, json, os, sys, subprocess, shutil, re, html as html_lib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import typography
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 NODE_CWD = L if os.path.isdir(L + 'node_modules/playwright-core') else os.path.expanduser('~/lemo-opuscar')   # `npm run setup` in the repo root installs the renderer here
 
-def small(src, dst):  # 320 px copy: sips on macOS, Pillow elsewhere
-    if shutil.which('sips'): subprocess.run(['sips', '-Z', '320', src, '--out', dst], capture_output=True); return
+def small(src, dst):  # the phone copy: 320 px WIDE (the one convention, kit/quality.py)
     try:
         from PIL import Image
-        im = Image.open(src); im.thumbnail((320, 320)); im.save(dst, quality=90)
+        im = Image.open(src).convert('RGB'); im.resize((320, round(320 * im.height / im.width)), Image.LANCZOS).save(dst, quality=90)
     except ImportError: print('NO SMALL COPIES: install Pillow (pip install pillow)')
 
 def sketch(src, dst, size, pos, ink, erase=(), minlen=70, eps=1.6):  # contour drawing of the exact inset crop, as even 2 px lines (needs opencv): smooth away texture, Canny, drop short specks
@@ -94,7 +99,9 @@ def stack(p, c, b={}):
             if not isinstance(q.get('text'), str) or not q['text'].strip():
                 raise ValueError('empty type block')
             cl = {'head':'h','sub':'sub','label':'lab'}[role]
-            out += f'<div class="t s {cl}" style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;text-align:{align};color:{color};white-space:normal">{md(html_lib.escape(q["text"]))}</div>'
+            fit = (f' data-fit-max="{size}" data-fit-min="{q.get("fit_min", b.get("head_px", [56, 92])[0] if role == "head" else 22)}" data-fit-w="{w}" data-fit-lines="{q.get("fit_lines", q["text"].count("|") + 1)}"'
+                   if q.get('fit') else '')
+            out += f'<div class="t s {cl}"{fit} style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;text-align:{align};color:{color};white-space:normal">{md(html_lib.escape(q["text"]))}</div>'
         return out
     al, y = p.get('align', b.get('align', 'center')), p.get('y', 150)
     box = ('left:0;width:1080px;align-items:center;text-align:center' if al == 'center' else 'left:76px;width:928px;align-items:flex-start;text-align:left')
@@ -103,7 +110,11 @@ def stack(p, c, b={}):
     anchor = f'bottom:{1350 - y}px' if p.get('anchor') == 'bottom' else f'top:{y}px'
     out = f'<div class="stack" style="{anchor};{box};color:{c}">'
     if p.get('label'): out += f'<div class="s lab" style="margin-bottom:22px">{p["label"]}</div>'
-    out += f'<div class="s h" style="font-size:{p.get("size", 80)}px">{md(p["head"])}</div>'
+    fit = ''
+    if p.get('fit'):   # responsive fitting: shrink from `size` to the brand's minimum until the headline fits its box
+        fw = p['box'][2] if p.get('box') else (928 if al != 'center' else 968)
+        fit = f' data-fit-max="{p.get("size", 80)}" data-fit-min="{p.get("fit_min", b.get("head_px", [56, 92])[0])}" data-fit-w="{fw}"'
+    out += f'<div class="s h"{fit} style="font-size:{p.get("size", 80)}px">{md(p["head"])}</div>'
     if p.get('sub'): out += f'<div class="s sub" style="margin-top:22px;font-size:{p.get("sub_size", 36)}px">{md(p["sub"])}</div>'
     return out + '</div>'
 
@@ -230,51 +241,60 @@ def post(p, b):
         return out + chrome(p, b, c) + stack(p, c, b) + extras(p, c) + '</div>'
     raise SystemExit('unknown template ' + p['t'])
 
-JUDGES = [
- ('Feed stranger', 'Look ONLY at the 320 px copies in {small}. You are a stranger scrolling the feed for 2 seconds on a phone. Per post: what do you understand in 2 seconds (what is it, who is it from, what should I do); the first, second and third thing the eye lands on and whether that order is right; which text is unreadable at this size; would a carousel cover make someone swipe.'),
- ('Typographer', 'Open every picture in {posts} at full size; exact sizes are in {html}. Judge only type: one clear first level and at most 3 levels; headline between 60 and 92 px (the owner rejected giant headlines); every line breaks at a meaning boundary, no orphan word; one slanted word or phrase per headline; line and letter spacing; optical centring and margins; consistency between the pictures; Armenian marks (՞ ՝ ։) present and correctly placed; any text crossing an object or sitting on a busy or light area.'),
- ('Photo editor', 'Open every picture in {posts} and the untouched source photos in {photos}. Judge only image and composition: is the photo still the hero in its own colour or has the toning made it muddy; is the crop good; is the text on the calm part; is there a dark rectangle or bright area that steals the eye from the headline; does every drawn shape (lines, rings, corner marks) tell the truth about the picture; do the slides of a carousel read as one series; do two posts of the week look like duplicates in the grid.'),
- ('Fact and language checker', 'Open every picture in {posts}; the exact strings are in {week}; the brand facts are in {skill}. The approved plan lines are listed below. Check every phrase: is it natural, correct Armenian the brand would write (spelling, punctuation, one form of address throughout); does it match the plan; list every phrase that is NOT in the plan; does anything state or imply a fact that is not known to be true, or does a picture fail to carry the claim written on it. Give the exact corrected Armenian text.'),
- ('Art director', 'Open every picture in {posts}, then the references the owner wants as the level in {refs} (convert .webp copies with sips into the scratchpad if they will not open). Rejected by the owner so far: giant headlines, ivory field with a photo in a circle, a whole week in black and white, colour-grade moods, script fonts with frames and ornaments, template-looking gradients, phone mock-ups. Would the posts sit beside the references or do they look plainer; is there ONE idea in each post or just a headline on a ground; which picture is the weakest and why; the ONE change per picture that would raise it most, concrete enough to change in the week file.'),
-]
-
 def main():
     if len(sys.argv) < 3: raise SystemExit(__doc__ or 'usage: make.py <brand> <week>')
     brand, week = sys.argv[1], sys.argv[2]
     B = L + f'brands/{brand}/'; b = json.load(open(B + 'brand.json')); wfile = B + f'weeks/{week}.json'; w = json.load(open(wfile))
     OUT = B + f'kit-{week}/'
+    if '--face' in sys.argv:   # typeface trial: the same posts in another registry face (debug render only)
+        if os.environ.get('ARAM_STAGE') == 'flow-build': raise SystemExit('--face is a debug option; the flow renders the brand\'s own typography')
+        fid = sys.argv[sys.argv.index('--face') + 1]
+        for k in ('head_font', 'head_file', 'head_latin', 'head_lh', 'head_track', 'head_latin_face', 'head_latin_size'): b.pop(k, None)
+        b['head_face'] = fid; OUT = B + f'kit-{week}--{fid}/'
+    try:
+        reg = typography.registry(); R = typography.roles(b, reg)
+    except typography.TypographyError as e: raise SystemExit(f'FONTS: {e}')
+    for fid in {f for x in R.values() for f in x['faces']}:   # a face whose licence does not cover this brand never reaches a delivered post
+        ok, why = typography.licence_ok(fid, brand, reg)
+        if not ok and os.environ.get('ARAM_STAGE') == 'flow-build': raise SystemExit(f'FONTS: {fid} licence {why}: not for production for {brand}')
+        if not ok: print(f'LICENCE {fid}: {why}: debug render only, never deliver')
     if os.path.exists(OUT + 'posts') and '--again' not in sys.argv: raise SystemExit(f'{OUT}posts exists: a delivered version is never overwritten. Use a new week name (…-b) or --again while still working on it.')
     os.makedirs(OUT, exist_ok=True)
     posts = w['posts']
     for p in posts:
         for n in filter(None, [p.get('photo'), (p.get('inset') or {}).get('photo')]): 
-            own = L + b['photos'] + f'/{n}.jpg'   # the brand's own photo first; else Aram's stock by field (owner's rule of 9 Dec 2026: stock allowed when own photos are not enough)
-            shutil.copy(own if os.path.exists(own) else glob.glob(L + f'photos/stock/*/{n}.jpg')[0], OUT + n + '.jpg')
+            own = L + b['photos'] + f'/{n}.jpg'   # only the brand's approved photo folder (onboarding O3); never a silent fallback to another folder
+            if not os.path.exists(own): raise SystemExit(f'photo {n} is not in {b["photos"]}: a post uses only the brand\'s approved photos')
+            shutil.copy(own, OUT + n + '.jpg')
     for p in posts:
         ins = p.get('inset') or {}
         if ins.get('src'):
             from PIL import Image; ins['nat'] = Image.open(OUT + ins['photo'] + '.jpg').size
         if ins.get('sketch') and not ins.get('draw'): sketch(OUT + ins['photo'] + '.jpg', OUT + ins['photo'] + '-lines.png', ins['box'][2:], ins.get('pos', '50% 50%'), p.get('ink', b['ink']), ins.get('sketch_erase', ()))
     if b.get('head_file'): shutil.copy(L + b['head_file'], OUT + 'head.ttf')
+    pre = typography.check_posts(posts, b, reg)   # glyphs the faces lack, Armenian marks and capitals: before anything is drawn
+    json.dump({'aliases': typography.alias_map(b, reg), 'faces': typography.roles(b, reg)}, open(OUT + 'fonts.json', 'w'), ensure_ascii=False)
     html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="' + os.path.relpath(L + 'fonts/google/fonts.css', OUT) + '"><style>'   # the repo's own copies of the Noto / Train One / Imperial Script / Squada One files: no network needed
-     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(f'<div style="display:contents;--acc:{p.get("accent", b.get("head_accent", "inherit"))};--hs:{p.get("head_stroke", 0)}px;--ns:{p.get("num_stroke", 0)}px;--as:{p.get("accent_size", 1)}em">' + post(p, b) + '</div>' for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
+     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + typography.brand_css(b, reg, OUT) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(f'<div style="display:contents;--acc:{p.get("accent", b.get("head_accent", "inherit"))};--hs:{p.get("head_stroke", 0)}px;--ns:{p.get("num_stroke", 0)}px;--as:{p.get("accent_size", 1)}em">' + post(p, b) + '</div>' for p in posts) + '</main><script>' + typography.FIT_JS + 'document.fonts.ready.then(()=>{aramFit();window.READY=true})</script></html>')
     open(OUT + 'index.html', 'w').write(html)
     json.dump([p['name'] for p in posts], open(OUT + 'names.json', 'w'))
     r = subprocess.run(['node', L + 'kit/shot.mjs', OUT], cwd=NODE_CWD, capture_output=True, text=True)
+    r.stdout = ''.join(l + '\n' for l in pre) + r.stdout
     open(OUT + 'checks.txt', 'w').write(r.stdout + r.stderr)
     os.makedirs(OUT + 'small', exist_ok=True)
     for p in posts: small(OUT + f'posts/{p["name"]}.jpg', OUT + f'small/{p["name"]}.jpg')
-    paths = dict(small=OUT + 'small/', posts=OUT + 'posts/', html=OUT + 'index.html', photos=L + b['photos'] + '/', week=wfile, skill=L + b.get('skill', ''), refs=L + b.get('refs', ''))
-    plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [my own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
-    J = f'# Five judges for {b["name"]}, {week}\n\nStart all five as fresh subagents in ONE message. Each gets its block below, unchanged. Pass = no unresolved defects and no picture under 9; use the shared quality rubric for automated runs.\n'
-    for name, ask in JUDGES:
-        J += (f'\n## {name}\n\nYou are an independent, strict judge of Instagram posts (1080x1350) for {b["name"]}. Text is Armenian. Use the Read tool to look at images. Do NOT edit any file. '
-         + ask.format(**paths) + f'\n\nThe approved plan, per picture:\n{plan}\n\nReturn: a score 1-10 per picture, and a list of defects each marked BLOCKER or MINOR with an exact fix. Under 300 words.\n')
-    open(OUT + 'judges.md', 'w').write(J)
+    import quality   # the judges text comes from the ONE quality system
+    fmt = 'carousel' if len(posts) > 1 else ('simple' if all(p.get('t') == 'flat' for p in posts) else 'picture')
+    plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
+    open(OUT + 'judges.md', 'w').write(quality.judges_markdown(fmt, [OUT + f'posts/{p["name"]}.jpg' for p in posts], L + b.get('refs', '') if b.get('refs') else 'none recorded', OUT + 'small/', L + b['photos'] + '/') + f'\nPlan lines:\n{plan}\n')
+    if os.environ.get('ARAM_STAGE') != 'flow-build':
+        open(OUT + 'NOT-FOR-DELIVERY.txt', 'w').write('Rendered by hand with kit/make.py: a debug or trial render. Production posts come only from kit/aram_flow.py (AGENTS.md).\n')
     bad = [l for l in r.stdout.splitlines() if '<--' in l]
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
+    for l in r.stdout.splitlines():
+        if l.startswith('FONTS USED'): print(l)
     for l in bad: print(l)
-    print('out:', OUT)
+    print('out:', OUT + ('' if os.environ.get('ARAM_STAGE') == 'flow-build' else '   (debug render: NOT FOR DELIVERY)'))
     sys.exit(1 if bad or r.returncode else 0)
 
 if __name__ == '__main__': main()

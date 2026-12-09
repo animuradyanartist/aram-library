@@ -1,0 +1,10 @@
+p1 "TEST STUDIO" x 421 659 y 74 111 27px 
+p1 "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ" x 76 421 y 900 933 24px 
+p1 "ԻՆՉՈ՞Ւ Է ՏՈՐԹԸՍԵՂԱՆԻ ԿԵՆ" x 76 679 y 957 1129 84px 
+p1 "Հարսանյաց ձևավորում, Երև" x 76 617 y 1152 1198 34px 
+p2 "TEST STUDIO" x 421 659 y 74 111 27px 
+p2 "ՍԵՂԱՆԻ ՁԵՎԱՎՈՐՈՒՄ" x 76 421 y 900 933 24px 
+p2 "ՏՈՐԹԸ ՍԵՂԱՆԻԿԵՆՏՐՈՆՈՒՄ" x 76 516 y 957 1129 84px 
+p2 "Հարսանյաց ձևավորում, Երև" x 76 617 y 1152 1198 34px 
+FONTS USED: Noto Serif Armenian (22 glyphs), Noto Sans Armenian (84 glyphs), Artsakh Font (54 glyphs)
+CHECKS OK: 8 text boxes, 2 pictures, every letter from its requested face

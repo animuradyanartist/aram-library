@@ -1,11 +1,11 @@
 ---
 name: getap-guesthouse
-description: Make Instagram posts for Getap Guesthouse (family guesthouse in the centre of Goris). Holds the facts, the measured numbers, the week plan and what is missing before design. Use with the base skill aram-posts.
+description: Make Instagram posts for Getap Guesthouse (family guesthouse in the centre of Goris). Holds the facts, the measured numbers, the week plan and what is missing before design. Use within the one workflow (AGENTS.md, kit/aram_flow.py).
 ---
 
 # Getap Guesthouse (Գետափ հյուրատուն) — brand skill
 
-Base method: `skills/aram-posts/SKILL.md` (read it first). Last updated 8 Dec 2026.
+Entry: `AGENTS.md` → `WORKFLOW.md`; craft: `skills/aram-craft/SKILL.md`. Last updated 8 Dec 2026.
 State: research and plan exist. NO posts have been designed. No photos, no references.
 
 ## Facts (read on instagram.com/getap2026, 6 Dec 2026)

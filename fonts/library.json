@@ -1,0 +1,308 @@
+{
+ "about": "The owner's curated notes on her font library: what cannot be read from the files (licence status, style, her line heights, Latin partners). kit/fonts.py merges this with the audit of the files into fonts/registry.json. Licence statuses: open (OFL/Apache, any use), owner-library (in the owner's library and in production by her decision; no licence text in the file: verify before giving the file to anyone), client-licensed (only for the brands listed, with evidence), samples-only, unknown (new file without a note: refused for production).",
+ "faces": {
+  "bebas": {
+   "family": "Arm Hmk's Bebas Neue",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/bebas.ttf = fonts/arm-hmks-bebas-neue/)",
+    "note": "Armenian extension by Hamik Mayilyan of Bebas Neue (Ryoichi Tsunekawa). No licence text inside the file; the Latin Bebas Neue is OFL, the Armenian part's terms are not recorded."
+   },
+   "typesetting": {
+    "line_height": {
+     "value": 1.0,
+     "source": "owner 2026-11-29: the middle (feedback_headline_line_spacing.md)"
+    },
+    "tracking": ".01em",
+    "latin_partner": null,
+    "latin_note": "own Latin; English is uppercased (caps design)"
+   },
+   "character": {
+    "classification": "condensed grotesque, capitals only",
+    "characteristics": "tall narrow caps, even stroke, tight fit; very loud at size, dense at 22 px",
+    "uses": "short poster headlines (2–5 words), prices, sale/event announcements, sport, street food",
+    "avoid": "long headlines, quiet or luxury brands; any line that needs «՞» (the face lacks it: rephrase)",
+    "source": "looked at fonts/specimens/bebas.png, 2026-12-09"
+   }
+  },
+  "bahamas": {
+   "family": "ArmBahamasU",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/bahamas.ttf = fonts/armbahamas-unicode/)",
+    "note": "Fontographer 3.5 conversion to Unicode; no licence text in the file."
+   },
+   "typesetting": {
+    "line_height": {
+     "value": 1.1,
+     "source": "owner 2026-11-29: the middle (feedback_headline_line_spacing.md)"
+    },
+    "tracking": ".01em",
+    "latin_partner": null,
+    "latin_note": "own Latin"
+   },
+   "character": {
+    "classification": "heavy geometric rounded sans, upper and lower case",
+    "characteristics": "very bold round bowls, wide spacing, friendly and playful; Latin in the same style",
+    "uses": "loud friendly brands (travel, kids, food), one short bold line",
+    "avoid": "small text, elegant or calm brands; long lines (it is wide)",
+    "source": "looked at fonts/specimens/bahamas.png, 2026-12-09"
+   }
+  },
+  "olive": {
+   "family": "Armenian Olive U",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/olive.ttf = fonts/armenian-olive-unicode/)",
+    "note": "Copyright Edik Ghabuzian 2002, all rights reserved (in the file); no licence text."
+   },
+   "typesetting": {
+    "line_height": {
+     "value": 1.16,
+     "source": "owner 2026-11-29: the middle (feedback_headline_line_spacing.md)"
+    },
+    "tracking": ".02em",
+    "latin_partner": "train-one",
+    "armenian_only": true,
+    "latin_note": "olive's own thin Latin is switched off; Train One at 100 % (owner, by side-by-side specimen)"
+   },
+   "character": {
+    "classification": "inline (double-stroke) geometric capitals, Art Deco",
+    "characteristics": "monoline caps with an inner line, wide round forms, decorative; reads as a sign or a monogram",
+    "uses": "a few words as a sign: names, titles, interiors, cafés, design studios",
+    "avoid": "sentences, small sizes (the inner line fills in at 320 px), its own thin Latin (switched off: Train One)",
+    "source": "looked at fonts/specimens/olive.png, 2026-12-09"
+   },
+   "style": "Bold"
+  },
+  "artsakh": {
+   "family": "Artsakh Font",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/artsakh.ttf, fonts/artsakh/)",
+    "note": "No copyright or licence text in the file."
+   },
+   "typesetting": {
+    "line_height": {
+     "value": 1.05,
+     "source": "owner 2026-11-29: the middle (feedback_headline_line_spacing.md)"
+    },
+    "tracking": ".02em",
+    "latin_partner": "squada-one",
+    "latin_size": 1.22,
+    "latin_note": "no Latin of its own; Squada One at 122 % (owner, by side-by-side specimen)"
+   },
+   "character": {
+    "classification": "condensed heavy square capitals, display",
+    "characteristics": "blocky, squared counters, industrial / poster feel",
+    "uses": "short strong headlines, numbers, events, technical or construction brands",
+    "avoid": "anything with «և», «՜», «» or Latin (not in the face; Latin needs Squada One)",
+    "source": "looked at fonts/specimens/artsakh.png, 2026-12-09"
+   }
+  },
+  "garun": {
+   "family": "Armeniapedia Garun",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/garun.ttf = fonts/armeniapedia-garun/)",
+    "note": "Copyright 2016 Raffi Kojian (Armeniapedia); no licence text in the file."
+   },
+   "typesetting": {
+    "latin_partner": null,
+    "latin_note": "no Latin, no digits, no Armenian marks: Armenian words only, rephrase anything with ՞ ՜ ՝ ։"
+   },
+   "character": {
+    "classification": "condensed monoline capitals, hairline-light",
+    "characteristics": "tall thin single-stroke caps, airy, fashion-like",
+    "uses": "one or two words large: a name, a season, a title",
+    "avoid": "any sentence with marks (no «՞ ՜ ՝ ։»), digits or Latin; small sizes",
+    "source": "looked at fonts/specimens/garun.png, 2026-12-09"
+   }
+  },
+  "zaritap": {
+   "family": "Armeniapedia Zaritap",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/zaritap.ttf = fonts/armeniapedia-zaritap/)",
+    "note": "Copyright 2016 Raffi Kojian (Armeniapedia); no licence text in the file."
+   },
+   "typesetting": {
+    "latin_partner": null,
+    "latin_note": "no Latin, no digits, no Armenian marks: Armenian words only"
+   },
+   "character": {
+    "classification": "heavy stencil-like slab capitals with cut-in shapes",
+    "characteristics": "very bold, angular, folk-modern, rough poster feel",
+    "uses": "one or two words, festivals, crafts, bold food brands",
+    "avoid": "no digits, no Latin, no Armenian marks: never prices, dates or questions",
+    "source": "looked at fonts/specimens/zaritap.png, 2026-12-09"
+   }
+  },
+  "cosi": {
+   "family": "CosiArm",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/cosi.ttf = fonts/cosiarm/)",
+    "note": "Karlen Avetisyan (in the file); no licence text."
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "high-contrast calligraphic display caps, mixed swash forms",
+    "characteristics": "thin-thick strokes, very wide and expressive, fashion/beauty",
+    "uses": "a name or one word, beauty, fashion, gifts",
+    "avoid": "its «՞» is drawn like a Latin «?»; no «՝ ՜», no Latin: rarely right for sentences",
+    "source": "looked at fonts/specimens/cosi.png, 2026-12-09"
+   }
+  },
+  "allegro": {
+   "family": "ArmAllegroU",
+   "licence": {
+    "status": "owner-library",
+    "source": "owner's library (fonts/allegro.ttf = fonts/dl-allegro/, zip f.bin)",
+    "note": "Fontographer 3.5 conversion to Unicode; no licence text in the file."
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "formal Armenian copperplate script",
+    "characteristics": "slanted joined script with big swash capitals; wedding-invitation register",
+    "uses": "invitations, ceremonial lines, a signature line",
+    "avoid": "headlines in capitals (swash caps are unreadable), anything at 320 px, the owner rejected script fonts with frames and ornaments",
+    "source": "looked at fonts/specimens/allegro.png, 2026-12-09"
+   }
+  },
+  "coronet": {
+   "family": "ArmCoronetU",
+   "licence": {
+    "status": "samples-only",
+    "source": "AGENTS.md: fonts/coronet.ttf has an unknown licence: samples only",
+    "note": "Never in a delivered post."
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "informal Armenian script, light",
+    "characteristics": "quick handwritten slant, light and casual",
+    "uses": "samples only (licence unknown)",
+    "avoid": "any delivered post",
+    "source": "looked at fonts/specimens/coronet.png, 2026-12-09"
+   }
+  },
+  "noto-sans-armenian": {
+   "family": "Noto Sans Armenian",
+   "licence": {
+    "status": "open",
+    "source": "SIL Open Font License 1.1 (Google Fonts, fonts/google/fetch.py)"
+   },
+   "typesetting": {
+    "line_height": {
+     "value": 1.08,
+     "source": "owner 2026-11-29: Noto 1.08 in display headlines; the engine's sans theme uses 1.16"
+    },
+    "tracking": "-.005em",
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "humanist sans, variable weight 100–900 and width 62.5–100 %",
+    "characteristics": "neutral, very legible at small sizes",
+    "uses": "labels, subheads, facts, small text; condensed light headlines",
+    "avoid": "carrying a brand on its own without weight/width decisions",
+    "source": "looked at fonts/specimens/noto-sans-armenian.png, 2026-12-09"
+   }
+  },
+  "noto-serif-armenian": {
+   "family": "Noto Serif Armenian",
+   "licence": {
+    "status": "open",
+    "source": "SIL Open Font License 1.1 (Google Fonts, fonts/google/fetch.py)"
+   },
+   "typesetting": {
+    "line_height": {
+     "value": 1.08,
+     "source": "owner 2026-11-29: Noto 1.08 in display headlines; the engine's serif theme uses 1.14"
+    },
+    "tracking": "-.012em",
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "contemporary serif, variable weight 100–900 and width 62.5–100 %",
+    "characteristics": "calm, legible, book-like; slant is synthetic (no true italic)",
+    "uses": "the engine's default headline; teaching, wellness, services, long headlines",
+    "avoid": "nothing in particular; give it a weight/width/case of the brand's own",
+    "source": "looked at fonts/specimens/noto-serif-armenian.png, 2026-12-09"
+   }
+  },
+  "noto-serif-display": {
+   "family": "Noto Serif Display",
+   "licence": {
+    "status": "open",
+    "source": "SIL Open Font License 1.1 (Google Fonts)"
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "Latin display serif (no Armenian)",
+    "characteristics": "high-contrast Latin serif",
+    "uses": "Latin words only",
+    "avoid": "Armenian text (no Armenian glyphs)",
+    "source": "looked at fonts/specimens/noto-serif-display.png, 2026-12-09"
+   }
+  },
+  "train-one": {
+   "family": "Train One",
+   "licence": {
+    "status": "open",
+    "source": "SIL Open Font License 1.1 (Google Fonts)"
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "Latin outline display (no Armenian)",
+    "characteristics": "double-line Latin",
+    "uses": "Latin partner of Olive",
+    "avoid": "Armenian text",
+    "source": "looked at fonts/specimens/train-one.png, 2026-12-09"
+   }
+  },
+  "imperial-script": {
+   "family": "Imperial Script",
+   "licence": {
+    "status": "open",
+    "source": "SIL Open Font License 1.1 (Google Fonts)"
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "Latin formal script (no Armenian)",
+    "characteristics": "Latin copperplate",
+    "uses": "Latin signature words only",
+    "avoid": "Armenian text",
+    "source": "looked at fonts/specimens/imperial-script.png, 2026-12-09"
+   }
+  },
+  "squada-one": {
+   "family": "Squada One",
+   "licence": {
+    "status": "open",
+    "source": "SIL Open Font License 1.1 (Google Fonts)"
+   },
+   "typesetting": {
+    "latin_partner": null
+   },
+   "character": {
+    "classification": "Latin condensed square sans (no Armenian)",
+    "characteristics": "squared, technical",
+    "uses": "Latin and digits partner of Artsakh; boarding-pass codes",
+    "avoid": "Armenian text",
+    "source": "looked at fonts/specimens/squada-one.png, 2026-12-09"
+   }
+  }
+ }
+}

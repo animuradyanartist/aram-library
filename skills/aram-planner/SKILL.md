@@ -5,7 +5,7 @@ description: Aram's WEEKLY PLANNER. Every Sunday, for each enrolled brand, plans
 
 # Aram: weekly planner
 
-Code: `kit/aram_flow.py` (`run_sunday`, `plan_week`, `replan_post`, `handle_update`). State: `brands/<brand>/flow/<week>/state.json`, internal notes `notes.md`, dry outbox `outbox.json`. Enrolment, timezone and hour: `brands/flow.json`. Base method: `skills/aram-posts/WORKFLOW.md` (Part A2 and Part C).
+Code: `kit/aram_flow.py` (`start_plan` for `run_sunday` and `request`, `plan_week`, `replan_post`, `handle_update`). State: `brands/<brand>/flow/<week>/state.json`, internal notes `notes.md`, dry outbox `outbox.json`. Enrolment, timezone and hour: `brands/flow.json`. Stage P of `WORKFLOW.md`.
 
 ## Responsibility
 One plan per enrolled brand per week, new in meaning, inside the brand's approved posting frequency and formats, and brought to ONE approved version. Nothing else: no briefs, no design.

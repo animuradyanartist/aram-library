@@ -1,0 +1,53 @@
+{
+ "dry_run": true,
+ "note": "Nothing here was sent. A real sender must deliver these.",
+ "messages": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T16:15:32+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա KET YOGA STUDIO-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 1 փոստ (տարբերակ 1)։\n\n1 · Չորեքշաբթի, 16 դեկտեմբերի · Նկար\n«Աթոռն էլ յոգայի մաս է»\nKet-ի դասերին աթոռը, բլոկը և պարանը դիրքը հարմարեցնում են մարմնին, ոչ թե հակառակը\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:ket:2026-12-14-r1:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:ket:2026-12-14-r1:1:p1"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:ket:2026-12-14-r1:1:p1"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "owner",
+   "plan_v": 1
+  },
+  {
+   "id": "dry-2",
+   "key": "approved:v1",
+   "at": "2026-12-09T16:15:42+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
+   },
+   "to": "brand"
+  }
+ ]
+}

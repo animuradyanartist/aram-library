@@ -1,0 +1,88 @@
+{
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "k01",
+   "pos": "50% 100%",
+   "tone": {
+    "top": 0.5,
+    "th": 44,
+    "bot": 0,
+    "bh": 0,
+    "mid": 0
+   },
+   "foot": [
+    "",
+    ""
+   ],
+   "head": "Աթոռն էլ յոգայի մաս է",
+   "type_blocks": [
+    {
+     "role": "label",
+     "text": "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ԴԱՍԵՐ",
+     "box": [
+      76,
+      150,
+      928
+     ],
+     "size": 23,
+     "align": "center",
+     "ink": "#F6E9DA"
+    },
+    {
+     "role": "head",
+     "text": "Աթոռն էլ|*յոգայի* մաս է",
+     "box": [
+      76,
+      186,
+      928
+     ],
+     "size": 86,
+     "align": "center",
+     "ink": "#FFFFFF"
+    },
+    {
+     "role": "sub",
+     "text": "Աթոռը պահում է քեզ, դիրքը՝ հարմարվում",
+     "box": [
+      76,
+      424,
+      928
+     ],
+     "size": 33,
+     "align": "center",
+     "ink": "#FFFFFF"
+    },
+    {
+     "role": "label",
+     "text": "ԳՐԻՐ ՄԵԶ ԱՌԱՋԻՆ ԴԱՍԻ ՀԱՄԱՐ",
+     "box": [
+      76,
+      490,
+      928
+     ],
+     "size": 22,
+     "align": "center",
+     "ink": "#F6E9DA"
+    }
+   ],
+   "plan": "Wed 16 Dec, picture (look test): why chairs and props in Ket's classes"
+  }
+ ],
+ "caption": "Մեր Այենգարի մոտեցմամբ դասերին աթոռներ և բլոկներ կտեսնես։ Ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին, իսկ աթոռն ու բլոկը օգնում են դիրքը գտնել քո մարմնի չափով։\n\nՈւզո՞ւմ ես գալ առաջին դասին. գրի՛ր մեզ։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "decisions": {
+  "fix": 2,
+  "changed": [
+   "top tone halved (0.72 -> 0.50) and shortened, no bottom tone: the curtain keeps its orange and the room its daylight (photo editor)",
+   "text levels separated: brand name at the top, then a 64 px gap, label tight to the headline, a 40 px step before the sub, then the action line as the quietest level (typographer)",
+   "footer removed from the bottom (it sat on her hair and fingers); address and phone stay in the caption; the picture keeps a quiet action line «ԳՐԻՐ ՄԵԶ ԱՌԱՋԻՆ ԴԱՍԻ ՀԱՄԱՐ» as the lowest level",
+   "action on the picture: «ԳՐԻՐ ՄԵԶ ԱՌԱՋԻՆ ԴԱՍԻ ՀԱՄԱՐ» (feed stranger, facts checker)",
+   "sub rewritten in natural Armenian: «Աթոռը պահում է քեզ, դիրքը՝ հարմարվում» (facts checker's suggestion)",
+   "label made truthful: «ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ԴԱՍԵՐ» (classes, not all of Ket's yoga); caption: no ropes, Iyengar classes not all yoga, one informal register",
+   "crop moved to the bottom of k01 (pos 50% 100%) to show as much of the chair under her hands as the photo allows"
+  ],
+  "not_fixable_with_this_photo": "k01 fills the width exactly (cover crop), so the frame cannot be pulled out further: the chair under her hands stays a partial seat at the right edge. The folding chairs behind her (right, middle) are fully visible. If the verification still finds the chair illegible, the post must go back to the architect for a photo that shows the chair support whole (k06 shows a teacher with students on chairs, but it is soft).",
+  "note": "fix 1 never rendered: my action line was 21 px, below the engine minimum of 22, and the engine refused it. This answer is fix 1 corrected and checked first in a debug render (brands/ket/kit-trial-fix2, NOT FOR DELIVERY). The action line is shortened so it clears her sleeve; the address stays in the caption with the phone (the bottom of k01 is her hair and hands, so no type goes there)."
+ }
+}
