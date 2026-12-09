@@ -1,0 +1,82 @@
+[
+ {
+  "name": "0 · Հիմա",
+  "deep": "#027963",
+  "hot": "#FE5417",
+  "soft": "#FDAAB8",
+  "warm": "#FEA665",
+  "cream": "#FBE9D5",
+  "cool": "#0B9BDA",
+  "ink": "#111111"
+ },
+ {
+  "name": "1 · Հատապտուղ և անանուխ",
+  "deep": "#5B2A86",
+  "hot": "#FF4F79",
+  "soft": "#C9F2D8",
+  "warm": "#FFC857",
+  "cream": "#FFF6EA",
+  "cool": "#149C90",
+  "ink": "#1A1423"
+ },
+ {
+  "name": "2 · Արևոտ ցիտրուս",
+  "deep": "#1D3557",
+  "hot": "#F77F00",
+  "soft": "#FFE08A",
+  "warm": "#F4A6A0",
+  "cream": "#FFF8E7",
+  "cool": "#2A9D8F",
+  "ink": "#14213D"
+ },
+ {
+  "name": "3 · Կոնֆետ",
+  "deep": "#3A0CA3",
+  "hot": "#F72585",
+  "soft": "#B8F2FF",
+  "warm": "#FFD166",
+  "cream": "#FFF7F0",
+  "cool": "#2488D8",
+  "ink": "#10002B"
+ },
+ {
+  "name": "4 · Այգի",
+  "deep": "#2D6A4F",
+  "hot": "#E76F51",
+  "soft": "#D8F3DC",
+  "warm": "#F4D35E",
+  "cream": "#FAF3E3",
+  "cool": "#6C9BD2",
+  "ink": "#1B1B1B"
+ },
+ {
+  "name": "5 · Կակաո և դեղձ",
+  "deep": "#6F1D1B",
+  "hot": "#E4572E",
+  "soft": "#FFD7BA",
+  "warm": "#F2B880",
+  "cream": "#FFF4E6",
+  "cool": "#5B8E7D",
+  "ink": "#2B1810"
+ },
+ {
+  "name": "6 · Օվկիանոս",
+  "deep": "#05668D",
+  "hot": "#FF6B35",
+  "soft": "#BDE0FE",
+  "warm": "#FFD23F",
+  "cream": "#F7FFF7",
+  "cool": "#00A896",
+  "ink": "#0B132B"
+ },
+ {
+  "name": "7 · Յասաման և լայմ",
+  "deep": "#2B2D42",
+  "hot": "#EF476F",
+  "soft": "#E0BBE4",
+  "warm": "#D4F06B",
+  "cream": "#FBF8F1",
+  "cool": "#6A67CE",
+  "ink": "#16161D"
+ }
+]
