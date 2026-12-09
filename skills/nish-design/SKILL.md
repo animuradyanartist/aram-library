@@ -44,3 +44,31 @@ Which of the five variants the owner picks; logo file; research on the real acco
 References: `brands/nish/refs/deep/` (png files + `notes.md` with pin ids), overview `brands/nish/refs/deep-sheet.jpg`.
 Noto Sans Armenian only, light to regular, slightly condensed; small headline (3.5–5% of the post height, max 3 lines); flush LEFT, never centred, baseline sitting on a real line of the room; one label turned 90° on the edge. Devices: a hairline survey grid taken from that photo's own lines with dots at the crossings; a dimension line or corner brackets round the thing discussed. White on the full render, one accent read from the renders. Carousel: grid cover → walnut field with a bracketed inset → render with one marked measurement. Never: a line that does not land on something real in the photo. This REPLACES the Ket-style serif look of versions C/D (the owner, 9 Dec: brands must not share one template).
 State: a direction from references, NOT yet built in the engine, not tested with real text, not seen by the owner.
+
+## Version F (9 Dec 2026): the first week built in the brand's own look
+Built with `python3 kit/make.py nish 2026-12-07-f` from `brands/nish/weeks/2026-12-07-f.json` into `brands/nish/kit-2026-12-07-f/`. Earlier tries of the same day are kept: `kit-2026-12-07-b` (round 1), `-c` (round 2), `-e` (round 3). `brand.json` now carries the look (`head_font: sans`, `align: left`, `name_style: vertical`, `head_px: [44,68]`, `foot_px: 24`).
+
+Judges: three full rounds of five, then one extra art-director look. After round 3 the carousel had no picture under 8 from four judges; the art director gave slide 2 a 7 and then 7.5 (no drawing device on the photo). Brackets were added after that and NOT judged again. The Friday picture never passed (6 to 7.5) and stays a layout placeholder.
+
+Rules learned (keep):
+- Never set the headline inside the TV. Dark ink on the calm plaster above it.
+- A hairline is drawn only over the length where the room's edge is visible: it starts at the real corner and stops where an object stands in front (own3: x=707 from y 45 to 400, x=536 from y 88 to 806). A dot marks the end. Full-height lines read as render seams.
+- Perspective renders have no true horizontals: no horizontal lines and no rectangles round room parts on own3/own4.
+- When no photo shows the thing the text talks about (floor-to-ceiling cabinets), draw it: a wardrobe elevation on the walnut field with handles, top boxes, plinth and a ceiling-to-floor dimension line set apart from the carcass. Never a pale ivory field.
+- One left axis for a carousel's flat slides: hairline x=198, text and pager x=222.
+- One pager line at lower left ("2 / 3 · Թերթեք →"); the left-and-right footer pair is Ket's.
+- The Armenian ՞ is set larger and bolder by the engine; the whole questioned word is the bold phrase («2027-ի՞ն»).
+- No arrow after «Գրեք մեզ» on the last slide. No «՝» at a line end.
+
+My own wording on the posts (not in the plan): «այս երկուսը», «01», «02», «Որպեսզի վերանորոգման ժամանակ անակնկալները քիչ լինեն։», «հասնող», «առաստաղ», «հատակ», the pager lines, «Գրեք մեզ», «ԵՐԵՎԱՆ».
+
+Still open: both carousel tips come from the wrong account's research and need the studio's yes; Friday needs a real photo of a completed living room (another room or angle, with a calm zone for the headline) and the community name; all four renders show one room, so the grid will look repetitive; no logo file.
+
+## Version H (9 Dec 2026, later the same day): Aram's own font
+The owner asked two things: "why are you not using our fonts that we installed for Aram?" and "if the photos are not enough, take photos from Unsplash". Current build: `python3 kit/make.py nish 2026-12-07-h` → `brands/nish/kit-2026-12-07-h/`. The stock try is kept in `kit-2026-12-07-g`.
+
+- Headline font is now **Armenian Olive** (`fonts/olive.ttf`, double-stroke capitals; digits and Latin from Train One; the hyphen from Olive, because Train One's hyphen is two strokes and reads as "="). `brand.json`: `head_font: display`, `head_file: fonts/olive.ttf`, `head_px: [34,60]`, `head_accent: #E6BE86` (sand, on walnut fields; `#7A3A16` on plaster). Small text stays Noto Sans Armenian: Aram's fonts are display faces only.
+- Olive rules from the judges: it dies when small or dark-on-beige. On a photo: 48 px or more, darkest ink `#2A1A10`, `head_stroke: .7`. On walnut: 38–44 px in cream. Line-height 1.16 (owner's rule for this font). Never leave one word alone on a third line. Emphasis = accent colour on one short phrase.
+- Cover moved to own2 (frontal render): headline in the plaster bay drawn by two real edges (x=572 from the ceiling edge y=188 to the TV top y=515; y=188 to the right edge).
+- Stock (owner allowed it on 9 Dec): tried int038 (tall cabinet) on slide 3 and int083 (living room) on Friday. Judges failed both: a cool grey kitchen breaks the warm walnut series; the cabinet does not reach the ceiling, so the dimension line lied; and "Handover day" + the studio name + «Երևան» on someone else's room is a false work claim. Rule: stock may illustrate a TIP (never a project, handover or "our work" post), must match the brand's colour world, must really show the thing the text says, and carries a small «Նկարը՝ օրինակի համար». Slide 3 went back to the drawn wardrobe.
+- Judges on H (feed stranger, typographer, art director only; photo editor and fact checker did not see H): art director passed the carousel 8 / 8 / 8.5 and failed Friday (6.5, placeholder). Feed stranger gave the cover 7 (headline weak, sub small), typographer gave slide 2 a 6 (orphan word). Both were fixed after that (thicker stroke, 36 px sub, two-line headline) and NOT judged again.

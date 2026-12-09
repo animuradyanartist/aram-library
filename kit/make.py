@@ -7,7 +7,7 @@
 #   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px), checks.txt, judges.md
 #   and exits with 1 if an automatic check fails. A folder that already holds posts is never overwritten: pass a new week name (…-b, -c).
 # Words: "*word*" = slanted, "|" = line break. Templates: "photo" (text stacked on the photo's calm zone) and "flat" (brand colour, optional inset).
-import json, os, sys, subprocess, shutil, re
+import glob, json, os, sys, subprocess, shutil, re
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 NODE_CWD = L if os.path.isdir(L + 'node_modules/playwright-core') else os.path.expanduser('~/lemo-opuscar')   # `npm run setup` in the repo root installs the renderer here
 
@@ -19,13 +19,16 @@ def small(src, dst):  # 320 px copy: sips on macOS, Pillow elsewhere
     except ImportError: print('NO SMALL COPIES: install Pillow (pip install pillow)')
 
 def md(s):  # *x* -> <i>x</i>, | -> <br>
-    return re.sub(r'\*(.+?)\*', r'<i>\1</i>', s).replace('|', '<br>')
+    s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s).replace('|', '<br>')
+    # the Armenian question mark fuses with the letter under it at small sizes: set it larger, raised, with air
+    return s.replace('՞', '<span class="q">՞</span>')
 
 CSS = ("html,body{margin:0;background:#1b1b1b}main{display:grid;grid-template-columns:repeat(NCOL,1080px);gap:0}"
  ".p{width:1080px;height:1350px;position:relative;overflow:hidden;box-sizing:border-box;font-family:'Noto Sans Armenian',sans-serif;color:#fff;background:#333}.p *{box-sizing:border-box;margin:0}"
  ".a,.t{position:absolute}.t,.s{white-space:nowrap}.c{left:0;width:1080px;text-align:center}.p img{position:absolute;object-fit:cover;display:block}"
  ".stack{position:absolute;display:flex;flex-direction:column}"
  ".h{font-family:'Noto Serif Armenian',serif;font-stretch:88%;font-weight:400;line-height:1.14;letter-spacing:-.012em}.h i{font-style:italic}"
+ ".q{font-size:1.3em;line-height:0;position:relative;top:.27em;margin:0 0 0 -.04em;font-weight:700}"
  ".lab{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}"
  ".sub{font-size:36px;font-weight:500;line-height:1.3}"
  ".pill{display:inline-block;border:1.8px solid currentColor;border-radius:999px;padding:12px 44px 16px;font-size:32px;font-weight:600;letter-spacing:.04em}")
@@ -34,6 +37,10 @@ def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*w
     if b.get('head_font') == 'sans':
         return (f".h{{font-family:'Noto Sans Armenian',sans-serif;font-stretch:{b.get('head_stretch', 85)}%;font-weight:{b.get('head_weight', 300)};line-height:1.16;letter-spacing:-.005em}}"
                 f".h i{{font-style:normal;font-weight:{b.get('head_strong', 600)}}}.sub{{font-weight:400;font-stretch:90%}}.lab{{font-weight:500;letter-spacing:.2em}}")
+    if b.get('head_font') == 'display':   # one of Aram's own Armenian display fonts (fonts/*.ttf, caps designs) + its matched Latin partner
+        return (f"@font-face{{font-family:'AramHead';src:url('head.ttf');unicode-range:U+0530-058F,U+002D}}"   # the hyphen too: Train One draws it as two strokes, which reads as '='
+                f".h{{font-family:'AramHead','{b.get('head_latin', 'Train One')}',sans-serif;font-stretch:100%;font-weight:400;line-height:{b.get('head_lh', 1.16)};letter-spacing:{b.get('head_track', '.02em')}}}"
+                ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0;font-weight:400;-webkit-text-stroke:.03em currentColor}.sub{font-weight:400;font-stretch:90%}.lab{font-weight:500;letter-spacing:.2em}")
     return ''
 
 def ln(x, y, w, h=1.8, c='#fff', o=.9): return f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{c};opacity:{o}"></div>'
@@ -65,8 +72,8 @@ def chrome(p, b, c):
     elif p.get('brand', True) is not False:
         out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
     l, r = p.get('foot', b.get('foot', ['', '']))
-    if l: out += f'<div class="t lab" style="left:76px;top:1232px;font-size:26px;color:{c}">{l}</div>'
-    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:26px;color:{c}">{r}</div>'
+    if l: out += f'<div class="t lab" style="left:{p.get("foot_x", b.get("foot_x", 76))}px;top:1232px;font-size:{b.get("foot_px", 26)}px;color:{c}">{l}</div>'
+    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{b.get("foot_px", 26)}px;color:{c}">{r}</div>'
     if p.get('cta'): out += f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>'
     return out
 
@@ -75,19 +82,23 @@ def extras(p, c):
     g = p.get('grid')                         # hairlines that sit on the picture's OWN lines: {"x":[..],"y":[..],"dots":[[x,y],..]}
     if g:
         gc = g.get('ink', c)
-        for x in g.get('x', []): out += ln(x, 0, 1.2, 1350, gc, .55)
+        y0, y1 = g.get('span', [0, 1350])   # lines may stop before a label
+        for x in g.get('x', []): out += ln(x, y0, 1.2, y1 - y0, gc, .55)
         for y in g.get('y', []): out += ln(0, y, 1080, 1.2, gc, .55)
         for x, y in g.get('dots', [[x, y] for x in g.get('x', []) for y in g.get('y', [])]):
-            out += f'<div class="a" style="left:{x - 4}px;top:{y - 4}px;width:9px;height:9px;border-radius:50%;background:{gc}"></div>'
+            out += f'<div class="a" style="left:{x - 3}px;top:{y - 3}px;width:7px;height:7px;border-radius:50%;background:{gc}"></div>'
     for x, y, w, h in p.get('brackets', []):   # corner brackets round the thing the post talks about
         for cx, cy, dx, dy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
             out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
+    for x1, y1, x2, y2 in p.get('lines', []):   # hairline drawing: horizontal or vertical strokes
+        out += ln(min(x1, x2), min(y1, y2), max(abs(x2 - x1), p.get('stroke', 1.6)), max(abs(y2 - y1), p.get('stroke', 1.6)), c, .95)
     m = p.get('measure')                      # a true dimension line: {"x":1004,"top":208,"bottom":1062,"label":"հատակ"}
     if m:
         x, t, bt = m['x'], m['top'], m['bottom']
         out += ln(x, t, 1.8, bt - t, c) + ln(x - 17, t, 36, 1.8, c) + ln(x - 17, bt, 36, 1.8, c)
-        if m.get('label'): out += f'<div class="t lab" style="right:{1080 - x + 30}px;top:{bt - 15}px;font-size:22px;color:{c}">{m["label"]}</div>'
-        if m.get('top_label'): out += f'<div class="t lab" style="right:{1080 - x + 30}px;top:{t - 15}px;font-size:22px;color:{c}">{m["top_label"]}</div>'
+        side = (lambda: f'left:{x + 30}px') if m.get('side') == 'right' else (lambda: f'right:{1080 - x + 30}px')
+        if m.get('label'): out += f'<div class="t lab" style="{side()};top:{bt - 15}px;font-size:24px;color:{c}">{m["label"]}</div>'
+        if m.get('top_label'): out += f'<div class="t lab" style="{side()};top:{t - 15}px;font-size:24px;color:{c}">{m["top_label"]}</div>'
     for i, (w, under) in enumerate(p.get('rings', [])):   # up to three overlapping rings, one word in each
         cx, cy = [(540, 572), (356, 872), (724, 872)][i]
         out += (f'<div class="a" style="left:{cx - 200}px;top:{cy - 200}px;width:400px;height:400px;border-radius:50%;border:1.8px solid rgba(255,255,255,.9)"></div>'
@@ -101,12 +112,12 @@ def post(p, b):
         k = p.get('tone_rgb', b['tone'])
         return '<div class="p">' + photo_layer(p['photo'], k, p.get('tone', {}), p.get('pos', '50% 50%')) + chrome(p, b, '#fff') + stack(p, '#fff', b) + extras(p, '#fff') + '</div>'
     if p['t'] == 'flat':
-        c, out = b['ink'], f'<div class="p" style="background:{b["flat"]};color:{b["ink"]}">'
+        c = p.get('ink', b['ink']); out = f'<div class="p" style="background:{p.get("bg", b["flat"])};color:{c}">'
         ins = p.get('inset')                  # {"photo":"own2","box":[110,190,860,500],"pos":"50% 62%"}
         if ins:
             x, y, w, h = ins['box']
             out += f'<img src="{ins["photo"]}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;object-position:{ins.get("pos", "50% 50%")}">'
-            for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)):
+            for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)) if ins.get('marks', True) else ():
                 out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
         if p.get('rule_y'): out += ln(490, p['rule_y'], 100, 1.6, c, .7)
         return out + chrome(p, b, c) + stack(p, c, b) + extras(p, c) + '</div>'
@@ -129,9 +140,12 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     posts = w['posts']
     for p in posts:
-        for n in filter(None, [p.get('photo'), (p.get('inset') or {}).get('photo')]): shutil.copy(L + b['photos'] + f'/{n}.jpg', OUT + n + '.jpg')
-    html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wdth,wght@62.5..100,100..900&family=Noto+Serif+Armenian:wdth,wght@62.5..100,300..700&display=swap"><style>'
-     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(post(p, b) for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
+        for n in filter(None, [p.get('photo'), (p.get('inset') or {}).get('photo')]): 
+            own = L + b['photos'] + f'/{n}.jpg'   # the brand's own photo first; else Aram's stock by field (owner's rule of 9 Dec 2026: stock allowed when own photos are not enough)
+            shutil.copy(own if os.path.exists(own) else glob.glob(L + f'photos/stock/*/{n}.jpg')[0], OUT + n + '.jpg')
+    if b.get('head_file'): shutil.copy(L + b['head_file'], OUT + 'head.ttf')
+    html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wdth,wght@62.5..100,100..900&family=Noto+Serif+Armenian:wdth,wght@62.5..100,300..700&family=Train+One&display=swap"><style>'
+     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(f'<div style="display:contents;--acc:{p.get("accent", b.get("head_accent", "inherit"))};--hs:{p.get("head_stroke", 0)}px">' + post(p, b) + '</div>' for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
     open(OUT + 'index.html', 'w').write(html)
     json.dump([p['name'] for p in posts], open(OUT + 'names.json', 'w'))
     r = subprocess.run(['node', L + 'kit/shot.mjs', OUT], cwd=NODE_CWD, capture_output=True, text=True)
