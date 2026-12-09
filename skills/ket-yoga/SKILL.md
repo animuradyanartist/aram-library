@@ -1,11 +1,11 @@
 ---
 name: ket-yoga
-description: Make Instagram posts for Ket Yoga Studio (Yerevan). Holds the studio facts, its photos, references, the accepted look and the owner verdicts. Use with the base skill aram-posts.
+description: Make Instagram posts for Ket Yoga Studio (Yerevan). Holds the studio facts, its photos, references, the accepted look and the owner verdicts. Use within the one workflow (AGENTS.md, kit/aram_flow.py).
 ---
 
 # Ket Yoga Studio — brand skill
 
-Base method: `skills/aram-posts/SKILL.md` (read it first). Last updated 8 Dec 2026.
+Entry: `AGENTS.md` → `WORKFLOW.md`; craft: `skills/aram-craft/SKILL.md`. Last updated 8 Dec 2026.
 
 ## Facts (read on instagram.com/ket.yogastudio, 8 Dec 2026)
 - Yerevan, Tsarav Aghbyur 55/5 · +374 93 228732

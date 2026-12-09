@@ -26,3 +26,9 @@ Owner's ask: do not take the first pins; research deeply. These are my own scree
 
 ## What was NOT taken
 Their photos are darker and warmer than Ket's daylight studio. Ket's photos were not darkened to match: owner rejected a gloomy version (c) the same day.
+
+## Added 9 Dec 2026 (evidence migration: the first study had 6 distinct sources, the workflow needs 8)
+Two more searches: "yoga studio timetable instagram post" (first screens: Canva/Etsy schedule templates only, none taken) and "yoga studio brand identity social media behance" (designers' real studio identities).
+- 11-sanctuary-anna-morozova — Behance studio identity "Sanctuary" by Anna Morozova: pin 570620215297658992. Taken: a whole feed built from photo tiles alternating with calm flat tiles in the photos' own colours; one small line-mark repeated as the brand's signature; the announcement ("Yin with Laura, every Wednesday") is a photo with ONE short type block, the time small under it.
+- 12-aligned-version-avrile-evans — Behance pilates studio identity "Aligned Version" by Avrile Evans: pin 1066438386772751033. Taken: flat slides carry ONE word big and a two-line sub small at the bottom; the teacher's name set as a large word over a flat field; a set of tiny line icons used as a quiet carousel slide.
+Not taken: the script/thin display faces of both (Ket's look is a regular serif), the blue palette of Aligned Version.

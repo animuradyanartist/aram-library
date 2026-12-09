@@ -1,0 +1,53 @@
+{
+ "dry_run": true,
+ "note": "Nothing here was sent. A real sender must deliver these.",
+ "messages": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T17:17:03+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա MyGift-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 1 փոստ (տարբերակ 1)։\n\n1 · Չորեքշաբթի, 16 դեկտեմբերի · Նկար\n«Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի»\nthe doubt «what do I give?» answered by handing the choice over: a closed gift card with five empty places\n⚠ Հաստատեք՝ whether the bank's legal line must be on MyGift's own posts\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:mygift:2026-12-14-r1:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:mygift:2026-12-14-r1:1:p1"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:mygift:2026-12-14-r1:1:p1"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "owner",
+   "plan_v": 1
+  },
+  {
+   "id": "dry-2",
+   "key": "approved:v1",
+   "at": "2026-12-09T17:19:07+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
+   },
+   "to": "brand"
+  }
+ ]
+}

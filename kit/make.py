@@ -2,20 +2,20 @@
 # ARAM POST KIT: one engine for every brand and every day. Nothing is designed from zero.
 #   A brand   = brands/<brand>/brand.json   (name, colours, tone, footer, where its photos / references / skill are)
 #   A week    = brands/<brand>/weeks/<week>.json   (per post: template options, photo name, the words, the plan line)
-#   One command, from the library root:
-#       illustrations/.venv-trace/bin/python kit/make.py <brand> <week>
-#   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px), checks.txt, judges.md
+#   THE RENDERER ONLY. Production posts are made by kit/aram_flow.py, which calls this with ARAM_STAGE=flow-build.
+#   Run by hand (python3 kit/make.py <brand> <week>) it is a debug/trial render: the folder is marked NOT-FOR-DELIVERY.
+#   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px wide), checks.txt, judges.md
 #   and exits with 1 if an automatic check fails. A folder that already holds posts is never overwritten: pass a new week name (…-b, -c).
 # Words: "*word*" = slanted, "|" = line break. Templates: "photo" (text stacked on the photo's calm zone) and "flat" (brand colour, optional inset).
 import glob, json, os, sys, subprocess, shutil, re, html as html_lib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 NODE_CWD = L if os.path.isdir(L + 'node_modules/playwright-core') else os.path.expanduser('~/lemo-opuscar')   # `npm run setup` in the repo root installs the renderer here
 
-def small(src, dst):  # 320 px copy: sips on macOS, Pillow elsewhere
-    if shutil.which('sips'): subprocess.run(['sips', '-Z', '320', src, '--out', dst], capture_output=True); return
+def small(src, dst):  # the phone copy: 320 px WIDE (the one convention, kit/quality.py)
     try:
         from PIL import Image
-        im = Image.open(src); im.thumbnail((320, 320)); im.save(dst, quality=90)
+        im = Image.open(src).convert('RGB'); im.resize((320, round(320 * im.height / im.width)), Image.LANCZOS).save(dst, quality=90)
     except ImportError: print('NO SMALL COPIES: install Pillow (pip install pillow)')
 
 def sketch(src, dst, size, pos, ink, erase=(), minlen=70, eps=1.6):  # contour drawing of the exact inset crop, as even 2 px lines (needs opencv): smooth away texture, Canny, drop short specks
@@ -57,7 +57,7 @@ CSS = ("html,body{margin:0;background:#1b1b1b}main{display:grid;grid-template-co
 def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*word*" means
     if b.get('head_font') == 'sans':
         return (f".h{{font-family:'Noto Sans Armenian',sans-serif;font-stretch:{b.get('head_stretch', 85)}%;font-weight:{b.get('head_weight', 300)};line-height:1.16;letter-spacing:-.005em}}"
-                f".h i{{font-style:normal;font-weight:{b.get('head_strong', 600)}}}.sub{{font-weight:400;font-stretch:90%}}.lab{{font-weight:500;letter-spacing:.2em}}")
+                f".h i{{font-style:normal;font-weight:{b.get('head_strong', 600)}}}.sub{{font-weight:{b.get('sub_weight', 400)};font-stretch:90%}}.lab{{font-weight:500;letter-spacing:.2em}}")
     if b.get('head_font') == 'display':   # one of Aram's own Armenian display fonts (fonts/*.ttf, caps designs) + its matched Latin partner
         return (f"@font-face{{font-family:'AramHead';src:url('head.ttf');unicode-range:U+0530-058F,U+002D}}"   # the hyphen too: Train One draws it as two strokes, which reads as '='
                 f".h{{font-family:'AramHead','{b.get('head_latin', 'Train One')}',sans-serif;font-stretch:100%;font-weight:400;line-height:{b.get('head_lh', 1.16)};letter-spacing:{b.get('head_track', '.02em')}}}"
@@ -113,14 +113,16 @@ def chrome(p, b, c):
     if p.get('brand', True) is not False and b.get('name_style') == 'vertical':
         out += f'<div class="t lab" style="left:{p.get("brand_x", 88)}px;top:{p.get("brand_top", 76)}px;font-size:22px;transform-origin:0 0;transform:rotate(90deg);color:{p.get("brand_ink", c)}">{b["name"]}</div>'
     elif p.get('brand', True) is not False and b.get('name_style') == 'toprow':   # a fine top row: studio name left, slide counter right
-        out += f'<div class="t lab" style="left:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
+        out += f'<div class="t lab" style="left:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}{";text-transform:none;letter-spacing:.02em;font-weight:800" if b.get("name_case") == "keep" else ""}">{b["name"]}</div>'
         if p.get('count'): out += f'<div class="t lab" style="right:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{p["count"]}</div>'
     elif p.get('brand', True) is not False:
-        out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
+        out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
     l, r = p.get('foot', b.get('foot', ['', '']))
     if l: out += f'<div class="t lab" style="left:{p.get("foot_x", b.get("foot_x", 76))}px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{l}</div>'
-    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{b.get("foot_px", 26)}px;color:{c}">{r}</div>'
-    if p.get('cta'): out += f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>'
+    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{r}</div>'
+    pill_style = ('background:' + p['cta_bg'] + ';color:' + p.get('cta_ink', '#fff') + ';border-color:' + p['cta_bg']) if p.get('cta_bg') else ''   # a filled pill reads at 320 px
+    if p.get('cta'): out += (f'<div class="t" style="left:{p["cta_x"]}px;top:1212px;color:{c}"><span class="pill" style="{pill_style}">{p["cta"]}</span></div>' if p.get('cta_x') is not None
+                             else f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>')   # cta_x: the pill on the brand's own left edge
     return out
 
 def extras(p, c):
@@ -156,7 +158,7 @@ def extras(p, c):
          f'<div class="t h" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy - 64}px;font-size:54px;font-style:italic">{w}</div>'
          f'<div class="t lab" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy + 18}px;font-size:22px">{under}</div>')
     d = p.get('drape')                        # one hairline curve hanging from the top like a swag of cloth: {"d":"M-20 0 C 300 260, 760 260, 1100 40","ink":"#D9A9A0"}
-    if d: out += f'<svg class="a" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none"><path d="{d["d"]}" stroke="{d.get("ink", c)}" stroke-width="{d.get("w", 1.6)}"/></svg>'
+    if d: out += f'<svg class="a" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none"><path d="{d["d"]}" stroke="{d.get("ink", c)}" stroke-width="{d.get("w", 1.6)}" stroke-dasharray="{d.get("dash", "none")}" stroke-linecap="round"/></svg>'
     mn = p.get('menu')                        # a short list set like a menu, hairlines between: {"x":76,"y":640,"w":360,"items":["…"],"size":34,"gap":74}
     if mn:
         for i, it in enumerate(mn['items']):
@@ -193,7 +195,39 @@ def extras(p, c):
             yy = y + 30 + i * ch
             out += (f'<div class="t lab" style="left:{sx + 40}px;top:{yy + 6:.0f}px;font-size:22px;color:{ink};opacity:.7">{lab}</div>'
                     f'<div class="t" style="left:{sx + 40}px;top:{yy + 40:.0f}px;font-size:{tk.get("cell_px", 56)}px;{code};color:{hot if i == len(cells) - 1 else ink}">{val}</div>')
+    for gc in (p.get('giftcards') or [p.get('giftcard')]):   # one card, or a pile of overlapping cards (POINTITI-style), drawn back to front
+      out += giftcard_svg(gc, c) if gc else ''
     if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
+    return out
+
+def giftcard_svg(gc, c):
+    out = ''
+    # a flat gift card (MyGift): {"x":140,"y":560,"w":800,"h":500,"bg":"#FFFFFF","ribbon":"#6DCF39","tiles":5,"tilt":-6}; "bow_style": "rays" | "none"
+    if gc:                                    # rounded card, a ribbon band, a bow of two flat loops, up to 5 blank tiles = the brands still to be chosen (never real logos)
+        x, y, w, h = gc['x'], gc['y'], gc['w'], gc['h']; r = gc.get('r', 40); rb = gc.get('ribbon', c); bx = x + round(w * gc.get('band', .28)); bw = gc.get('band_w', 54)
+        n = gc.get('tiles', 0); ts = gc.get('tile_px', 92); gap = gc.get('tile_gap', 22); tx0 = x + w - 48 - n * ts - (n - 1) * gap; ty = y + h - 48 - ts
+        tiles = ''.join(f'<rect x="{tx0 + i * (ts + gap)}" y="{ty}" width="{ts}" height="{ts}" rx="18" fill="{gc.get("tile", "#EEEEEE")}"/>' for i in range(n))
+        pk = gc.get('pick')                   # one tile chosen (0-based): filled with the ribbon colour and a check, the rest stay open
+        if pk is not None:
+            px_ = tx0 + pk * (ts + gap)
+            tiles += (f'<rect x="{px_}" y="{ty}" width="{ts}" height="{ts}" rx="18" fill="{rb}"/>'
+                      f'<path d="M{px_ + ts * .27} {ty + ts * .52} L{px_ + ts * .44} {ty + ts * .68} L{px_ + ts * .74} {ty + ts * .34}" fill="none" stroke="#FFFFFF" stroke-width="{ts * .11}" stroke-linecap="round" stroke-linejoin="round"/>')
+        k = gc.get('bow', 1.0); cx = bx + bw / 2; cy = (y + round(h * gc['hband']) + gc.get('hband_w', 30) / 2) if gc.get('bow_at') == 'cross' and gc.get('hband') is not None else y + 4   # a real bow: two loops leaning out, a knot, two ribbon tails
+        loop = lambda sgn: (f'<path fill-rule="evenodd" fill="{rb}" d="M{cx} {cy} C {cx + sgn * 40 * k} {cy - 110 * k}, {cx + sgn * 150 * k} {cy - 100 * k}, {cx + sgn * 140 * k} {cy - 30 * k} C {cx + sgn * 132 * k} {cy + 10 * k}, {cx + sgn * 60 * k} {cy + 8 * k}, {cx} {cy} Z '
+                            + ('' if gc.get('bow_solid') else f'M{cx + sgn * 22 * k} {cy - 12 * k} C {cx + sgn * 50 * k} {cy - 74 * k}, {cx + sgn * 118 * k} {cy - 70 * k}, {cx + sgn * 112 * k} {cy - 32 * k} C {cx + sgn * 106 * k} {cy - 10 * k}, {cx + sgn * 60 * k} {cy - 6 * k}, {cx + sgn * 22 * k} {cy - 12 * k} Z') + '"/>')
+        tail = lambda sgn: f'<path fill="{rb}" d="M{cx - sgn * 8 * k} {cy + 6} C {cx + sgn * 20 * k} {cy + 50 * k}, {cx + sgn * 50 * k} {cy + 80 * k}, {cx + sgn * 80 * k} {cy + 118 * k} L{cx + sgn * 62 * k} {cy + 100 * k} L{cx + sgn * 46 * k} {cy + 128 * k} C {cx + sgn * 26 * k} {cy + 90 * k}, {cx + sgn * 8 * k} {cy + 50 * k}, {cx - sgn * 14 * k} {cy + 18 * k} Z"/>'
+        bow = loop(-1) + loop(1) + tail(-1) + tail(1) + f'<rect x="{cx - 24 * k}" y="{cy - 24 * k}" width="{48 * k}" height="{44 * k}" rx="{12 * k}" fill="{rb}"/>'
+        if gc.get('bow_style') == 'rays':      # a bow as flat bars radiating from the knot (POINTITI reference)
+            nr = gc.get('rays', 7); bow = ''.join(f'<rect x="{cx - 9 * k}" y="{cy - 120 * k}" width="{18 * k}" height="{120 * k}" rx="{9 * k}" fill="{rb}" transform="rotate({-75 + i * 150 / (nr - 1):.1f} {cx} {cy})"/>' for i in range(nr))
+        if gc.get('bow_style') == 'none': bow = ''
+        out += (f'<svg class="a" style="left:0;top:0;transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2}px {y + h / 2}px" width="1080" height="1350" viewBox="0 0 1080 1350">'
+                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{gc.get("bg", "#FFFFFF")}"/>'
+                f'<rect x="{bx}" y="{y}" width="{bw}" height="{h}" fill="{rb}"/>'
+                + (f'<rect x="{x}" y="{y + round(h * gc["hband"])}" width="{w}" height="{gc.get("hband_w", 30)}" fill="{rb}"/>' if gc.get('hband') is not None else '')   # the ribbon also wraps the card across
+                + f'{tiles}{bow}</svg>')
+        if gc.get('label'):                    # text printed ON the card (the brand's wordmark), turning with it
+            out += (f'<div class="t" style="left:{x + round(w * gc.get("band", .28)) + bw + gc.get("label_gap", 110)}px;top:{y + 48}px;font-size:{gc.get("label_px", 52)}px;font-weight:800;letter-spacing:-.01em;color:{gc.get("label_ink", rb)};'
+                    f'transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2 - (x + round(w * gc.get("band", .28)) + bw + gc.get("label_gap", 110))}px {y + h / 2 - y - 48}px">{gc["label"]}</div>')
     return out
 
 def post(p, b):
@@ -202,6 +236,7 @@ def post(p, b):
         return '<div class="p">' + photo_layer(p['photo'], k, p.get('tone', {}), p.get('pos', '50% 50%')) + ''.join(f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{col}"></div>' for x, y, w, h, col in p.get('panels', [])) + chrome(p, b, '#fff') + stack(p, '#fff', b) + extras(p, '#fff') + '</div>'
     if p['t'] == 'flat':
         c = p.get('ink', b['ink']); out = f'<div class="p" style="background:{p.get("bg", b["flat"])};color:{c}">'
+        out += ''.join(f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{col};border-radius:{p.get("panel_r", 0)}px"></div>' for x, y, w, h, col in p.get('panels', []))   # flat shapes on the field (a paper slip, a note)
         ins = p.get('inset')                  # {"photo":"own2","box":[110,190,860,500],"pos":"50% 62%"}
         if ins:
             x, y, w, h = ins['box']
@@ -227,16 +262,9 @@ def post(p, b):
             for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)) if ins.get('marks', True) else ():
                 out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
         if p.get('rule_y'): out += ln(490, p['rule_y'], 100, 1.6, c, .7)
+        if p.get('type_over'): return out + extras(p, c) + chrome(p, b, c) + stack(p, c, b) + '</div>'   # the words printed ON the object (wrapped-box reference)
         return out + chrome(p, b, c) + stack(p, c, b) + extras(p, c) + '</div>'
     raise SystemExit('unknown template ' + p['t'])
-
-JUDGES = [
- ('Feed stranger', 'Look ONLY at the 320 px copies in {small}. You are a stranger scrolling the feed for 2 seconds on a phone. Per post: what do you understand in 2 seconds (what is it, who is it from, what should I do); the first, second and third thing the eye lands on and whether that order is right; which text is unreadable at this size; would a carousel cover make someone swipe.'),
- ('Typographer', 'Open every picture in {posts} at full size; exact sizes are in {html}. Judge only type: one clear first level and at most 3 levels; headline between 60 and 92 px (the owner rejected giant headlines); every line breaks at a meaning boundary, no orphan word; one slanted word or phrase per headline; line and letter spacing; optical centring and margins; consistency between the pictures; Armenian marks (՞ ՝ ։) present and correctly placed; any text crossing an object or sitting on a busy or light area.'),
- ('Photo editor', 'Open every picture in {posts} and the untouched source photos in {photos}. Judge only image and composition: is the photo still the hero in its own colour or has the toning made it muddy; is the crop good; is the text on the calm part; is there a dark rectangle or bright area that steals the eye from the headline; does every drawn shape (lines, rings, corner marks) tell the truth about the picture; do the slides of a carousel read as one series; do two posts of the week look like duplicates in the grid.'),
- ('Fact and language checker', 'Open every picture in {posts}; the exact strings are in {week}; the brand facts are in {skill}. The approved plan lines are listed below. Check every phrase: is it natural, correct Armenian the brand would write (spelling, punctuation, one form of address throughout); does it match the plan; list every phrase that is NOT in the plan; does anything state or imply a fact that is not known to be true, or does a picture fail to carry the claim written on it. Give the exact corrected Armenian text.'),
- ('Art director', 'Open every picture in {posts}, then the references the owner wants as the level in {refs} (convert .webp copies with sips into the scratchpad if they will not open). Rejected by the owner so far: giant headlines, ivory field with a photo in a circle, a whole week in black and white, colour-grade moods, script fonts with frames and ornaments, template-looking gradients, phone mock-ups. Would the posts sit beside the references or do they look plainer; is there ONE idea in each post or just a headline on a ground; which picture is the weakest and why; the ONE change per picture that would raise it most, concrete enough to change in the week file.'),
-]
 
 def main():
     if len(sys.argv) < 3: raise SystemExit(__doc__ or 'usage: make.py <brand> <week>')
@@ -248,8 +276,9 @@ def main():
     posts = w['posts']
     for p in posts:
         for n in filter(None, [p.get('photo'), (p.get('inset') or {}).get('photo')]): 
-            own = L + b['photos'] + f'/{n}.jpg'   # the brand's own photo first; else Aram's stock by field (owner's rule of 9 Dec 2026: stock allowed when own photos are not enough)
-            shutil.copy(own if os.path.exists(own) else glob.glob(L + f'photos/stock/*/{n}.jpg')[0], OUT + n + '.jpg')
+            own = L + b['photos'] + f'/{n}.jpg'   # only the brand's approved photo folder (onboarding O3); never a silent fallback to another folder
+            if not os.path.exists(own): raise SystemExit(f'photo {n} is not in {b["photos"]}: a post uses only the brand\'s approved photos')
+            shutil.copy(own, OUT + n + '.jpg')
     for p in posts:
         ins = p.get('inset') or {}
         if ins.get('src'):
@@ -264,17 +293,16 @@ def main():
     open(OUT + 'checks.txt', 'w').write(r.stdout + r.stderr)
     os.makedirs(OUT + 'small', exist_ok=True)
     for p in posts: small(OUT + f'posts/{p["name"]}.jpg', OUT + f'small/{p["name"]}.jpg')
-    paths = dict(small=OUT + 'small/', posts=OUT + 'posts/', html=OUT + 'index.html', photos=L + b['photos'] + '/', week=wfile, skill=L + b.get('skill', ''), refs=L + b.get('refs', ''))
-    plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [my own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
-    J = f'# Five judges for {b["name"]}, {week}\n\nStart all five as fresh subagents in ONE message. Each gets its block below, unchanged. Pass = no unresolved defects and no picture under 9; use the shared quality rubric for automated runs.\n'
-    for name, ask in JUDGES:
-        J += (f'\n## {name}\n\nYou are an independent, strict judge of Instagram posts (1080x1350) for {b["name"]}. Text is Armenian. Use the Read tool to look at images. Do NOT edit any file. '
-         + ask.format(**paths) + f'\n\nThe approved plan, per picture:\n{plan}\n\nReturn: a score 1-10 per picture, and a list of defects each marked BLOCKER or MINOR with an exact fix. Under 300 words.\n')
-    open(OUT + 'judges.md', 'w').write(J)
+    import quality   # the judges text comes from the ONE quality system
+    fmt = 'carousel' if len(posts) > 1 else ('simple' if all(p.get('t') == 'flat' for p in posts) else 'picture')
+    plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
+    open(OUT + 'judges.md', 'w').write(quality.judges_markdown(fmt, [OUT + f'posts/{p["name"]}.jpg' for p in posts], L + b.get('refs', '') if b.get('refs') else 'none recorded', OUT + 'small/', L + b['photos'] + '/') + f'\nPlan lines:\n{plan}\n')
+    if os.environ.get('ARAM_STAGE') != 'flow-build':
+        open(OUT + 'NOT-FOR-DELIVERY.txt', 'w').write('Rendered by hand with kit/make.py: a debug or trial render. Production posts come only from kit/aram_flow.py (AGENTS.md).\n')
     bad = [l for l in r.stdout.splitlines() if '<--' in l]
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
     for l in bad: print(l)
-    print('out:', OUT)
+    print('out:', OUT + ('' if os.environ.get('ARAM_STAGE') == 'flow-build' else '   (debug render: NOT FOR DELIVERY)'))
     sys.exit(1 if bad or r.returncode else 0)
 
 if __name__ == '__main__': main()

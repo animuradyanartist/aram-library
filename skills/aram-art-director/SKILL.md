@@ -5,7 +5,7 @@ description: Aram's ART DIRECTOR AND DESIGNER. Gets one approved brief, the bran
 
 # Aram: art director and designer
 
-Code: `kit/aram_flow.py` (`build_post`). Tools: `canvas-design` for composition and `carousel-skill` for carousels (`skills/catalog.json`, adapters in `skills/aram-posts/adapters/`), the existing renderer `kit/make.py` + `kit/shot.mjs` for export (engine post format: `skills/aram-posts/adapters/engine-post.md`).
+Code: `kit/aram_flow.py` (`build_post`). Craft: `skills/aram-craft/SKILL.md` (design rules that held up, every brand's look) and, as thinking methods, `canvas-design` and `carousel-skill` (`skills/catalog.json`, adapters in `skills/aram-craft/adapters/`). The ONLY renderer: `kit/make.py` + `kit/shot.mjs` for export (engine post format: `skills/aram-craft/engine-post.md`).
 
 ## Responsibility
 One brief → one finished post the art director would sign: the brief's facts and promise kept, the brand's own look, every visual decision made here.
@@ -17,8 +17,10 @@ The approved brief only (`briefs/<post>-plan-v<N>-<rev>.json`), the brand look a
 Crop (`pos`), tone only behind the text, type size within the brand's range, line breaks at meaning boundaries (Armenian: «՞» on the stressed vowel, «։» at the end, capitals typed by hand, never «ԵՒ»), contrast, what stays empty, balance, the order of slides' grounds. It does not change the format, the facts, the promise or the photo the brief chose; if it must, it stops and says why.
 
 ## How it builds
+0. Open the brand's saved reference images and the approved photo (they are attached to the request). Design three genuinely different compositions from the brand's own identity; compare them with the brief and the references; choose one and record all three in `decisions`. Never pick or recolour a package, template or another brand's layout.
 1. Write the engine post objects into a new week file `brands/<brand>/weeks/flow-<week>-<post>-<rev>.json` (the editable source; a delivered folder is never overwritten).
 2. `kit/make.py` renders `brands/<brand>/kit-<that week>/` (full-size JPG + PNG, 320 px copies, automatic checks: EDGE, SMALL, BIG/TINY-HEAD, UPPER-ԵՎ, OVERLAP).
+2b. Before answering a design or a fix: `python3 kit/aram_flow.py precheck <brand> <design.json>` runs the checks that come before the reviewers (facts guard, own photos, engine bounds and automatic checks) on a debug render. It costs no fix. Both acceptance runs of 9 Dec 2026 lost a fix by skipping this: a 21 px line (the engine minimum is 22) and a phone rewritten as «093 228732» (only the form in the brand facts is allowed).
 3. Open the FINAL file at full size AND at 320 px wide. Check: Armenian correct and readable at 320 px; no cut headline; the main part of the photo visible; the idea clear on a phone in two seconds; every point of the brief's `check_for_art_director`.
 4. A defect → refine only that element → render again; two fixes at most, then hold.
 5. Record which checks actually ran (`builds.<post>.steps[].checks_ran`); a check that did not run is reported as not run.
@@ -41,4 +43,8 @@ Read every rendered headline and caption against the approved brief. At 320 px i
 For each defect state the visible element, what failed and the smallest effective change. Return ok true only when all required checks pass and defects is empty. If unable to judge an image, return ok false with an explicit review defect. Preserve every unresolved issue after the allowed revisions and hold the result.
 
 ## Quality gate v2
-The automated weekly and New Post flows use `kit/quality_gate.py`. Require an evidence-backed review of every full-size and 320px slide, all nine dimensions, mean >=9 per slide, hook/concept/brand/copy_truth >=9 and remaining dimensions >=8; no unresolved defect. A boolean pass alone cannot release a preview. Two fixes maximum; if weak concept, change the composition. Record the review in run/state. This is one fresh model review per rendered attempt, not five independent human judges. Scores are provisional estimates; use owner approval and real visual benchmarks to validate quality. Never claim a human 9/10 based on this gate.
+Review: stage R of `WORKFLOW.md`, skill `skills/aram-review/`, code `kit/quality.py`. ONE round of at most THREE fresh reviewers (two for a simple post; owner 9 Dec 2026: the time goes to design, 7 minutes in all), the 9-dimension rubric with an observation per score, critical ≥ 9, the rest ≥ 8, mean ≥ 9, no open defect; at most one fix, verified once. Your own opinion is never the review. A build whose reviews did not come from fresh reviewers is held.
+
+## Brand colours and references lead (owner, 9 Dec 2026, STRICT)
+**BRAND COLOURS AND REFERENCES LEAD (owner, 9 Dec 2026: «the main focus must be the brand colours and the references; remember it and make it very strict»).** Every colour on a post is one of the brand's own (`brand.json` `palette` + `flat` + `ink` + white); a new colour enters the palette only with the owner. Every post object names the saved reference it builds on and the ONE concrete device it takes from it: `"ref": {"file": "<file in the brand's refs>", "takes": "<device>"}` ("flat field" or "heavy sans" is a rule, not a device); different posts of a week take different devices. `brand_lead_guard` in `kit/brand.py` enforces this in `precheck` and in `build_post`: a design without it never reaches a reviewer, and the art director fails a post that does not visibly carry its named device.
+Before drawing: open the brand's reference images, pick for each post a DIFFERENT one, write down the device it takes, then design from it. The owner's words on MyGift: the references were collected and not used; never again.

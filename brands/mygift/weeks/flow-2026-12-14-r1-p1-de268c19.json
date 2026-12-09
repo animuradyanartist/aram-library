@@ -1,0 +1,66 @@
+{
+ "week": "mygift flow 2026-12-14-r1 p1 (plan v1, brief de268c19)",
+ "posts": [
+  {
+   "name": "p1",
+   "t": "flat",
+   "bg": "#6DCF39",
+   "ink": "#173F0E",
+   "brand_ink": "#173F0E",
+   "plan": "Wed 16 Dec, picture (look test): the recipient chooses",
+   "type_blocks": [
+    {
+     "role": "head",
+     "text": "Չգիտե՞ս՝|ինչ նվիրել։|Թող ինքն ընտրի",
+     "box": [
+      76,
+      170,
+      928
+     ],
+     "size": 88,
+     "align": "left",
+     "ink": "#173F0E"
+    },
+    {
+     "role": "sub",
+     "text": "Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը",
+     "box": [
+      76,
+      510,
+      928
+     ],
+     "size": 38,
+     "align": "left",
+     "ink": "#173F0E"
+    }
+   ],
+   "giftcard": {
+    "x": 150,
+    "y": 680,
+    "w": 800,
+    "h": 420,
+    "bg": "#FFFFFF",
+    "ribbon": "#173F0E",
+    "tiles": 5,
+    "tile": "#9ED67A",
+    "tilt": -4,
+    "band": 0.12,
+    "bow": 1.0,
+    "label": "MyGift",
+    "label_px": 30,
+    "tile_px": 84,
+    "tile_gap": 18,
+    "hband": 0.4,
+    "hband_w": 26,
+    "bow_at": "cross",
+    "label_gap": 150,
+    "bow_solid": true
+   },
+   "cta": "MyAmeria → Apps → MyGift",
+   "chrome_ink": "#173F0E",
+   "cta_x": 76,
+   "cta_bg": "#173F0E",
+   "cta_ink": "#FFFFFF"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 ---
 name: nish-design
-description: Make Instagram posts for Nish Design Studio (Yerevan interiors). Holds the studio facts, its renders, the owner references and the five variants made so far. Use with the base skill aram-posts.
+description: Make Instagram posts for Nish Design Studio (Yerevan interiors). Holds the studio facts, its renders, the owner references and the five variants made so far. Use within the one workflow (AGENTS.md, kit/aram_flow.py).
 ---
 
 # Nish Design Studio — brand skill
 
-Base method: `skills/aram-posts/SKILL.md` (read it first). Last updated 8 Dec 2026.
+Entry: `AGENTS.md` → `WORKFLOW.md`; craft: `skills/aram-craft/SKILL.md`. Last updated 8 Dec 2026.
 
 ## Facts
 - instagram.com/nish.design.studio, Yerevan, interior design, 385 followers (read 7 Dec 2026)

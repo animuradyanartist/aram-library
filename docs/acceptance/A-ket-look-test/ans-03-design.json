@@ -1,0 +1,14 @@
+{"posts": [{"name": "p1", "t": "photo", "photo": "k01", "pos": "50% 35%",
+  "tone": {"top": 0.72, "th": 48, "bot": 0.5, "bh": 22, "mid": 0.04},
+  "y": 160, "size": 88, "label": "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ",
+  "head": "Աթոռն էլ|*յոգայի* մաս է",
+  "sub": "Այն պահում է, որ դիրքը հարմարվի քեզ", "sub_size": 30,
+  "plan": "Wed 16 Dec, picture (look test): why chairs and props in Ket's classes"}],
+ "caption": "Մեր դասերին աթոռներ, բլոկներ և պարաններ կտեսնեք։ Ket-ում յոգան Այենգարի մոտեցմամբ է. ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին, իսկ աթոռն ու բլոկը օգնում են դիրքը գտնել քո մարմնի չափով։\n\nՈւզո՞ւմ եք գալ առաջին դասին. գրեք մեզ։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "own_wording": ["Աթոռն էլ յոգայի մաս է", "Այն պահում է, որ դիրքը հարմարվի քեզ", "caption except the studio's own «ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին»"],
+ "decisions": {"alternatives": [
+   {"name": "A: the brand's centred stack at the top", "reading_order": "label, headline over the soft wall and curtain, small line, then the woman held by the chair, address and phone", "weakness": "the out-of-focus second student sits behind the headline's second line; needs the warm top tone"},
+   {"name": "B: text anchored low", "reading_order": "the woman first, then headline at the bottom", "weakness": "the bottom third is her hair, arms and the chair edge: type would cross the hands that carry the claim; rejected"},
+   {"name": "C: one thin ring around the hand on the chair seat, headline top", "reading_order": "ring, hand, headline", "weakness": "the brand's rings mean the three class formats; using one as a pointer changes the device's meaning and competes with the headline; rejected"}],
+  "chosen": "A",
+  "reason": "it follows the approved identity exactly (centred medium serif, one slanted word, photo as hero, tone only behind text) like the class-invitation reference 01 and the small-line reference 03, and leaves the chair under her hands, the proof of the headline, untouched at the right edge"}}

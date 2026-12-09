@@ -1,0 +1,366 @@
+{
+ "judges": {
+  "feed": {
+   "ok": false,
+   "seen_at": [
+    "320"
+   ],
+   "first_seen": "The big dark-green three-line headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի» on the flat lime field, then the white gift card with the dark-green bow below it.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "hook": {
+       "score": 8,
+       "evidence": "At 320 px the headline reads cleanly letter by letter: Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի. The ՞ sits over ե, ՝ follows ս, ։ follows նվիրել. That makes it a question plus an answer a stranger gets in two seconds. The card with the bow backs it up right away. Below 9 because the sub line «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is only about 11 px tall at 320. It is legible but thin, so the 'up to 5 brands' fact does not land at a glance. The layout is the clean, expected flat-field-plus-object kind, strong but ordinary."
+      },
+      "action": {
+       "score": 7,
+       "evidence": "The outlined pill at the bottom left, «MyAmeria → Apps → MyGift», is readable at 320 px (about 9-10 px text) and stays quieter than the headline, as it should. It is a clear, useful path. It is small, and the thin outline on lime gives it little presence, but it is not lost."
+      }
+     },
+     "defects": [
+      {
+       "element": "card tiles",
+       "problem": "The middle (third) of the five tiles is dark green with a white checkmark. The approved brief and identity require five blank tiles ('five empty places', 'tiles blank'). The checkmark also suggests one choice is already made, which blurs the 'you still have to choose' promise.",
+       "fix": "Render all five tiles blank in #DDF3CF with no check, as the approved giftcard device says."
+      },
+      {
+       "element": "sub line",
+       "problem": "At 320 px the sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is about 11 px of 400-weight text. It is readable only on a close look, so the '5 brands' fact, which ties to the five tiles, is weak in the feed.",
+       "fix": "Keep the sub at the top of the 34-38 px range (38 px) or use 500 weight, so it holds at feed size."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "type": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The dark-green three-line headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի» on the flat lime field, then the white card, where the one dark tile with a white tick stands out before the four pale ones.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "typography": {
+       "score": 8,
+       "evidence": "Noto Sans Armenian 800 in dark green, flush left at x≈80. Three lines break where the meaning breaks: question / object + «։» / answer. I read it letter by letter: Չ-գ-ի-տ-ե-՞-ս-՝ has «՞» on the stressed ե and «՝» after ս. «նվիրել» ends in «։». «Թող ինքն ընտրի» is in sentence case with no «ԵՒ». The sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is set in 400 weight at about 36 px, uses the correct «և» ligature and has «՝» after «նա». Cap height is about 65 px and line pitch about 102 px, which works out to a headline of about 88–91 px: the top of the brief's 80–88, but still inside the 56–92 limit. There are three levels: headline, sub, then the small labels («MyGift», the action pill). Nothing is slanted. Everything reads at 320 px, including the pill. It is clean and correct, though the type itself is ordinary, not distinctive."
+      },
+      "craft": {
+       "score": 7,
+       "evidence": "Headline, sub, «MyGift» and the action pill share one left edge at about x=78–80. Dark green on lime has strong contrast. The field is flat with no gradient. The card is tilted about -4° and sits wholly in the lower half, nothing on it runs under the type, and the bow stays inside the frame. The ribbon follows the card's tilt in both directions. However, the middle tile is filled dark green with a white tick, so the card shows one place chosen, not five empty ones. The pill's outline is a hairline compared with the heavy type, and the pill stops at about x=635, leaving the bottom right empty."
+      }
+     },
+     "defects": [
+      {
+       "element": "card tiles",
+       "problem": "The third tile is filled dark green with a white tick. The approved brief calls for 'five empty places' and 'tiles blank'. The tick reads as 'one brand already chosen', which undercuts «Թող ինքն ընտրի» (the recipient is the one who chooses), and it is the strongest accent on the card at 320 px.",
+       "fix": "Make all five tiles the same blank #DDF3CF with no tick."
+      },
+      {
+       "element": "headline size",
+       "problem": "The measured cap height (about 65 px) points to a headline of about 88–91 px. That is at or slightly over the top of the brief's 80–88 px, so it is on the edge.",
+       "fix": "Set the headline to 84–86 px so it sits clearly inside the brief's range, then keep the same leading ratio."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "photo": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "the three-line dark-green headline on the flat lime field, then the white tilted card with one dark checked tile in the middle of the five",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "composition": {
+       "score": 7,
+       "evidence": "Clear hierarchy: «MyGift» top left, the 3-line headline (Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի) flush left at x≈80 in the top half, sub on one line, the card in the lower half never under type, the action pill at the bottom left. Text sits only on the calm flat field. But the card block (x≈190–900) is pushed right of the text axis and the ~180 px empty band between the sub and the card plus the ~100 px band above the pill make the lower half feel loosely stacked rather than locked to the type column."
+      },
+      "craft": {
+       "score": 7,
+       "evidence": "Armenian read letter by letter is correct: «Չգիտե՞ս՝» with ՞ over ե and ՝ after ս, «ինչ նվիրել։» with the Armenian full stop, «Թող ինքն ընտրի», sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» with the և ligature and ՝ after նա. #173F0E on lime has strong contrast; no gradient, no phone, no photo to tone (flat field keeps its colour). Ribbon and tiles follow the card's -5° tilt consistently. Weak points: the middle tile is filled dark with a white check mark, which is not true to the approved 'five blank tiles / five empty places' device; the bow's right loop crowds the tilted «MyGift» on the card (about 10 px gap); the pill outline is a hairline that nearly disappears at 320 px."
+      }
+     },
+     "defects": [
+      {
+       "element": "card tiles",
+       "problem": "The third tile is a dark filled square with a white check mark; the brief, first_glance and identity all require five blank tiles (the brands still to be chosen). A check says a choice is already made, which contradicts «Թող ինքն ընտրի».",
+       "fix": "Render all five tiles blank in #DDF3CF (same tone and size), no check mark."
+      },
+      {
+       "element": "«MyGift» wordmark on the card",
+       "problem": "It sits right against the bow's right loop (≈10 px clearance), so the bow and the wordmark touch optically.",
+       "fix": "Move the card wordmark right/up by ~30–40 px or shrink the bow loop so there is clear space between them."
+      },
+      {
+       "element": "action pill outline",
+       "problem": "The pill border is a ~1 px hairline that almost vanishes at 320 px, so the action reads as loose text rather than a deliberate element.",
+       "fix": "Thicken the outline to ~3 px in #173F0E or drop the outline and keep the line as plain text."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "facts": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The three-line dark-green headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի» on the lime field, then the white card whose middle tile is a dark square with a white check mark.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "copy_truth": {
+       "score": 6,
+       "evidence": "Checked letter by letter: the headline reads «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի», with «՞» on the ե of «Չգիտե՞ս», «՝» after it and the full stop after «նվիրել»; it matches the brief. The sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is correct and natural, and «մինչև 5 բրենդ» is a documented fact. The caption is natural and every claim is in the brand facts: occasion, amount, up to 5 brands, wish/greeting, recipient decides, the link goes by any messenger or e-mail, and MyAmeria → Apps. No ended promotions or partner logos appear. But the card does not tell the truth the brief asks for. The brief says 'five empty places' and 'tiles blank'. The identity says 'five blank tiles'. Yet tile 3 of 5 is filled dark green with a white check mark, so the card shows a choice already made. That contradicts the 'five empty places = the brands still to be chosen' story, and it is ambiguous whether the giver or the recipient made that choice."
+      },
+      "action": {
+       "score": 8,
+       "evidence": "The bottom-left outlined pill reads «MyAmeria → Apps → MyGift». It is clearly legible at 320 px, matches the documented path (3 Apr, 2 Oct 2026), and is quieter than the headline (smaller, inside a thin outline). The caption repeats it in Armenian («Ամերիաբանկի MyAmeria հավելվածում՝ Apps բաժնում»). It is clean but ordinary."
+      }
+     },
+     "defects": [
+      {
+       "element": "card tiles (3rd of 5)",
+       "problem": "The middle tile is filled dark green with a white check mark. The approved brief and identity require five blank/empty tiles standing for the brands still to be chosen. The check mark adds a meaning the brief does not have (a choice already made) and blurs who chooses what.",
+       "fix": "Render all five tiles blank in #DDF3CF with no check mark, as in the brief («tiles blank, no logos», «five empty places»)."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "art": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "Flat lime field with the dark-green three-line headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի», then the white tilted card with a dark bow and a row of five tiles, one of them dark with a white tick.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "concept": {
+       "score": 7,
+       "evidence": "The gift card with five tiles does carry «up to 5 brands, the recipient chooses», but the third tile is filled dark green with a white check mark, so the card reads as 'one option already picked' rather than 'five open places for them to choose'; the visual slightly contradicts «Թող ինքն ընտրի» and the brief's 'tiles blank'."
+      },
+      "brand": {
+       "score": 8,
+       "evidence": "Matches the recorded look exactly: flat lime field (~#6DCF39), dark-green ink, Noto Sans Armenian 800 flush left, «MyGift» top left, white card with dark ribbon/bow tilted about -5°, pale green tiles; no gradient, no phone, no photo. Sits comfortably beside refs 02 Headspace and 07 Bitesbanq (headline over a flat drawn gift) and is distinct from the other brands' looks. The drawn bow is plainer and stiffer than the bows in refs 02/07."
+      },
+      "composition": {
+       "score": 7,
+       "evidence": "Clear order: name, headline, sub, card, action pill. Card never under type, bow inside the frame. But the headline block plus sub fills the top ~42%, and a dead lime band (~y 560-720) sits between the sub and card while the card sits slightly left of centre and the pill is short on the left, leaving the right bottom empty; the card is mid-size, neither hero nor accent."
+      },
+      "format": {
+       "score": 8,
+       "evidence": "Single picture post with one promise and one object; no carousel needed for this message; the action line «MyAmeria → Apps → MyGift» in a thin outline pill closes it."
+      },
+      "hook": {
+       "score": 8,
+       "evidence": "At 320 px the headline and sub are fully legible and the pill text reads; the question «Չգիտե՞ս՝ ինչ նվիրել։» lands in two seconds. The five small tiles are legible as a row but their meaning (brands) depends on reading the sub. Armenian checked letter by letter: «Չգիտե՞ս՝» (՞ on ե, ՝ after), «նվիրել։», «Թող ինքն ընտրի», sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» all correct."
+      }
+     },
+     "defects": [
+      {
+       "element": "third tile on the card",
+       "problem": "Filled dark green with a white check mark; brief requires blank tiles and 'five empty places'; the tick suggests a choice already made, weakening «Թող ինքն ընտրի».",
+       "fix": "Render all five tiles blank #DDF3CF (or five empty outlined places) so the card reads as five open choices for the recipient."
+      },
+      {
+       "element": "vertical spacing / card placement",
+       "problem": "Empty lime gap of ~160 px between sub and card while the card is mid-scale and left-leaning, so the lower half looks under-filled and the object feels small next to refs 02/07 where the gift dominates the lower half.",
+       "fix": "Enlarge the card ~15-20% and move it up toward the sub, centred optically, keeping it clear of the type and the pill."
+      }
+     ]
+    }
+   ],
+   "defects": [
+    {
+     "element": "drawn bow",
+     "problem": "The bow is a stiff, thin-stroke loop shape that looks more like a generic icon than the full, confident bows in the references (02 Headspace, 07 Bitesbanq), making the post look plainer than its references.",
+     "fix": "Give the bow fuller filled loops and tails with the same flat ink, sized so it reads as the card's focal detail at 320 px."
+    }
+   ]
+  }
+ },
+ "verification": {
+  "ok": false,
+  "seen_at": [
+   "full",
+   "320"
+  ],
+  "first_seen": "The three-line dark-green headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի» on flat lime, then the white card with the filled dark bow and five equal green tiles below it.",
+  "verified": [
+   {
+    "defect": "feed: card tiles (third tile dark with check)",
+    "resolved": true,
+    "evidence": "All five tiles are now the same pale-green rounded square (sampled rgb 158,214,122 on tiles 1 and 5), with no dark fill and no check mark on any of them."
+   },
+   {
+    "defect": "feed: sub line weak at 320 px",
+    "resolved": false,
+    "evidence": "Measured on the full image: the sub row spans y=518–557 (about 39 px with ascenders), which is roughly the same size as before. At 320 px «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 11 px of thin 400-weight text. It can be read, but it does not land at a glance."
+   },
+   {
+    "defect": "type: card tiles (tick)",
+    "resolved": true,
+    "evidence": "No tick and no dark tile. The five tiles are identical in tone and size."
+   },
+   {
+    "defect": "type: headline size 88–91 px",
+    "resolved": true,
+    "evidence": "The headline lines repeat every ~107 px (ink rows 183–275, 290–377, 392–479). With normal leading, that fits a size of about 84–88 px, inside the brief's 80–88 range. It is not oversized at 320 px."
+   },
+   {
+    "defect": "photo: card tiles",
+    "resolved": true,
+    "evidence": "Five blank tiles, same tone, no check."
+   },
+   {
+    "defect": "photo: «MyGift» wordmark touching bow",
+    "resolved": true,
+    "evidence": "The card wordmark sits at about x=440–540, y=740–770. The bow's right loop ends near x=410 and lower down (y≈800–860), so there is about 30 px of horizontal clear space and a vertical offset as well. They no longer touch optically."
+   },
+   {
+    "defect": "photo: action pill hairline outline",
+    "resolved": true,
+    "evidence": "The pill is now a solid #173F0E fill (sampled rgb 23,63,14) with white text «MyAmeria → Apps → MyGift». It reads clearly as a deliberate element at 320 px."
+   },
+   {
+    "defect": "facts: card tiles 3rd of 5",
+    "resolved": true,
+    "evidence": "No tile shows a chosen state. All five are empty."
+   },
+   {
+    "defect": "art: stiff thin-stroke bow",
+    "resolved": true,
+    "evidence": "The bow now has two full, filled dark loops (x≈130–410) and two filled tails with notched ends, all in flat ink. It is the card's clear focal detail at 320 px."
+   },
+   {
+    "defect": "art: empty gap / card too small",
+    "resolved": true,
+    "evidence": "The card is larger now, spanning x≈130–960 and y≈655–1125. The gap from the sub (ending at y=557) to the card's top right corner (~655) is about 100 px, and to its top left about 150 px. The lower half is filled."
+   },
+   {
+    "defect": "slide 1 hook below 9",
+    "resolved": false,
+    "evidence": "The headline is instantly clear, but the sub carrying «մինչև 5 բրենդ» is still small and thin at 320 px."
+   },
+   {
+    "defect": "slide 1 action below 8",
+    "resolved": true,
+    "evidence": "The solid dark pill with white text is legible at 320 px and stays quieter than the headline."
+   },
+   {
+    "defect": "slide 1 craft below 8",
+    "resolved": true,
+    "evidence": "Tick removed, solid pill, filled bow, larger card. One leftover: the tile colour is 158,214,122 (≈#9ED67A), not the identity's #DDF3CF (see defects)."
+   },
+   {
+    "defect": "slide 1 composition below 8",
+    "resolved": true,
+    "evidence": "The card now fills the lower half and sits closer to the sub. The pill is anchored at the bottom left on the x≈78 text axis."
+   },
+   {
+    "defect": "slide 1 copy_truth below 9",
+    "resolved": true,
+    "evidence": "The card now shows five empty places, which matches «Թող ինքն ընտրի» and 'up to 5 brands'."
+   },
+   {
+    "defect": "slide 1 concept below 9",
+    "resolved": true,
+    "evidence": "The five open tiles read as choices still to be made, so the visual no longer contradicts the promise."
+   },
+   {
+    "defect": "slide 1 brand below 9",
+    "resolved": true,
+    "evidence": "The bow is now full and filled, in the same flat ink as the references."
+   },
+   {
+    "defect": "slide 1 mean below 9",
+    "resolved": false,
+    "evidence": "The re-scored mean is about 8.4 (see scores)."
+   }
+  ],
+  "slides": [
+   {
+    "slide": 1,
+    "scores": {
+     "hook": {
+      "score": 8,
+      "evidence": "At 320 px the headline Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի gives a question and an answer in two seconds. The sub with the '5 brands' fact is still about 11 px of thin text and does not register at a glance."
+     },
+     "concept": {
+      "score": 8,
+      "evidence": "A closed gift card with a bow and five equal empty tiles stands for 'up to 5 brands, they pick' with no contradiction. It is clear and fitting, but it is the expected flat-object idea."
+     },
+     "brand": {
+      "score": 9,
+      "evidence": "Flat lime field (sampled 109,207,57 ≈ #6DCF39), #173F0E ink, Noto Sans Armenian 800 flush left, «MyGift» at top left, white card with a dark ribbon and bow tilted about -4°. No photo, no phone, no gradient. It is the recorded look."
+     },
+     "composition": {
+      "score": 8,
+      "evidence": "Clear order: name at y≈95, headline y=183–479, sub y=518–557, card y≈655–1125, pill y≈1212–1285. Type sits only on the flat field, and the card never runs under type. The card starts at x≈130, slightly right of the x≈78 text axis, which is acceptable because of the tilt."
+     },
+     "typography": {
+      "score": 8,
+      "evidence": "Heavy Armenian sans with meaningful breaks after «Չգիտե՞ս՝» and «նվիրել։». The ՞ sits on ե, ՝ follows ս, ։ ends line 2, and «նա՝» in the sub has its ՝. No slanted words, no «ԵՒ». The 400-weight sub is thin at feed size."
+     },
+     "craft": {
+      "score": 8,
+      "evidence": "Flat colours throughout. The ribbon follows the card's tilt, the bow has filled loops and notched tails, and the solid pill has crisp white text. The tiles are 158,214,122, a mid green, rather than the identity's pale #DDF3CF, so they are louder than specified."
+     },
+     "copy_truth": {
+      "score": 9,
+      "evidence": "The headline and sub match the brief exactly. The caption claims (occasion, amount, up to 5 brands, wish, the recipient decides, any messenger or e-mail, MyAmeria → Apps) are all in the brand facts. No ended promotions and no logos. The tiles are blank, so the card tells the truth."
+     },
+     "action": {
+      "score": 9,
+      "evidence": "The solid dark pill «MyAmeria → Apps → MyGift» at the bottom left is legible at 320 px and clearly smaller than the headline."
+     },
+     "format": {
+      "score": 8,
+      "evidence": "A single picture is right for one promise. The brief chose 'picture', and the image needs no second slide."
+     }
+    },
+    "defects": [
+     {
+      "element": "slide 1: sub line at 320 px",
+      "problem": "«Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 39 px of ink height in 400 weight (y=518–557). At 320 px that is about 11 px of thin strokes, so the '5 brands' fact that explains the five tiles is weak in the feed. This earlier defect was not fixed.",
+      "fix": "Set the sub to 38 px in 500 weight (or 38 px 400 with slightly wider tracking) so it holds at feed size, keeping it clearly below the headline."
+     },
+     {
+      "element": "slide 1: tile colour",
+      "problem": "The tiles are sampled at rgb 158,214,122 (≈#9ED67A), a mid green that is a near-tint of the lime field. The identity and brand facts specify tiles #DDF3CF. The stronger tone makes the tiles compete with the bow and ribbon.",
+      "fix": "Render the five tiles in #DDF3CF as the identity records."
+     }
+    ]
+   }
+  ],
+  "defects": []
+ },
+ "review_backends": [
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff"
+ ]
+}

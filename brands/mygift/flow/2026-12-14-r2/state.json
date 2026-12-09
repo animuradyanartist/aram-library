@@ -1,0 +1,334 @@
+{
+ "brand": "mygift",
+ "week": "2026-12-14-r2",
+ "kind": "request",
+ "level": "production",
+ "formats": [
+  "picture",
+  "picture",
+  "picture",
+  "picture",
+  "carousel",
+  "simple"
+ ],
+ "request": null,
+ "tz": "Asia/Yerevan",
+ "chat_id": null,
+ "versions": [
+  {
+   "v": 1,
+   "posts": [
+    {
+     "day": "2026-12-14",
+     "format": "picture",
+     "audience": "MyAmeria users who must give a gift to their boss",
+     "goal": "a safe gift for the boss in two seconds; open MyAmeria → MyGift",
+     "idea": "the boss gift is risky; hand the choice over",
+     "question": "Ի՞նչ նվիրել ղեկավարին",
+     "promise": "նա ինքը կընտրի մինչև 5 բրենդից",
+     "angle": "the fear of a wrong gift to the boss",
+     "topic": "boss",
+     "headline_draft": "Նվեր ղեկավարին՝|առանց սխալվելու",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "up to 5 brands, the recipient chooses",
+       "have": "6 Jun, 11 Nov 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "the boss situation",
+       "have": "MyGift caption 27 Oct 2026"
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "look test «Չգիտե՞ս՝ ինչ նվիրել»",
+       "how": "one concrete person and the risk, not the general doubt"
+      }
+     ],
+     "id": "p1",
+     "rev": "b7cf3973"
+    },
+    {
+     "day": "2026-12-15",
+     "format": "picture",
+     "audience": "parents who want to thank a teacher",
+     "goal": "a thank-you with the child's own video, the teacher chooses the gift",
+     "idea": "the child's greeting plus a gift the teacher picks",
+     "question": "Ինչպե՞ս շնորհակալություն հայտնել ուսուցչին",
+     "promise": "բացիկ՝ երեխայի տեսանյութով, նվերը՝ իր ընտրությամբ",
+     "angle": "the personal greeting matters more than the object",
+     "topic": "teacher",
+     "headline_draft": "Շնորհակալություն|ուսուցչին",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "photo or video attached to the card",
+       "have": "25 Sep 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "teacher situation, the teacher chooses",
+       "have": "2 Oct, 28 Oct 2026"
+      },
+      {
+       "kind": "photo",
+       "need": "an object that says school",
+       "have": "mg05 book with a blue ribbon (stock, owner's yes)"
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "boss post",
+       "how": "warmth and the child's voice, not risk"
+      }
+     ],
+     "id": "p2",
+     "rev": "f6bec850"
+    },
+    {
+     "day": "2026-12-16",
+     "format": "picture",
+     "audience": "Armenians abroad with family or friends in Armenia",
+     "goal": "show that distance is no obstacle",
+     "idea": "you are far away, the gift still arrives",
+     "question": "Հեռո՞ւ ես",
+     "promise": "նվերը կհասնի Հայաստանում գտնվող մարդուն",
+     "angle": "distance",
+     "topic": "from abroad",
+     "headline_draft": "Հեռու ես,|իսկ նվերը՝ ժամանակին",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "can be sent from anywhere to someone in Armenia",
+       "have": "8 Oct, 5 Nov 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "link by messenger or e-mail",
+       "have": "25 Sep 2026"
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "teacher post",
+       "how": "the giver is away; the link travels, not a box"
+      }
+     ],
+     "id": "p3",
+     "rev": "537d028f"
+    },
+    {
+     "day": "2026-12-17",
+     "format": "picture",
+     "audience": "office teams doing Secret Santa before New Year",
+     "goal": "Secret Santa without guessing",
+     "idea": "you drew a name you hardly know",
+     "question": "Secret Santa-ում քեզ անծանոթ մարդ ընկա՞վ",
+     "promise": "ընտրիր գումարն ու բրենդները, նվերը թող ինքն ընտրի",
+     "angle": "the drawn name you do not know",
+     "topic": "Secret Santa",
+     "headline_draft": "Secret Santa-ում|անծանո՞թ մարդ ընկավ",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "Secret Santa situation",
+       "have": "MyGift caption 24 Nov 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "amount 3,000–100,000 ֏, up to 5 brands",
+       "have": "3 Apr, 11 Nov 2026"
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "boss post",
+       "how": "a stranger, a team game, a set amount"
+      }
+     ],
+     "id": "p4",
+     "rev": "a7b643e7"
+    },
+    {
+     "day": "2026-12-18",
+     "format": "carousel",
+     "audience": "MyAmeria users who have never sent a MyGift",
+     "goal": "show how it works in three pages",
+     "idea": "the card fills step by step",
+     "question": "Ինչպե՞ս է աշխատում MyGift-ը",
+     "promise": "մի քանի րոպեում՝ առիթ, գումար, բրենդներ, հղում",
+     "angle": "how-to",
+     "topic": "how it works",
+     "headline_draft": "MyGift-ը՝ 4 քայլով",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "7 occasions",
+       "have": "25 Sep 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "3,000–100,000 ֏; up to 5 of 150+ brands",
+       "have": "3 Apr 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "link by messenger or e-mail; MyAmeria → Apps → MyGift",
+       "have": "25 Sep, 2 Oct 2026"
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "MyGift 2 Oct how-to with phones",
+       "how": "no phone mock-up: the card itself shows each step"
+      }
+     ],
+     "id": "p5",
+     "rev": "3f372082"
+    },
+    {
+     "day": "2026-12-19",
+     "format": "simple",
+     "audience": "givers worried the gift will not be used in time",
+     "goal": "remove the doubt about time",
+     "idea": "the recipient does not have to hurry",
+     "question": "Իսկ եթե չհասցնի՞",
+     "promise": "նվերն ակտիվ է մեկ տարի",
+     "angle": "time",
+     "topic": "valid one year",
+     "headline_draft": "Նվերն ակտիվ է|մեկ տարի",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "active for one year; QR at chosen outlets",
+       "have": "25 Sep 2026"
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "all five above",
+       "how": "a plain text post, one fact"
+      }
+     ],
+     "id": "p6",
+     "rev": "0ae6bee2"
+    }
+   ],
+   "parent": null,
+   "made_by": "planner",
+   "created": "2026-12-09T17:38:11+00:00",
+   "status": "sent",
+   "problems_left": []
+  }
+ ],
+ "approved": null,
+ "approvals": [],
+ "seen_updates": [],
+ "outbox": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T17:38:11+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա MyGift-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 6 փոստ (տարբերակ 1)։\n\n1 · Երկուշաբթի, 14 դեկտեմբերի · Նկար\n«Նվեր ղեկավարին՝|առանց սխալվելու»\nthe boss gift is risky; hand the choice over\n\n2 · Երեքշաբթի, 15 դեկտեմբերի · Նկար\n«Շնորհակալություն|ուսուցչին»\nthe child's greeting plus a gift the teacher picks\n\n3 · Չորեքշաբթի, 16 դեկտեմբերի · Նկար\n«Հեռու ես,|իսկ նվերը՝ ժամանակին»\nyou are far away, the gift still arrives\n\n4 · Հինգշաբթի, 17 դեկտեմբերի · Նկար\n«Secret Santa-ում|անծանո՞թ մարդ ընկավ»\nyou drew a name you hardly know\n\n5 · Ուրբաթ, 18 դեկտեմբերի · Կարուսել (3 էջ)\n«MyGift-ը՝ 4 քայլով»\nthe card fills step by step\n\n6 · Շաբաթ, 19 դեկտեմբերի · Պարզ փոստ՝ առանց նկարի\n«Նվերն ակտիվ է|մեկ տարի»\nthe recipient does not have to hurry\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:mygift:2026-12-14-r2:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p1"
+       },
+       {
+        "text": "✏️ Փոխել 2",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p2"
+       },
+       {
+        "text": "✏️ Փոխել 3",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p3"
+       },
+       {
+        "text": "✏️ Փոխել 4",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p4"
+       },
+       {
+        "text": "✏️ Փոխել 5",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p5"
+       },
+       {
+        "text": "✏️ Փոխել 6",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p6"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p1"
+       },
+       {
+        "text": "🔁 Փոխարինել 2",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p2"
+       },
+       {
+        "text": "🔁 Փոխարինել 3",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p3"
+       },
+       {
+        "text": "🔁 Փոխարինել 4",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p4"
+       },
+       {
+        "text": "🔁 Փոխարինել 5",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p5"
+       },
+       {
+        "text": "🔁 Փոխարինել 6",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p6"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "brand",
+   "plan_v": 1
+  }
+ ],
+ "rejected": [],
+ "briefs": {},
+ "builds": {},
+ "returned": {},
+ "log": [
+  {
+   "at": "2026-12-09T17:38:11+00:00",
+   "event": "request-plan",
+   "local": "2026-12-09T21:38+04:00",
+   "history_items": 1,
+   "level": "production",
+   "formats": [
+    "picture",
+    "picture",
+    "picture",
+    "picture",
+    "carousel",
+    "simple"
+   ]
+  }
+ ],
+ "model": "handoff"
+}

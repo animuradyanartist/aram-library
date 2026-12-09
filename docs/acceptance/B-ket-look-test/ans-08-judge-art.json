@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "seen_at": ["full", "320"],
+  "first_seen": "The bright blue foam block in the centre held between her two hands behind her back, then the brick-red two-line headline on the cream wall above her elbow.",
+  "slides": [
+    {
+      "slide": 1,
+      "scores": {
+        "concept": {
+          "score": 8,
+          "evidence": "The real class photo does the explaining: one hand comes over the shoulder and grips the top of the blue block, the other comes from below and holds its bottom, and the hands do not touch. The block literally fills the gap the headline asks about, so nothing is decoration. It is a literal photo-plus-caption idea, not a surprising one, which is why it is not a 9."
+        },
+        "brand": {
+          "score": 8,
+          "evidence": "This matches the recorded e2 look: the photo keeps its daylight with no wash; the headline is a centred regular serif in brick red #9A3826 with one slanted word «Բլոկը»; KET YOGA STUDIO sits small and spaced at top centre; the footer has the address on the left and the phone on the right in small spaced caps. It sits beside the Moksae and Kamala Rose references (serif type on a warm daylight room photo) without copying them, and it does not look like Nish, RS or AS. The rings are not used, which is fine for a single picture."
+        },
+        "composition": {
+          "score": 7,
+          "evidence": "The hierarchy works: headline on the wall, block at the optical centre, her face in profile and both hands free of type. Three things weaken it. (1) The blurred second student on the right, in a red top with her own blue block cut off at the frame edge (x~1050, y~440-630), pulls the eye away as a second focal point. (2) The headline's ends touch busy areas: «Ձ» starts beside the yellow pot on the shelf, and «ում» runs onto the blurred green plant, where the red loses contrast. (3) In the footer, the white address runs from light wood floor onto her black top and her bare arm, so «ԾԱՐԱՎ» is low-contrast on the pale floor. The phone number ends about 10 px from her lower fingers."
+        },
+        "format": {
+          "score": 8,
+          "evidence": "One photo, one moment, one message. A single picture post fits here: the whole point is visible in one frame, and a carousel would add nothing."
+        },
+        "hook": {
+          "score": 7,
+          "evidence": "At 320 px the blue block and the hands read at once, and «Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի» is readable but small (cap height about 8 px). The ՞ on «չե՞ն» turns into a dark dot at that size. Even so, a stranger gets 'hands don't reach, the block helps' within about two seconds. I checked the Armenian letter by letter: Ձ-ե-ռ-ք-ե-ր-դ, չ-ե-՞-ն, հ-ա-ս-ն-ո-ւ-մ, Բ-լ-ո-կ-ը, կ-օ-գ-ն-ի are all correct, with capital Բ and the ՞ in place."
+        }
+      },
+      "defects": [
+        {
+          "element": "footer address «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5»",
+          "problem": "The white small caps run from pale wood floor onto her black top and bare arm, so the contrast keeps changing and «ԾԱՐԱՎ» almost disappears on the light floor.",
+          "fix": "Add a very soft warm-brown rgb(58,32,18) edge tone only along the bottom ~140 px (the tone the identity allows behind text), or move the footer up slightly so it sits on a single ground. Keep the phone clear of her lower fingers."
+        },
+        {
+          "element": "headline ends",
+          "problem": "«ում» at the right end overlaps the blurred green plant and «Ձ» at the left sits next to the yellow shelf pot, so the red line touches busy colour at both ends.",
+          "fix": "Set the headline about 6-8% narrower (or 76 px instead of the current size) so both lines stay inside the clean cream wall between the shelf and the plant."
+        },
+        {
+          "element": "second student, right edge",
+          "problem": "Her red top and the second blue block cut off at the frame edge compete with the main block and split attention.",
+          "fix": "Crop about 4-6% tighter from the right, or shift the crop slightly left, so the cut-off block leaves the frame and the only blue block is the hero."
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

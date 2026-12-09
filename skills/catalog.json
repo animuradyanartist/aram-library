@@ -1,11 +1,11 @@
 {
- "_comment": "Skills Aram may load when he makes a post. kit/new_post.py reads this file at run time; `use_when` is matched against the post format.",
+ "_comment": "Design knowledge the ART DIRECTOR reads, by format (kit/brand.py catalog()). These are craft references, not renderers: every post is rendered by kit/make.py through kit/aram_flow.py.",
  "skills": [
   {
    "id": "canvas-design",
    "path": "skills/vendor/canvas-design",
    "entry": "SKILL.md",
-   "adapter": "skills/aram-posts/adapters/canvas-design.md",
+   "adapter": "skills/aram-craft/adapters/canvas-design.md",
    "use_when": [
     "picture",
     "carousel"
@@ -23,29 +23,33 @@
     "references/angles.md",
     "references/card-types.md"
    ],
-   "adapter": "skills/aram-posts/adapters/carousel-skill.md",
+   "adapter": "skills/aram-craft/adapters/carousel-skill.md",
    "use_when": [
     "carousel"
    ],
-   "role": "slide structure (angle, card script), preflight, assembly and export of the slides",
-   "scripts": {
-    "preflight": "scripts/preflight.py",
-    "render": "scripts/render_carousel.py",
-    "review": "scripts/build_review.py"
-   },
+   "role": "slide structure: angles, the card script, what each slide adds; rendered by kit/make.py like every post",
    "source": "https://github.com/moihars/carousel-skill",
    "commit": "4f2f5114aa74d3eb425cbef4db8bc5f565a37a89",
    "licence": "MIT"
   }
  ],
- "_comment_roles": "Aram's three specialists of the weekly flow (kit/aram_flow.py). Kept apart from `skills` (the design skills kit/new_post.py loads by format).",
+ "_comment_roles": "The ONE chain (WORKFLOW.md): onboarding, then three specialists, then the reviewers. Code: kit/aram_flow.py.",
  "roles": [
+  {
+   "id": "aram-onboarding",
+   "path": "skills/aram-onboarding",
+   "entry": "SKILL.md",
+   "order": 0,
+   "code": "kit/gate.py, kit/aram_flow.py onboarding / request --look-test / approve-look",
+   "hands_to": "aram-planner",
+   "hands_over": "brands/<brand>/onboarding.json with O1–O6 evidence"
+  },
   {
    "id": "aram-planner",
    "path": "skills/aram-planner",
    "entry": "SKILL.md",
    "order": 1,
-   "code": "kit/aram_flow.py: run_sunday, plan_week, replan_post, handle_update",
+   "code": "kit/aram_flow.py: start_plan, run_sunday, request, replan_post, handle_update",
    "hands_to": "aram-architect",
    "hands_over": "the approved plan version (state.approved)"
   },
@@ -65,12 +69,22 @@
    "order": 3,
    "code": "kit/aram_flow.py: build_post",
    "uses": [
+    "skills/aram-craft",
     "canvas-design",
     "carousel-skill",
     "kit/make.py"
    ],
+   "hands_to": "aram-review",
+   "hands_over": "rendered slides, caption, decisions"
+  },
+  {
+   "id": "aram-review",
+   "path": "skills/aram-review",
+   "entry": "SKILL.md",
+   "order": 4,
+   "code": "kit/quality.py (called by build_post)",
    "hands_to": "the brand (dry outbox)",
-   "hands_over": "preview, caption, final files; a separate publish approval"
+   "hands_over": "reviews.json; a post that passes goes to a separate publish approval"
   }
  ]
 }

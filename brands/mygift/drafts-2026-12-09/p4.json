@@ -1,0 +1,128 @@
+{
+ "posts": [
+  {
+   "name": "p4",
+   "t": "flat",
+   "bg": "#6DCF39",
+   "ink": "#173F0E",
+   "brand_ink": "#173F0E",
+   "chrome_ink": "#173F0E",
+   "ref": {
+    "file": "01-pointiti-egift.png",
+    "takes": "a pile of flat overlapping gifts cut by the frame edges, bows drawn as radiating bars"
+   },
+   "giftcards": [
+    {
+     "x": 560,
+     "y": 690,
+     "w": 620,
+     "h": 490,
+     "r": 36,
+     "bg": "#173F0E",
+     "ribbon": "#FFFFFF",
+     "band": 0.4,
+     "band_w": 46,
+     "tilt": 0,
+     "bow": 1.1,
+     "bow_style": "rays",
+     "rays": 7
+    },
+    {
+     "x": -90,
+     "y": 770,
+     "w": 640,
+     "h": 410,
+     "r": 36,
+     "bg": "#9ED67A",
+     "ribbon": "#FFFFFF",
+     "band": 0.62,
+     "band_w": 46,
+     "tilt": 0,
+     "bow": 1.0,
+     "bow_style": "rays",
+     "rays": 6
+    },
+    {
+     "x": 250,
+     "y": 860,
+     "w": 620,
+     "h": 310,
+     "r": 36,
+     "bg": "#FFFFFF",
+     "ribbon": "#173F0E",
+     "band": 0.16,
+     "band_w": 44,
+     "tilt": 0,
+     "bow": 1.0,
+     "bow_style": "rays",
+     "rays": 7,
+     "tiles": 5,
+     "tile": "#9ED67A",
+     "tile_px": 64,
+     "tile_gap": 14,
+     "label": "MyGift",
+     "label_px": 30,
+     "label_gap": 60,
+     "label_ink": "#173F0E"
+    }
+   ],
+   "type_blocks": [
+    {
+     "role": "head",
+     "text": "Secret Santa-ում|անծանո՞թ մարդ ընկավ",
+     "box": [
+      76,
+      170,
+      928
+     ],
+     "size": 72,
+     "align": "left",
+     "ink": "#173F0E"
+    },
+    {
+     "role": "sub",
+     "text": "Ընտրիր գումարն ու մինչև 5 բրենդ,|նվերը թող ինքն ընտրի",
+     "box": [
+      76,
+      410,
+      928
+     ],
+     "size": 42,
+     "align": "left",
+     "ink": "#173F0E"
+    }
+   ],
+   "cta": "MyAmeria → Apps → MyGift",
+   "cta_x": 76,
+   "cta_bg": "#173F0E",
+   "cta_ink": "#6DCF39"
+  }
+ ],
+ "caption": "Secret Santa-ում անծանո՞թ մարդ ընկավ 🎅\n\nՈչ մի խնդիր։ MyGift-ով ընտրում ես գումարը՝ 3,000-ից մինչև 100,000 ֏, նշում մինչև 5 բրենդ, իսկ նվերը ստացողն ընտրում է ինքը։\n\nMyGift-ը հասանելի է Ամերիաբանկի MyAmeria հավելվածում՝ Apps բաժնում 💚",
+ "own_wording": [
+  "Secret Santa-ում անծանո՞թ մարդ ընկավ",
+  "Ընտրիր գումարն ու մինչև 5 բրենդ, նվերը թող ինքն ընտրի",
+  "caption from MyGift's caption facts"
+ ],
+ "decisions": {
+  "alternatives": [
+   {
+    "name": "A",
+    "reading_order": "headline, picture, action",
+    "weakness": "—"
+   },
+   {
+    "name": "B",
+    "reading_order": "picture first",
+    "weakness": "weaker hook"
+   },
+   {
+    "name": "C",
+    "reading_order": "type only",
+    "weakness": "no idea in the picture"
+   }
+  ],
+  "chosen": "A",
+  "reason": "a pile of flat overlapping gifts cut by the frame edges, bows drawn as radiating bars"
+ }
+}

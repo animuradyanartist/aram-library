@@ -1,0 +1,180 @@
+{
+ "version": 2,
+ "brand": "mygift",
+ "research": {
+  "report": "docs/plans/mygift-research.md",
+  "read_at": "2026-12-09",
+  "by": "Claude (Claude in Chrome, read-only): every grid post of the profile read via its page description",
+  "profile_post_count": 29,
+  "profile_post_count_seen": "instagram.com/mygift_egifting_platform header, 9 Dec 2026: \"29 posts\"",
+  "own_posts": [
+   "https://www.instagram.com/mygift_egifting_platform/reel/Dd_ilFMsMcT/",
+   "https://www.instagram.com/mygift_egifting_platform/reel/DgpkFkqJj0n/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DgaJoL3kbea/",
+   "https://www.instagram.com/mygift_egifting_platform/reel/DgINCLqhF0K/",
+   "https://www.instagram.com/ameriabank/reel/Df5C7YFhL2s/",
+   "https://www.instagram.com/mygift_egifting_platform/p/Dfw-EaGlvic/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DfmpyQslkTO/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DfZEHIOljYP/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DfDKOAYo0qq/",
+   "https://www.instagram.com/mygift_egifting_platform/reel/DfAMB--DFn2/",
+   "https://www.instagram.com/mygift_egifting_platform/reel/De4h0G5AAeS/",
+   "https://www.instagram.com/mygift_egifting_platform/p/De1L8WEFYnQ/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DewroPYFd_6/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DecglMfIAuI/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DeThMPMm_2b/",
+   "https://www.instagram.com/mygift_egifting_platform/reel/DeO1XsqivJA/",
+   "https://www.instagram.com/mygift_egifting_platform/p/Dd_k41hDR_q/",
+   "https://www.instagram.com/mygift_egifting_platform/p/Dd_g5HzjUMj/",
+   "https://www.instagram.com/mygift_egifting_platform/p/Dd_SRiAjeea/",
+   "https://www.instagram.com/ameriabank/p/Dd85QBKiUW1/",
+   "https://www.instagram.com/mygift_egifting_platform/p/DdtUf4xDcld/",
+   "https://www.instagram.com/ameriabank/p/DdWPKeyDcSv/",
+   "https://www.instagram.com/ameriabank/reel/Dcfu-hfAZoy/",
+   "https://www.instagram.com/ameriabank/p/DcJT1tFiLUb/",
+   "https://www.instagram.com/ameriabank/p/DaDU2L1CMZS/",
+   "https://www.instagram.com/ameriabank/p/DZPDsfTAfM9/",
+   "https://www.instagram.com/ameriabank/p/DY6yQk5jTPp/",
+   "https://www.instagram.com/ameriabank/p/DYopgPDGsYL/",
+   "https://www.instagram.com/ameriabank/p/DWrSA5ZDBQQ/"
+  ],
+  "competitors": [
+   "https://www.instagram.com/yerevan_mall/",
+   "https://www.instagram.com/dalma_garden_mall/",
+   "https://www.instagram.com/megamall_armenia/",
+   "https://www.instagram.com/unibankojsc/",
+   "https://www.instagram.com/acbabank/",
+   "https://www.instagram.com/element.am/",
+   "https://www.instagram.com/amio.bank/",
+   "https://www.instagram.com/ameriabank/"
+  ],
+  "fewer_posts_approval": {
+   "by": "owner",
+   "at": "2026-12-09",
+   "words": "Yes, 29 is enough",
+   "context": "asked: the account has only 29 posts and the gate needs 40; record that all 29 count as enough"
+  }
+ },
+ "draft_plan": "docs/plans/mygift-plan.md",
+ "photos": {
+  "folder": "photos/stock/mygift",
+  "stock_approval": {
+   "by": "owner",
+   "at": "2026-12-09",
+   "words": "use ara stocki nkarner",
+   "rule": "each stock photo is used only for what it really shows (a dinner table, a wedding cake, a classroom, a living room); never presented as a MyGift customer, partner shop or real event"
+  }
+ },
+ "references": {
+  "notes": "brands/mygift/refs/deep/notes.md",
+  "queries": [
+   "e-gift card instagram post design",
+   "fintech bank app instagram post campaign",
+   "gift voucher campaign poster typography brand",
+   "monzo starling revolut instagram ad design",
+   "gift box bold flat colour poster minimal brand campaign",
+   "holiday gift guide instagram carousel brand editorial"
+  ],
+  "items": [
+   {
+    "url": "https://www.pinterest.com/pin/976788606699779822/",
+    "files": [
+     "brands/mygift/refs/deep/01-pointiti-egift.png"
+    ],
+    "principle": "flat geometric gift boxes, bows as bars, 4 flat colours, the logo on the box"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/1088041591263824488/",
+    "files": [
+     "brands/mygift/refs/deep/02-headspace-gift.png"
+    ],
+    "principle": "one heavy rounded sans line in brand colour; one huge flat gift box rising from the bottom"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/683491680990000272/",
+    "files": [
+     "brands/mygift/refs/deep/03-snitch-giftcard.png"
+    ],
+    "principle": "the promise said from the giver's doubt (\"Can't decide? Let them.\"); the card is the hero"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/46302702412603886/",
+    "files": [
+     "brands/mygift/refs/deep/04-monzo-new-way.png"
+    ],
+    "principle": "heavy sans flush left in brand colour; photo in a rounded panel"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/1137933030886182330/",
+    "files": [
+     "brands/mygift/refs/deep/05-monzo-card-type.png"
+    ],
+    "principle": "flat brand field, heavy sans, the card overlapping the words"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/949415165205751915/",
+    "files": [
+     "brands/mygift/refs/deep/06-revolut-duo-hands.png"
+    ],
+    "principle": "two hands from opposite edges: giving and receiving"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/1013450722411564659/",
+    "files": [
+     "brands/mygift/refs/deep/07-bitesbanq-gift.png"
+    ],
+    "principle": "a bank's gift message: two-weight sans headline, flat gift box in the bank's green"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/324822191899115318/",
+    "files": [
+     "brands/mygift/refs/deep/08-greystaple-giftcard.png"
+    ],
+    "principle": "the card inside an open box; small headline top-left"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/61150508827958202/",
+    "files": [
+     "brands/mygift/refs/deep/09-thredup-unwrap.png"
+    ],
+    "principle": "carousel cover asking to swipe and \"unwrap\"; flat cards on a calm field"
+   },
+   {
+    "url": "https://www.pinterest.com/pin/4591631013386366528/",
+    "files": [
+     "brands/mygift/refs/deep/10-wrapped-box-type.png"
+    ],
+    "principle": "the headline printed ON the object"
+   }
+  ]
+ },
+ "look": {
+  "source": "brand_research_and_references",
+  "concept": "«Ընտրությունը ներսում է»: the gift is a choice; one flat MyGift card with a bow and five blank tiles (up to 5 brands) carries every post",
+  "typeface": "Noto Sans Armenian 800, width 100%, flush left, sentence case, 72-88 px; sub 400 at 34-38 px; name «MyGift» in 800",
+  "graphic_device": "the flat MyGift card (engine giftcard): white rounded card, dark-green ribbon wrapping it both ways with a solid flat bow at the crossing, five blank tiles, tilted -5°",
+  "distinction": "only brand on a flat lime field with a drawn object; no photo needed; Noto Sans 800 headline used by no other brand (Ket uses Noto Sans only for small labels)",
+  "colour_logic": "logo lime #6DCF39 (measured, approximate) as the field; #173F0E (logo green darkened) for type and ribbon; white card; #9ED67A tiles (#DDF3CF was invisible at 320 px in the 9 Dec look test)",
+  "layout_rules": "headline top half on the field, card lower half, never under type; stock photos only as an inset showing an occasion",
+  "carousel_rules": "cover = closed card + question; inner slides = the card step by step (occasion, amount, brands, link); last = MyAmeria → Apps → MyGift",
+  "avoid": "phone mock-ups, gradients, stock people with boxes, partner logos, ended promotions (1000 AMP, Eventhub), giant type"
+ },
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "at": "2026-12-09T17:37:56+00:00",
+  "verdict": "Approve the look\n(9 Dec 2026, in chat, after seeing look test v2 held at 8/10 with two open points: thin sub at 320 px, tile colour #9ED67A)",
+  "words_file": "brands/mygift/onboarding/owner-look-2026-12-14-r1.txt",
+  "run": "2026-12-14-r1",
+  "accepted_held": true,
+  "test_images": [
+   "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/p1.png"
+  ],
+  "phone_images": [
+   "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/p1-320w.png"
+  ],
+  "reviews": [
+   "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/reviews.json"
+  ]
+ }
+}

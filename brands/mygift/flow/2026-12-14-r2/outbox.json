@@ -1,0 +1,81 @@
+{
+ "dry_run": true,
+ "note": "Nothing here was sent. A real sender must deliver these.",
+ "messages": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T17:38:11+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա MyGift-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 6 փոստ (տարբերակ 1)։\n\n1 · Երկուշաբթի, 14 դեկտեմբերի · Նկար\n«Նվեր ղեկավարին՝|առանց սխալվելու»\nthe boss gift is risky; hand the choice over\n\n2 · Երեքշաբթի, 15 դեկտեմբերի · Նկար\n«Շնորհակալություն|ուսուցչին»\nthe child's greeting plus a gift the teacher picks\n\n3 · Չորեքշաբթի, 16 դեկտեմբերի · Նկար\n«Հեռու ես,|իսկ նվերը՝ ժամանակին»\nyou are far away, the gift still arrives\n\n4 · Հինգշաբթի, 17 դեկտեմբերի · Նկար\n«Secret Santa-ում|անծանո՞թ մարդ ընկավ»\nyou drew a name you hardly know\n\n5 · Ուրբաթ, 18 դեկտեմբերի · Կարուսել (3 էջ)\n«MyGift-ը՝ 4 քայլով»\nthe card fills step by step\n\n6 · Շաբաթ, 19 դեկտեմբերի · Պարզ փոստ՝ առանց նկարի\n«Նվերն ակտիվ է|մեկ տարի»\nthe recipient does not have to hurry\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:mygift:2026-12-14-r2:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p1"
+       },
+       {
+        "text": "✏️ Փոխել 2",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p2"
+       },
+       {
+        "text": "✏️ Փոխել 3",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p3"
+       },
+       {
+        "text": "✏️ Փոխել 4",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p4"
+       },
+       {
+        "text": "✏️ Փոխել 5",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p5"
+       },
+       {
+        "text": "✏️ Փոխել 6",
+        "callback_data": "change:mygift:2026-12-14-r2:1:p6"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p1"
+       },
+       {
+        "text": "🔁 Փոխարինել 2",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p2"
+       },
+       {
+        "text": "🔁 Փոխարինել 3",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p3"
+       },
+       {
+        "text": "🔁 Փոխարինել 4",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p4"
+       },
+       {
+        "text": "🔁 Փոխարինել 5",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p5"
+       },
+       {
+        "text": "🔁 Փոխարինել 6",
+        "callback_data": "replace:mygift:2026-12-14-r2:1:p6"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "brand",
+   "plan_v": 1
+  }
+ ]
+}

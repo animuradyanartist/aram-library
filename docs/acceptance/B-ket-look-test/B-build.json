@@ -1,0 +1,150 @@
+{
+ "post": "p1",
+ "result": "held: defects left after the allowed fixes",
+ "files": [
+  "brands/ket/flow/2026-12-14-r2/package/p1-cf79d53e/p1.png"
+ ],
+ "checks": [
+  "facts guard (numbers, prices, «ԵՒ», image and caption)",
+  "own-photo check",
+  "kit/make.py automatic checks: CHECKS OK: 4 text boxes, 1 pictures",
+  "verification after fix 2 (handoff): 27 defects"
+ ],
+ "defects_left": [
+  {
+   "element": "verify: headline punctuation",
+   "problem": "The brief requires «՞» on «չե՞ն». The headline now reads «չեն հասնում։», a statement. That tells the viewer as a fact that their hands don't reach, instead of asking.",
+   "fix": "Restore «Ձեռքերդ իրար չե՞ն հասնում» with «՞» set in the same Noto Serif Armenian weight 400, and drop the «։»."
+  },
+  {
+   "element": "verify: headline line breaks",
+   "problem": "«Ձեռքերդ իրար / չեն հասնում։» breaks inside the clause; the meaningful break is question / answer.",
+   "fix": "Set the question on one or two balanced lines (e.g. «Ձեռքերդ իրար / չե՞ն հասնում») and keep «Բլոկը կօգնի» on its own line, so the meaning is clear; or narrow the width so the question fits in two lines."
+  },
+  {
+   "element": "verify: footer legibility",
+   "problem": "«ԳՐԻՐ ՄԵԶ» and the phone are brick red at about 22 px on mid-tone wood, about 5-6 px tall at 320 px, so they barely read.",
+   "fix": "Raise the footer to the top of the 21-29 px range and use cream #F6E9DA with a very soft rgb(58,32,18) tone only behind the footer strip, or use a darker brown that contrasts with the wood."
+  },
+  {
+   "element": "verify: footer address",
+   "problem": "The address was dropped, which breaks the brand's footer rule (address left, phone right).",
+   "fix": "Put «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» back at the bottom left on one ground, legible, with the same treatment as the phone."
+  },
+  {
+   "element": "verify: right edge crop",
+   "problem": "The second student's red top and a second blue block are cut by the right edge (x ~1050-1080) and compete with the hero block.",
+   "fix": "Crop 4-6% tighter from the right, or shift the crop left, so the second block leaves the frame."
+  },
+  {
+   "element": "verify: caption fact",
+   "problem": "«Մեր դասերը ոգեշնչված են Այենգարի մեթոդով» says all classes are Iyengar-inspired; the bio lists hatha, restorative, integrative and youth yoga too.",
+   "fix": "«Մեր Այենգարից ոգեշնչված դասերին բլոկը միացնում է ձեռքերը…»."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: type: footer white caps low contrast, address crosses objects",
+   "fix": "The footer is now brick red instead of white, and the address is gone. But red caps about 22 px tall on mid-tone wood are still weak: at 320 px «ԳՐԻՐ ՄԵԶ» and the phone are about 5-6 px tall and need a zoom to read."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: photo: heavy «՞» on «չե՞ն»",
+   "fix": "The heavy glyph is gone, but only because the question mark was removed: line 2 now reads «չեն հասնում։» with a full stop. The approved brief checklist requires «՞» on «չե՞ն». The headline changed from a question to a statement without the brief being revised."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: facts: caption «Այենգարի մոտեցմամբ դասերին» overstates",
+   "fix": "The caption now says «Մեր դասերը ոգեշնչված են Այենգարի մեթոդով»: «inspired» is right, but it still says ALL our classes. The bio lists hatha, restorative, integrative and youth yoga beside the Iyengar-inspired classes. «Մեր դասերից շատերը» or «Այենգարից ոգեշնչված դասերին» would be accurate."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: facts: footer about 7 px at 320 px",
+   "fix": "In the 320 px image the phone and «ԳՐԻՐ ՄԵԶ» are still about 5-6 px tall, brick red on light wood, and barely legible."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: art: second student and second blue block cut off at the right edge",
+   "fix": "The crop is unchanged: the red top and a second blue block at x ~1050-1080, y ~440-630 are still sliced by the right frame edge and compete with the hero block."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 hook 7/10",
+   "fix": "Clearer (no plant clash, «իրար» added), but at 320 px the block still reads first and the medium serif needs a second look. Now 7."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 action 4/10",
+   "fix": "Improved by «ԳՐԻՐ ՄԵԶ» + phone, but both are tiny and low contrast at 320 px. Now 6."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 typography 7/10",
+   "fix": "The type is cleaner, but the required «՞» was dropped and the break «իրար / չեն հասնում։» splits the phrase mid-thought. Now 7."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 craft 6/10",
+   "fix": "No tone, clean headline zone, but the right-edge crop of the second student is unchanged and the footer contrast is weak. Now 7."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 copy_truth 6/10",
+   "fix": "«իրար» fixed and the caption is more natural, but the caption still generalises Iyengar to all classes, and the headline now tells the viewer as a fact that their hands don't reach. Now 7."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 concept 8/10",
+   "fix": "Same literal photo-plus-line idea; honest and clear, not surprising. Still 8."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 brand 8/10",
+   "fix": "The type and colour match e2, but the footer no longer follows the recorded 'address left, phone right' rule. Now 7."
+  },
+  {
+   "element": "verify",
+   "problem": "judge defect still open: slide 1 mean 6.78 below 9",
+   "fix": "The new mean is 7.22."
+  },
+  {
+   "element": "slide 1 hook",
+   "problem": "7/10, below 9: At 320 px the three red lines «Ձեռքերդ իրար / չեն հասնում։ / Բլոկը կօգնի» are readable on clean cream wall, and the photo shows the answer. But the line is medium weight, cap height about 12 px, and the blue block takes the first glance.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 concept",
+   "problem": "8/10, below 9: One hand comes over the shoulder and one from below, they do not touch, and the blue block fills the gap. The photo literally is the message, but it is a straightforward photo-plus-caption idea.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 brand",
+   "problem": "7/10, below 9: This is the e2 look: centred Noto Serif Armenian in #9A3826, one slanted word «Բլոկը», KET YOGA STUDIO small and spaced at top centre, daylight photo with no wash. The footer, though, drops the address, which breaks the recorded 'address left, phone right' rule.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 typography",
+   "problem": "7/10, below 8: Read letter by letter: Ձեռքերդ իրար / չեն հասնում։ / Բլոկը (italic, capital Բ correct) կօգնի. No ԵՒ, «։» correct. But the brief's required «՞» on «չե՞ն» is gone, the break after «իրար» splits the clause, and «ԳՐԻՐ ՄԵԶ» is tiny.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 craft",
+   "problem": "7/10, below 8: The photo keeps its colour with no tone, and the headline sits cleanly on plain wall. But the second student's red top and second blue block are still cut at the right edge (x ~1050), and the red footer on mid-tone wood has low contrast.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 copy_truth",
+   "problem": "7/10, below 9: Spelling is correct and the phone matches the facts. The headline now states as fact that the viewer's hands don't reach (it was a question in the brief). The caption «Մեր դասերը ոգեշնչված են Այենգարի մեթոդով» still says all classes are Iyengar-inspired, while the bio lists several styles.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1 action",
+   "problem": "6/10, below 8: «ԳՐԻՐ ՄԵԶ» above «+374 93 228732» at the bottom right gives a next step, correctly quieter than the headline. At 320 px both are about 5-6 px red on wood and barely legible.",
+   "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+  },
+  {
+   "element": "slide 1",
+   "problem": "mean 7.22/10 is below 9",
+   "fix": "Raise the weakest dimensions."
+  }
+ ]
+}

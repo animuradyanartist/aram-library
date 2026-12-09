@@ -1,0 +1,74 @@
+{
+ "week": "ket flow 2026-12-14-r1 p1 (plan v1, brief 8b507541)",
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "k01",
+   "pos": "50% 100%",
+   "tone": {
+    "top": 0.5,
+    "th": 44,
+    "bot": 0,
+    "bh": 0,
+    "mid": 0
+   },
+   "foot": [
+    "",
+    ""
+   ],
+   "head": "Աթոռն էլ յոգայի մաս է",
+   "type_blocks": [
+    {
+     "role": "label",
+     "text": "ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ ԴԱՍԵՐ",
+     "box": [
+      76,
+      150,
+      928
+     ],
+     "size": 23,
+     "align": "center",
+     "ink": "#F6E9DA"
+    },
+    {
+     "role": "head",
+     "text": "Աթոռն էլ|*յոգայի* մաս է",
+     "box": [
+      76,
+      186,
+      928
+     ],
+     "size": 86,
+     "align": "center",
+     "ink": "#FFFFFF"
+    },
+    {
+     "role": "sub",
+     "text": "Աթոռը պահում է քեզ, դիրքը՝ հարմարվում",
+     "box": [
+      76,
+      424,
+      928
+     ],
+     "size": 33,
+     "align": "center",
+     "ink": "#FFFFFF"
+    },
+    {
+     "role": "label",
+     "text": "ԳՐԻՐ ՄԵԶ ԱՌԱՋԻՆ ԴԱՍԻ ՀԱՄԱՐ",
+     "box": [
+      76,
+      490,
+      928
+     ],
+     "size": 22,
+     "align": "center",
+     "ink": "#F6E9DA"
+    }
+   ],
+   "plan": "Wed 16 Dec, picture (look test): why chairs and props in Ket's classes"
+  }
+ ]
+}

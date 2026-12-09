@@ -5,12 +5,14 @@ Run: python -m unittest tests/test_aram_flow.py -v
 import datetime as dt, glob, json, os, shutil, sys, tempfile, unittest
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
-import aram_model, aram_flow as F
-import quality_gate
+import re
+import aram_model, aram_flow as F, quality
 
-def passing_review(n=1):
-    return {'ok': True, 'seen_at': ['full','320'], 'first_seen': 'synthetic fixture', 'defects': [],
-            'slides': [{'slide': i, 'scores': {k: {'score': 9, 'evidence': 'synthetic fixture'} for k in quality_gate.DIMENSIONS}, 'defects': []} for i in range(1,n+1)]}
+def passing_review(n, dims=tuple(quality.DIMENSIONS), score=9):
+    return {'ok': True, 'seen_at': ['full', '320'], 'first_seen': 'synthetic fixture', 'defects': [],
+            'slides': [{'slide': i, 'scores': {k: {'score': score, 'evidence': 'synthetic fixture'} for k in dims}, 'defects': []} for i in range(1, n + 1)]}
+
+FIXTURE = {'notes': 'test fixture', 'images': ['brands/test-cafe/refs/deep/r01.png'], 'look': {'concept': 'test'}, 'plan': None, 'photos_dir': 'photos/test-cafe/own', 'photo_rule': None, 'level': 'production', 'look_approved': True}
 
 
 WEEK = '2026-12-14'
@@ -54,8 +56,12 @@ class Fake:
                     'slides': [{'role': r, 'headline': p['headline_draft']} for r in ('cover', 'body', 'cta')] if p['format'] == 'carousel' else None,
                     'caption': 'c', 'main_visual': 'photo', 'reading_order': ['head'], 'check_for_art_director': ['headline readable']}
         if purpose in ('design', 'fix'):
-            return {'posts': [{'name': 'p1', 't': 'photo', 'photo': 'res005', 'pos': '50% 50%', 'tone': {'top': 0, 'bot': .6}, 'box': [76, 980, 900], 'size': 60, 'head': 'ՊԱՏՈՒՀԱՆԻ ՄՈՏ ՍԵՂԱՆԸ'}], 'caption': 'c'}
-        if purpose == 'check': return passing_review(len(images)//2)
+            return {'posts': [{'name': 'p1', 't': 'photo', 'photo': 'res005', 'pos': '50% 50%', 'tone': {'top': 0, 'bot': .6}, 'box': [76, 980, 900], 'size': 60, 'head': 'ՊԱՏՈՒՀԱՆԻ ՄՈՏ ՍԵՂԱՆԸ', 'ref': {'file': 'r01.png', 'takes': 'headline low on the calm table edge'}}], 'caption': 'c'}
+        if purpose.startswith('judge-'):
+            dims = tuple(json.loads(re.search(r'Rubric \(score only these\): (\{.*?\})\n', text).group(1)))
+            n = int(re.search(r'(\d+) (?:images|slide images)', text).group(1)); n = n if purpose == 'judge-feed' else n // 2
+            return passing_review(n, dims, getattr(self, 'score', 9))
+        if purpose == 'verify': return dict(passing_review(len(images) // 2), verified=[])
         raise AssertionError(purpose)
 
 
@@ -64,6 +70,11 @@ def cb(n, data): return {'update_id': n, 'callback_query': {'id': str(n), 'data'
 
 class Flow(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        p = patch('gate.require', side_effect=lambda root, brand, level='production': dict(FIXTURE, level=level))   # test-cafe is a test brand without onboarding evidence
+        p.start(); self.addCleanup(p.stop)
+        q = patch.object(quality, 'FRESH', quality.FRESH + ('fake',))      # the fake reviewer stands in for a fresh one here; test_authored_reviews_never_deliver checks the real rule
+        q.start(); self.addCleanup(q.stop)
         self.tmp = tempfile.mkdtemp(); F.STATE_ROOT = self.tmp + '/'
         self.cfg = {'owner_chat_id': None, 'defaults': {'tz': 'Asia/Yerevan', 'sunday_hour': 10, 'formats': ['picture', 'carousel', 'simple']},
                     'brands': {'test-cafe': {'enrolled': True, 'chat_id': 77}}}
@@ -115,7 +126,7 @@ class Flow(unittest.TestCase):
 
     def test_architect_gets_the_approved_version(self):
         self.go(); F.handle_update(cb(1, f'change:test-cafe:{WEEK}:1:p2'), self.cfg)    # v2 exists, nothing approved yet
-        with self.assertRaises(SystemExit): F.make_briefs('test-cafe', WEEK, self.cfg)
+        with self.assertRaises((SystemExit, F.gate.WorkflowBlocked)): F.make_briefs('test-cafe', WEEK, self.cfg)
         F.handle_update(cb(2, f'approve:test-cafe:{WEEK}:2'), self.cfg); F.make_briefs('test-cafe', WEEK, self.cfg)
         texts = [t for p, t, _ in self.fake.seen if p == 'brief']
         self.assertTrue(all('version 2.' in t for t in texts)); self.assertTrue(any(NEW_P2['headline_draft'] in t for t in texts))
@@ -150,6 +161,42 @@ class Flow(unittest.TestCase):
         res = {x['post']: x['result'] for x in F.make_briefs('test-cafe', WEEK, self.cfg)}
         self.assertIn('returned to the planner', res['p2']); self.assertEqual(res['p1'], 'brief ready'); self.assertEqual(res['p3'], 'brief ready')
         st = self.st(); self.assertEqual(F.latest(st), 2); self.assertEqual(st['approved'], 1); self.assertIn('p2', st['returned'])
+
+    def test_authored_reviews_never_deliver(self):
+        from unittest.mock import patch
+        self.go(); F.handle_update(cb(1, f'approve:test-cafe:{WEEK}:1'), self.cfg); F.make_briefs('test-cafe', WEEK, self.cfg)
+        with patch.object(quality, 'FRESH', ('api', 'cli', 'handoff')):
+            built = F.build_post('test-cafe', WEEK, 'p1', self.cfg)
+        self.assertTrue(built['result'].startswith('held: the reviews were not from fresh reviewers'))
+        self.assertFalse([m for m in self.st()['outbox'] if m['key'].startswith('post:')])      # nothing offered for publishing
+
+    def test_low_scores_are_held_after_the_allowed_fix(self):
+        f = Fake(); f.score = 7; self.go(f)
+        F.handle_update(cb(1, f'approve:test-cafe:{WEEK}:1'), self.cfg); F.make_briefs('test-cafe', WEEK, self.cfg)
+        built = F.build_post('test-cafe', WEEK, 'p1', self.cfg)
+        self.assertEqual(built['result'], 'held: defects left after the allowed fixes')
+        purposes = [p for p, *_ in self.fake.seen]
+        self.assertEqual(sum(p.startswith('judge-') for p in purposes), 3)       # ONE judges round, at most three reviewers (owner, 9 Dec 2026)
+        self.assertEqual(purposes.count('fix'), quality.MAX_FIXES); self.assertEqual(purposes.count('verify'), quality.MAX_FIXES)
+
+    def test_build_without_approved_plan_is_held(self):
+        self.go()
+        with self.assertRaises(F.gate.WorkflowBlocked): F.build_post('test-cafe', WEEK, 'p1', self.cfg)
+
+    def test_request_goes_through_the_same_chain(self):
+        aram_model.set_fake(Fake(plan=[[PLAN[0]]]))
+        r = F.request('test-cafe', ['picture'], cfg=self.cfg, now=SUNDAY)
+        self.assertTrue(r['week'].startswith(WEEK + '-r')); self.assertIn('sent', r['result'])
+        st = F.load('test-cafe', r['week']); self.assertEqual(st['formats'], ['picture']); self.assertEqual(st['kind'], 'request')
+        with self.assertRaises(F.gate.WorkflowBlocked): F.build_post('test-cafe', r['week'], 'p1', self.cfg)   # not approved yet
+        for bad in (['package-6'], ['editorial template'], []):
+            with self.assertRaises(F.gate.WorkflowBlocked): F.request('test-cafe', bad, cfg=self.cfg, now=SUNDAY)
+        with self.assertRaises(F.gate.WorkflowBlocked): F.request('test-cafe', ['picture', 'carousel'], look_test=True, cfg=self.cfg, now=SUNDAY)
+
+    def test_new_post_button_routes_to_request(self):
+        aram_model.set_fake(Fake(plan=[[PLAN[0]]]))
+        r = F.handle_update({'update_id': 9, 'message': {'chat': {'id': 77}, 'text': '➕ Նոր փոստ'}}, self.cfg)
+        self.assertIn('-r', r['week']); self.assertEqual(F.load('test-cafe', r['week'])['formats'], ['picture'])
 
     def test_text_replies_are_understood(self):
         self.assertEqual(F.parse_text('երկրորդ պոստի թեման փոխեք', 3), {'action': 'replace', 'post': 'p2'})

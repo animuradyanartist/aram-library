@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "seen_at": ["full", "320"],
+  "first_seen": "At 320 px the centred serif headline «Աթոռն էլ յոգայի մաս է» on the warm orange-brown top reads first; below it a large grey-sleeved diagonal body with a mass of curly hair at lower left, which does not read as a person bending back over a chair.",
+  "slides": [
+    {
+      "slide": 1,
+      "scores": {
+        "concept": {
+          "score": 6,
+          "evidence": "The idea (a visible prop explains the method) is right, but the proof is weak: the chair under her hands is only a dark grey slab at the lower right (x ~780-1080, y ~1080-1350) with no legs or seat shape, so the claim is carried by the headline and the out-of-focus folding chairs in the background (right middle), not by the hero image."
+        },
+        "brand": {
+          "score": 8,
+          "evidence": "Matches the recorded Ket look exactly: KET YOGA STUDIO spaced serif top centre, spaced-caps label «ԱՅԵՆԳԱՐԻ ՄՈՏԵՑՄԱՄԲ», medium centred Noto Serif Armenian with one slanted word «յոգայի», warm brown tone only from the top, photo in its own orange colour, address left / phone right. It would sit beside the Salty Prana invite reference (01) without looking plainer; no rejected device (giant type, circle, b/w, gradient) is present."
+        },
+        "composition": {
+          "score": 6,
+          "evidence": "Text block sits cleanly on the soft curtain/wall zone and the middle band stays free, but the crop is too tight on the subject: her face is hidden and the head is cut by the bottom edge (lower-left hair), the back-bend arc is not legible, and the footer address «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» sits directly on the busy curly hair; the phone line sits just right of her fingers on the hand/chair area."
+        },
+        "format": {
+          "score": 7,
+          "evidence": "A single picture post is the right format for one object-and-claim idea; nothing is crammed in, one headline, one small line, facts at the bottom."
+        },
+        "hook": {
+          "score": 6,
+          "evidence": "Headline is readable at 320 px (about 20 px cap height) and the sub «Այն պահում է, որ դիրքը հարմարվի քեզ» is still legible, but a stranger in two seconds sees a blurred grey body rather than 'a woman held by a chair', so the picture does not confirm the words."
+        }
+      },
+      "defects": [
+        {
+          "element": "chair under the student's hands (lower right)",
+          "problem": "Reads as a flat dark grey slab, not a chair seat; the object that carries the whole claim is not recognisable at 320 px.",
+          "fix": "Re-crop wider/lower on k01 (or scale the photo down within the frame) so the chair seat edge and at least one chair leg or frame bar are visible at the right edge; if k01 cannot show it, choose a photo where the chair support is legible."
+        },
+        {
+          "element": "student's pose and head (lower left)",
+          "problem": "Face is hidden by hair and the upside-down head is cut by the bottom edge; at 320 px the back bend reads as an ambiguous grey diagonal mass, so the 'chair is holding her' first glance does not happen.",
+          "fix": "Pull the crop out (pos lower, less zoom) so the whole arc from hands to head sits inside the frame with a little floor below the head."
+        },
+        {
+          "element": "footer address «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5»",
+          "problem": "White spaced caps sit straight on the textured curly hair, the busiest area of the frame; legibility relies on luck and it competes with the subject.",
+          "fix": "Add a light warm-brown tone from the bottom edge only behind the footer line (as the top), or raise/shift the footer onto a calmer floor area after the re-crop."
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

@@ -1,0 +1,844 @@
+{
+ "brand": "mygift",
+ "week": "2026-12-14-r1",
+ "kind": "look-test",
+ "level": "look-test",
+ "formats": [
+  "picture"
+ ],
+ "request": null,
+ "tz": "Asia/Yerevan",
+ "chat_id": null,
+ "versions": [
+  {
+   "v": 1,
+   "posts": [
+    {
+     "day": "2026-12-16",
+     "format": "picture",
+     "audience": "MyAmeria users who have to give a gift and do not know what the person wants",
+     "goal": "make the core promise land in two seconds: you pick up to 5 brands, the recipient picks the gift; then open MyAmeria → MyGift",
+     "idea": "the doubt «what do I give?» answered by handing the choice over: a closed gift card with five empty places",
+     "question": "Չգիտե՞ս՝ ինչ նվիրել",
+     "promise": "Թող ինքն ընտրի",
+     "angle": "the giver's doubt, solved by letting go of the choice",
+     "topic": "the core promise: the recipient chooses",
+     "headline_draft": "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "up to 5 brands, the recipient chooses",
+       "have": "captions 6 Jun, 11 Nov, 7 Dec 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "where to find it",
+       "have": "MyAmeria → Apps → MyGift (3 Apr, 2 Oct 2026)"
+      }
+     ],
+     "unconfirmed": [
+      {
+       "what": "whether the bank's legal line must be on MyGift's own posts",
+       "why": "it is on the bank's posts, not on most of MyGift's own"
+      }
+     ],
+     "differs_from": [
+      {
+       "earlier": "MyGift 7 Dec «Ամանորյա լավագույն նվերը նա է, որն ընտրում է հենց ստացողը»",
+       "how": "same promise but without the season and without photos of people: the question a giver asks all year, answered by one object"
+      },
+      {
+       "earlier": "MyGift 2 Oct «Ինչպե՞ս ստեղծել անակնկալ» (how-to with phones)",
+       "how": "not how-to; one promise, no phone mock-up"
+      }
+     ],
+     "id": "p1",
+     "rev": "de268c19"
+    }
+   ],
+   "parent": null,
+   "made_by": "planner",
+   "created": "2026-12-09T17:17:03+00:00",
+   "status": "approved",
+   "problems_left": []
+  }
+ ],
+ "approved": 1,
+ "approvals": [
+  {
+   "v": 1,
+   "at": "2026-12-09T17:19:07+00:00",
+   "via": "button"
+  }
+ ],
+ "seen_updates": [
+  9004
+ ],
+ "outbox": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T17:17:03+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա MyGift-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 1 փոստ (տարբերակ 1)։\n\n1 · Չորեքշաբթի, 16 դեկտեմբերի · Նկար\n«Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի»\nthe doubt «what do I give?» answered by handing the choice over: a closed gift card with five empty places\n⚠ Հաստատեք՝ whether the bank's legal line must be on MyGift's own posts\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:mygift:2026-12-14-r1:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:mygift:2026-12-14-r1:1:p1"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:mygift:2026-12-14-r1:1:p1"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "owner",
+   "plan_v": 1
+  },
+  {
+   "id": "dry-2",
+   "key": "approved:v1",
+   "at": "2026-12-09T17:19:07+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
+   },
+   "to": "brand"
+  }
+ ],
+ "rejected": [],
+ "briefs": {
+  "p1": {
+   "rev": "de268c19",
+   "plan_v": 1,
+   "file": "briefs/p1-plan-v1-de268c19.json",
+   "model": "handoff",
+   "status": "ready",
+   "problems_left": []
+  }
+ },
+ "builds": {
+  "p1": {
+   "rev": "de268c19",
+   "plan_v": 1,
+   "model": "handoff",
+   "brief": "briefs/p1-plan-v1-de268c19.json",
+   "week_file": "brands/mygift/weeks/flow-2026-12-14-r1-p1-de268c19.json",
+   "editable_source": "brands/mygift/kit-flow-2026-12-14-r1-p1-de268c19/index.html",
+   "files": [
+    "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/p1.png"
+   ],
+   "caption": "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի 🎁\n\nMyGift-ով ընտրում ես առիթն ու գումարը, նշում մինչև 5 բրենդ և ավելացնում բարեմաղթանքդ։ Իսկ թե ինչ է նվերը, որոշում է ստացողը։\n\nՀղումն ուղարկիր ցանկացած մեսենջերով կամ էլ. փոստով։\n\nMyGift-ը հասանելի է Ամերիաբանկի MyAmeria հավելվածում՝ Apps բաժնում 💚",
+   "fixes": 2,
+   "steps": [
+    {
+     "attempt": 1,
+     "week_file": "brands/mygift/weeks/flow-2026-12-14-r1-p1-de268c19.json",
+     "checks_ran": [
+      "facts guard (numbers, prices, «ԵՒ», image and caption)",
+      "own-photo check",
+      "kit/make.py automatic checks: CHECKS OK: 5 text boxes, 1 pictures",
+      "judges round (feed, type, photo, facts, art; backends ['handoff']): 19 defects"
+     ],
+     "defects": [
+      {
+       "element": "feed: card tiles",
+       "problem": "The middle (third) of the five tiles is dark green with a white checkmark. The approved brief and identity require five blank tiles ('five empty places', 'tiles blank'). The checkmark also suggests one choice is already made, which blurs the 'you still have to choose' promise.",
+       "fix": "Render all five tiles blank in #DDF3CF with no check, as the approved giftcard device says."
+      },
+      {
+       "element": "feed: sub line",
+       "problem": "At 320 px the sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is about 11 px of 400-weight text. It is readable only on a close look, so the '5 brands' fact, which ties to the five tiles, is weak in the feed.",
+       "fix": "Keep the sub at the top of the 34-38 px range (38 px) or use 500 weight, so it holds at feed size."
+      },
+      {
+       "element": "type: card tiles",
+       "problem": "The third tile is filled dark green with a white tick. The approved brief calls for 'five empty places' and 'tiles blank'. The tick reads as 'one brand already chosen', which undercuts «Թող ինքն ընտրի» (the recipient is the one who chooses), and it is the strongest accent on the card at 320 px.",
+       "fix": "Make all five tiles the same blank #DDF3CF with no tick."
+      },
+      {
+       "element": "type: headline size",
+       "problem": "The measured cap height (about 65 px) points to a headline of about 88–91 px. That is at or slightly over the top of the brief's 80–88 px, so it is on the edge.",
+       "fix": "Set the headline to 84–86 px so it sits clearly inside the brief's range, then keep the same leading ratio."
+      },
+      {
+       "element": "photo: card tiles",
+       "problem": "The third tile is a dark filled square with a white check mark; the brief, first_glance and identity all require five blank tiles (the brands still to be chosen). A check says a choice is already made, which contradicts «Թող ինքն ընտրի».",
+       "fix": "Render all five tiles blank in #DDF3CF (same tone and size), no check mark."
+      },
+      {
+       "element": "photo: «MyGift» wordmark on the card",
+       "problem": "It sits right against the bow's right loop (≈10 px clearance), so the bow and the wordmark touch optically.",
+       "fix": "Move the card wordmark right/up by ~30–40 px or shrink the bow loop so there is clear space between them."
+      },
+      {
+       "element": "photo: action pill outline",
+       "problem": "The pill border is a ~1 px hairline that almost vanishes at 320 px, so the action reads as loose text rather than a deliberate element.",
+       "fix": "Thicken the outline to ~3 px in #173F0E or drop the outline and keep the line as plain text."
+      },
+      {
+       "element": "facts: card tiles (3rd of 5)",
+       "problem": "The middle tile is filled dark green with a white check mark. The approved brief and identity require five blank/empty tiles standing for the brands still to be chosen. The check mark adds a meaning the brief does not have (a choice already made) and blurs who chooses what.",
+       "fix": "Render all five tiles blank in #DDF3CF with no check mark, as in the brief («tiles blank, no logos», «five empty places»)."
+      },
+      {
+       "element": "art: drawn bow",
+       "problem": "The bow is a stiff, thin-stroke loop shape that looks more like a generic icon than the full, confident bows in the references (02 Headspace, 07 Bitesbanq), making the post look plainer than its references.",
+       "fix": "Give the bow fuller filled loops and tails with the same flat ink, sized so it reads as the card's focal detail at 320 px."
+      },
+      {
+       "element": "art: third tile on the card",
+       "problem": "Filled dark green with a white check mark; brief requires blank tiles and 'five empty places'; the tick suggests a choice already made, weakening «Թող ինքն ընտրի».",
+       "fix": "Render all five tiles blank #DDF3CF (or five empty outlined places) so the card reads as five open choices for the recipient."
+      },
+      {
+       "element": "art: vertical spacing / card placement",
+       "problem": "Empty lime gap of ~160 px between sub and card while the card is mid-scale and left-leaning, so the lower half looks under-filled and the object feels small next to refs 02/07 where the gift dominates the lower half.",
+       "fix": "Enlarge the card ~15-20% and move it up toward the sub, centred optically, keeping it clear of the type and the pill."
+      },
+      {
+       "element": "slide 1 hook",
+       "problem": "8/10, below 9: At 320 px the headline reads cleanly letter by letter: Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի. The ՞ sits over ե, ՝ follows ս, ։ follows նվիրել. That makes it a question plus an answer a stranger gets in two seconds. The card with the bow backs it up right away. Below 9 because the sub line «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is only about 11 px tall at 320. It is legible but thin, so the 'up to 5 brands' fact does not land at a glance. The layout is the clean, expected flat-field-plus-object kind, strong but ordinary.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 action",
+       "problem": "7/10, below 8: The outlined pill at the bottom left, «MyAmeria → Apps → MyGift», is readable at 320 px (about 9-10 px text) and stays quieter than the headline, as it should. It is a clear, useful path. It is small, and the thin outline on lime gives it little presence, but it is not lost.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 craft",
+       "problem": "7/10, below 8: Headline, sub, «MyGift» and the action pill share one left edge at about x=78–80. Dark green on lime has strong contrast. The field is flat with no gradient. The card is tilted about -4° and sits wholly in the lower half, nothing on it runs under the type, and the bow stays inside the frame. The ribbon follows the card's tilt in both directions. However, the middle tile is filled dark green with a white tick, so the card shows one place chosen, not five empty ones. The pill's outline is a hairline compared with the heavy type, and the pill stops at about x=635, leaving the bottom right empty.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 composition",
+       "problem": "7/10, below 8: Clear hierarchy: «MyGift» top left, the 3-line headline (Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի) flush left at x≈80 in the top half, sub on one line, the card in the lower half never under type, the action pill at the bottom left. Text sits only on the calm flat field. But the card block (x≈190–900) is pushed right of the text axis and the ~180 px empty band between the sub and the card plus the ~100 px band above the pill make the lower half feel loosely stacked rather than locked to the type column.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 copy_truth",
+       "problem": "6/10, below 9: Checked letter by letter: the headline reads «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի», with «՞» on the ե of «Չգիտե՞ս», «՝» after it and the full stop after «նվիրել»; it matches the brief. The sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is correct and natural, and «մինչև 5 բրենդ» is a documented fact. The caption is natural and every claim is in the brand facts: occasion, amount, up to 5 brands, wish/greeting, recipient decides, the link goes by any messenger or e-mail, and MyAmeria → Apps. No ended promotions or partner logos appear. But the card does not tell the truth the brief asks for. The brief says 'five empty places' and 'tiles blank'. The identity says 'five blank tiles'. Yet tile 3 of 5 is filled dark green with a white check mark, so the card shows a choice already made. That contradicts the 'five empty places = the brands still to be chosen' story, and it is ambiguous whether the giver or the recipient made that choice.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 concept",
+       "problem": "7/10, below 9: The gift card with five tiles does carry «up to 5 brands, the recipient chooses», but the third tile is filled dark green with a white check mark, so the card reads as 'one option already picked' rather than 'five open places for them to choose'; the visual slightly contradicts «Թող ինքն ընտրի» and the brief's 'tiles blank'.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 brand",
+       "problem": "8/10, below 9: Matches the recorded look exactly: flat lime field (~#6DCF39), dark-green ink, Noto Sans Armenian 800 flush left, «MyGift» top left, white card with dark ribbon/bow tilted about -5°, pale green tiles; no gradient, no phone, no photo. Sits comfortably beside refs 02 Headspace and 07 Bitesbanq (headline over a flat drawn gift) and is distinct from the other brands' looks. The drawn bow is plainer and stiffer than the bows in refs 02/07.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1",
+       "problem": "mean 7.33/10 is below 9",
+       "fix": "Raise the weakest dimensions."
+      }
+     ],
+     "verification": null
+    },
+    {
+     "attempt": 2,
+     "week_file": "brands/mygift/weeks/flow-2026-12-14-r1-p1-de268c19.json",
+     "checks_ran": [
+      "facts guard (numbers, prices, «ԵՒ», image and caption)",
+      "own-photo check",
+      "kit/make.py automatic checks: CHECKS OK: 5 text boxes, 1 pictures",
+      "verification after fix 1 (handoff): 10 defects"
+     ],
+     "defects": [
+      {
+       "element": "verify: card tiles colour",
+       "problem": "The tiles sample as #9ED67A, a mid-green close to the lime field. The identity records them as #DDF3CF (pale). Against the white card they look heavy and less like 'empty places'.",
+       "fix": "Fill all five tiles with #DDF3CF, keeping the same size and radius."
+      },
+      {
+       "element": "verify: drawn bow",
+       "problem": "The bow is still two hollow stroked loops with thin notched tails. It looks like a generic icon, not the full, confident bow in the references, and it is the weakest-drawn part at 320 px.",
+       "fix": "Draw the bow with filled #173F0E loops (with a small inner fold highlight or a white inner gap at most) and fuller tails, with a small knot at the ribbon crossing."
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: art: drawn bow stiff, thin-stroke, icon-like",
+       "fix": "The bow is still two hollow stroked loops (an open outline about 25 px thick with lime/white showing through) plus two thin notched tails. It reads as a generic icon bow, not the fuller filled bow the fix asked for. At 320 px it is the card's weakest-drawn part."
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: slide 1 craft 7/10",
+       "fix": "The tick and the hairline outline are fixed. But the tiles are #9ED67A, not the recorded #DDF3CF, so they come out mid-green and close to the field colour rather than pale. The bow is still a thin outline."
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: slide 1 brand 8/10",
+       "fix": "The field #6DCF39 and the ink #173F0E match the identity exactly (sampled). But the tiles are #9ED67A instead of #DDF3CF, and the bow is still plain and stiff."
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: slide 1 mean below 9",
+       "fix": "The new mean is 8.0 (see scores)."
+      },
+      {
+       "element": "slide 1 concept",
+       "problem": "8/10, below 9: A closed gift card with five identical empty tiles stands for «մինչև 5 բրենդ», with the gift still to be picked. It explains the message, but it is a literal gift-card drawing, not a surprising idea.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 brand",
+       "problem": "8/10, below 9: Flat lime field (#6DCF39 sampled), ink #173F0E (sampled), Noto Sans Armenian 800 flush left, «MyGift» top left, white card tilted about -4° with a dark ribbon, no photo, phone or gradient. But the tiles are #9ED67A, not the recorded #DDF3CF, and the bow is plainer than the references.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 craft",
+       "problem": "7/10, below 8: Clean shared left edge at x≈78 for «MyGift», the headline, the sub and the pill. The ribbon follows the card's tilt in both directions and the bow is inside the frame. But the tiles are mid-green #9ED67A, close in value to the lime field, instead of pale #DDF3CF, so the white card loses some crispness. The bow loops are hollow outlines with icon-like notched tails.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1",
+       "problem": "mean 8.22/10 is below 9",
+       "fix": "Raise the weakest dimensions."
+      }
+     ],
+     "verification": {
+      "ok": false,
+      "seen_at": [
+       "full",
+       "320"
+      ],
+      "first_seen": "The three-line dark-green headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի» on the flat lime field, then the white card with the dark bow and five equal green tiles below it.",
+      "verified": [
+       {
+        "defect": "feed: card tiles (third tile dark with white check)",
+        "resolved": true,
+        "evidence": "All five tiles (x≈418–910, y≈945–1060) are now the same rounded green square with no check mark. A pixel sample of tiles 1, 3 and 5 gives the same #9ED67A in each."
+       },
+       {
+        "defect": "feed: sub line too thin at 320 px",
+        "resolved": true,
+        "evidence": "At full size the sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» spans x≈78–822 at about 36–38 px and looks a little heavier than 400. At 320 px it reads letter by letter, «5 բրենդ» included. It is still small, but it now holds."
+       },
+       {
+        "defect": "type: card tiles (tick)",
+        "resolved": true,
+        "evidence": "No tick and no filled tile. All five tiles are the same."
+       },
+       {
+        "defect": "type: headline size at or over 88 px",
+        "resolved": true,
+        "evidence": "The baselines are about 105 px apart (≈255, 360, 465) and the cap height looks like about 62 px, which fits a headline of about 84–86 px. The longest line, «Թող ինքն ընտրի», ends at x≈850 and does not crowd the edge."
+       },
+       {
+        "defect": "photo: card tiles (dark square with check)",
+        "resolved": true,
+        "evidence": "The middle tile at x≈622–706 has the same colour as the others, with no check mark."
+       },
+       {
+        "defect": "photo: card wordmark touching bow loop",
+        "resolved": true,
+        "evidence": "The right bow loop ends at about x=408, y≈795–860. The card wordmark «MyGift» sits at x≈442–541, y≈738–770, up and to the right, so there is about 30–40 px of clear lime/white space between them."
+       },
+       {
+        "defect": "photo: action pill hairline outline",
+        "resolved": true,
+        "evidence": "The pill is now solid #173F0E with white text «MyAmeria → Apps → MyGift» (x≈76–636, y≈1212–1285). At 320 px it reads as a deliberate button-like element."
+       },
+       {
+        "defect": "facts: tile 3 of 5 shows a choice made",
+        "resolved": true,
+        "evidence": "Five identical empty tiles now stand for the brands still to be chosen."
+       },
+       {
+        "defect": "art: drawn bow stiff, thin-stroke, icon-like",
+        "resolved": false,
+        "evidence": "The bow is still two hollow stroked loops (an open outline about 25 px thick with lime/white showing through) plus two thin notched tails. It reads as a generic icon bow, not the fuller filled bow the fix asked for. At 320 px it is the card's weakest-drawn part."
+       },
+       {
+        "defect": "art: third tile filled with check",
+        "resolved": true,
+        "evidence": "All five tiles are blank and equal."
+       },
+       {
+        "defect": "art: vertical spacing / card too small",
+        "resolved": true,
+        "evidence": "The card is bigger now (x≈138–962, y≈655–1125, about 820 px wide). The gap from the sub (baseline ≈550) to the card is about 105 px on the right and 155 px on the left, and the gap from the card to the pill is about 90 px. The lower half is filled."
+       },
+       {
+        "defect": "slide 1 hook 8/10",
+        "resolved": true,
+        "evidence": "The question and answer headline plus a readable sub and five blank tiles land in two seconds at 320 px."
+       },
+       {
+        "defect": "slide 1 action 7/10",
+        "resolved": true,
+        "evidence": "The solid dark pill with white text is clearly legible at 320 px. It is still smaller than the headline."
+       },
+       {
+        "defect": "slide 1 craft 7/10",
+        "resolved": false,
+        "evidence": "The tick and the hairline outline are fixed. But the tiles are #9ED67A, not the recorded #DDF3CF, so they come out mid-green and close to the field colour rather than pale. The bow is still a thin outline."
+       },
+       {
+        "defect": "slide 1 composition 7/10",
+        "resolved": true,
+        "evidence": "The card is enlarged and moved up, and the bands are now even (≈100–150 px, ≈90 px). The card's left edge (x≈138, bow loop x≈128) still starts right of the text axis at x≈78, but the right-leaning tilt makes this read as intended."
+       },
+       {
+        "defect": "slide 1 copy_truth 6/10",
+        "resolved": true,
+        "evidence": "The card now shows five empty places, which matches the brief. The headline, sub and caption are all true to the brand facts."
+       },
+       {
+        "defect": "slide 1 concept 7/10",
+        "resolved": true,
+        "evidence": "A closed card with five open places now says 'up to 5 brands, they choose' without contradiction."
+       },
+       {
+        "defect": "slide 1 brand 8/10",
+        "resolved": false,
+        "evidence": "The field #6DCF39 and the ink #173F0E match the identity exactly (sampled). But the tiles are #9ED67A instead of #DDF3CF, and the bow is still plain and stiff."
+       },
+       {
+        "defect": "slide 1 mean below 9",
+        "resolved": false,
+        "evidence": "The new mean is 8.0 (see scores)."
+       }
+      ],
+      "slides": [
+       {
+        "slide": 1,
+        "scores": {
+         "hook": {
+          "score": 9,
+          "evidence": "At 320 px the headline reads at once, letter by letter: Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի. That is a question and its answer, followed by the card with five blank places. A stranger gets 'don't know what to give, let them choose' in two seconds."
+         },
+         "concept": {
+          "score": 8,
+          "evidence": "A closed gift card with five identical empty tiles stands for «մինչև 5 բրենդ», with the gift still to be picked. It explains the message, but it is a literal gift-card drawing, not a surprising idea."
+         },
+         "brand": {
+          "score": 8,
+          "evidence": "Flat lime field (#6DCF39 sampled), ink #173F0E (sampled), Noto Sans Armenian 800 flush left, «MyGift» top left, white card tilted about -4° with a dark ribbon, no photo, phone or gradient. But the tiles are #9ED67A, not the recorded #DDF3CF, and the bow is plainer than the references."
+         },
+         "composition": {
+          "score": 8,
+          "evidence": "Clear top-to-bottom order: «MyGift» (y≈95), the headline at 84–86 px (y≈190–480), the sub (y≈540), the card filling the lower half (y≈655–1125) and never under type, then the pill (y≈1212–1285). The bands are even at about 100–150 and 90 px. The card sits a bit right of the text axis (x≈138 against 78), but the tilt and the bow on the left balance it."
+         },
+         "typography": {
+          "score": 8,
+          "evidence": "Heavy sentence-case Armenian with meaningful breaks: question / its continuation / answer. «՞» sits on ե in «Չգիտե՞ս», «՝» follows it, «։» follows «նվիրել», «՝» follows «նա» in the sub, and «մինչև» uses the և ligature. There is no slanted word. The sub at about 36–38 px is about 10–11 px at 320, readable but small."
+         },
+         "craft": {
+          "score": 7,
+          "evidence": "Clean shared left edge at x≈78 for «MyGift», the headline, the sub and the pill. The ribbon follows the card's tilt in both directions and the bow is inside the frame. But the tiles are mid-green #9ED67A, close in value to the lime field, instead of pale #DDF3CF, so the white card loses some crispness. The bow loops are hollow outlines with icon-like notched tails."
+         },
+         "copy_truth": {
+          "score": 9,
+          "evidence": "The headline matches the brief exactly. The sub «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is a documented fact. The caption's claims (occasion, amount, up to 5 brands, wish, recipient decides, link by messenger or e-mail, MyAmeria → Apps) are all in the brand facts. There are no ended promotions and no logos, and the five tiles are blank."
+         },
+         "action": {
+          "score": 9,
+          "evidence": "The solid dark pill «MyAmeria → Apps → MyGift» at the bottom left is clearly legible at 320 px. It is the right next step and stays far smaller than the headline."
+         },
+         "format": {
+          "score": 8,
+          "evidence": "A single picture post fits one promise. The card is drawn and needs no photo, as the brief says (needs_picture false)."
+         }
+        },
+        "defects": [
+         {
+          "element": "card tiles colour",
+          "problem": "The tiles sample as #9ED67A, a mid-green close to the lime field. The identity records them as #DDF3CF (pale). Against the white card they look heavy and less like 'empty places'.",
+          "fix": "Fill all five tiles with #DDF3CF, keeping the same size and radius."
+         },
+         {
+          "element": "drawn bow",
+          "problem": "The bow is still two hollow stroked loops with thin notched tails. It looks like a generic icon, not the full, confident bow in the references, and it is the weakest-drawn part at 320 px.",
+          "fix": "Draw the bow with filled #173F0E loops (with a small inner fold highlight or a white inner gap at most) and fuller tails, with a small knot at the ribbon crossing."
+         }
+        ]
+       }
+      ],
+      "defects": []
+     }
+    },
+    {
+     "attempt": 3,
+     "week_file": "brands/mygift/weeks/flow-2026-12-14-r1-p1-de268c19.json",
+     "checks_ran": [
+      "facts guard (numbers, prices, «ԵՒ», image and caption)",
+      "own-photo check",
+      "kit/make.py automatic checks: CHECKS OK: 5 text boxes, 1 pictures",
+      "verification after fix 2 (handoff): 9 defects"
+     ],
+     "defects": [
+      {
+       "element": "verify: slide 1: sub line at 320 px",
+       "problem": "«Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 39 px of ink height in 400 weight (y=518–557). At 320 px that is about 11 px of thin strokes, so the '5 brands' fact that explains the five tiles is weak in the feed. This earlier defect was not fixed.",
+       "fix": "Set the sub to 38 px in 500 weight (or 38 px 400 with slightly wider tracking) so it holds at feed size, keeping it clearly below the headline."
+      },
+      {
+       "element": "verify: slide 1: tile colour",
+       "problem": "The tiles are sampled at rgb 158,214,122 (≈#9ED67A), a mid green that is a near-tint of the lime field. The identity and brand facts specify tiles #DDF3CF. The stronger tone makes the tiles compete with the bow and ribbon.",
+       "fix": "Render the five tiles in #DDF3CF as the identity records."
+      },
+      {
+       "element": "verify",
+       "problem": "not every judge defect was verified",
+       "fix": "verify each"
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: feed: sub line weak at 320 px",
+       "fix": "Measured on the full image: the sub row spans y=518–557 (about 39 px with ascenders), which is roughly the same size as before. At 320 px «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 11 px of thin 400-weight text. It can be read, but it does not land at a glance."
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: slide 1 hook below 9",
+       "fix": "The headline is instantly clear, but the sub carrying «մինչև 5 բրենդ» is still small and thin at 320 px."
+      },
+      {
+       "element": "verify",
+       "problem": "judge defect still open: slide 1 mean below 9",
+       "fix": "The re-scored mean is about 8.4 (see scores)."
+      },
+      {
+       "element": "slide 1 hook",
+       "problem": "8/10, below 9: At 320 px the headline Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի gives a question and an answer in two seconds. The sub with the '5 brands' fact is still about 11 px of thin text and does not register at a glance.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1 concept",
+       "problem": "8/10, below 9: A closed gift card with a bow and five equal empty tiles stands for 'up to 5 brands, they pick' with no contradiction. It is clear and fitting, but it is the expected flat-object idea.",
+       "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+      },
+      {
+       "element": "slide 1",
+       "problem": "mean 8.33/10 is below 9",
+       "fix": "Raise the weakest dimensions."
+      }
+     ],
+     "verification": {
+      "ok": false,
+      "seen_at": [
+       "full",
+       "320"
+      ],
+      "first_seen": "The three-line dark-green headline «Չգիտե՞ս՝ / ինչ նվիրել։ / Թող ինքն ընտրի» on flat lime, then the white card with the filled dark bow and five equal green tiles below it.",
+      "verified": [
+       {
+        "defect": "feed: card tiles (third tile dark with check)",
+        "resolved": true,
+        "evidence": "All five tiles are now the same pale-green rounded square (sampled rgb 158,214,122 on tiles 1 and 5), with no dark fill and no check mark on any of them."
+       },
+       {
+        "defect": "feed: sub line weak at 320 px",
+        "resolved": false,
+        "evidence": "Measured on the full image: the sub row spans y=518–557 (about 39 px with ascenders), which is roughly the same size as before. At 320 px «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 11 px of thin 400-weight text. It can be read, but it does not land at a glance."
+       },
+       {
+        "defect": "type: card tiles (tick)",
+        "resolved": true,
+        "evidence": "No tick and no dark tile. The five tiles are identical in tone and size."
+       },
+       {
+        "defect": "type: headline size 88–91 px",
+        "resolved": true,
+        "evidence": "The headline lines repeat every ~107 px (ink rows 183–275, 290–377, 392–479). With normal leading, that fits a size of about 84–88 px, inside the brief's 80–88 range. It is not oversized at 320 px."
+       },
+       {
+        "defect": "photo: card tiles",
+        "resolved": true,
+        "evidence": "Five blank tiles, same tone, no check."
+       },
+       {
+        "defect": "photo: «MyGift» wordmark touching bow",
+        "resolved": true,
+        "evidence": "The card wordmark sits at about x=440–540, y=740–770. The bow's right loop ends near x=410 and lower down (y≈800–860), so there is about 30 px of horizontal clear space and a vertical offset as well. They no longer touch optically."
+       },
+       {
+        "defect": "photo: action pill hairline outline",
+        "resolved": true,
+        "evidence": "The pill is now a solid #173F0E fill (sampled rgb 23,63,14) with white text «MyAmeria → Apps → MyGift». It reads clearly as a deliberate element at 320 px."
+       },
+       {
+        "defect": "facts: card tiles 3rd of 5",
+        "resolved": true,
+        "evidence": "No tile shows a chosen state. All five are empty."
+       },
+       {
+        "defect": "art: stiff thin-stroke bow",
+        "resolved": true,
+        "evidence": "The bow now has two full, filled dark loops (x≈130–410) and two filled tails with notched ends, all in flat ink. It is the card's clear focal detail at 320 px."
+       },
+       {
+        "defect": "art: empty gap / card too small",
+        "resolved": true,
+        "evidence": "The card is larger now, spanning x≈130–960 and y≈655–1125. The gap from the sub (ending at y=557) to the card's top right corner (~655) is about 100 px, and to its top left about 150 px. The lower half is filled."
+       },
+       {
+        "defect": "slide 1 hook below 9",
+        "resolved": false,
+        "evidence": "The headline is instantly clear, but the sub carrying «մինչև 5 բրենդ» is still small and thin at 320 px."
+       },
+       {
+        "defect": "slide 1 action below 8",
+        "resolved": true,
+        "evidence": "The solid dark pill with white text is legible at 320 px and stays quieter than the headline."
+       },
+       {
+        "defect": "slide 1 craft below 8",
+        "resolved": true,
+        "evidence": "Tick removed, solid pill, filled bow, larger card. One leftover: the tile colour is 158,214,122 (≈#9ED67A), not the identity's #DDF3CF (see defects)."
+       },
+       {
+        "defect": "slide 1 composition below 8",
+        "resolved": true,
+        "evidence": "The card now fills the lower half and sits closer to the sub. The pill is anchored at the bottom left on the x≈78 text axis."
+       },
+       {
+        "defect": "slide 1 copy_truth below 9",
+        "resolved": true,
+        "evidence": "The card now shows five empty places, which matches «Թող ինքն ընտրի» and 'up to 5 brands'."
+       },
+       {
+        "defect": "slide 1 concept below 9",
+        "resolved": true,
+        "evidence": "The five open tiles read as choices still to be made, so the visual no longer contradicts the promise."
+       },
+       {
+        "defect": "slide 1 brand below 9",
+        "resolved": true,
+        "evidence": "The bow is now full and filled, in the same flat ink as the references."
+       },
+       {
+        "defect": "slide 1 mean below 9",
+        "resolved": false,
+        "evidence": "The re-scored mean is about 8.4 (see scores)."
+       }
+      ],
+      "slides": [
+       {
+        "slide": 1,
+        "scores": {
+         "hook": {
+          "score": 8,
+          "evidence": "At 320 px the headline Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի gives a question and an answer in two seconds. The sub with the '5 brands' fact is still about 11 px of thin text and does not register at a glance."
+         },
+         "concept": {
+          "score": 8,
+          "evidence": "A closed gift card with a bow and five equal empty tiles stands for 'up to 5 brands, they pick' with no contradiction. It is clear and fitting, but it is the expected flat-object idea."
+         },
+         "brand": {
+          "score": 9,
+          "evidence": "Flat lime field (sampled 109,207,57 ≈ #6DCF39), #173F0E ink, Noto Sans Armenian 800 flush left, «MyGift» at top left, white card with a dark ribbon and bow tilted about -4°. No photo, no phone, no gradient. It is the recorded look."
+         },
+         "composition": {
+          "score": 8,
+          "evidence": "Clear order: name at y≈95, headline y=183–479, sub y=518–557, card y≈655–1125, pill y≈1212–1285. Type sits only on the flat field, and the card never runs under type. The card starts at x≈130, slightly right of the x≈78 text axis, which is acceptable because of the tilt."
+         },
+         "typography": {
+          "score": 8,
+          "evidence": "Heavy Armenian sans with meaningful breaks after «Չգիտե՞ս՝» and «նվիրել։». The ՞ sits on ե, ՝ follows ս, ։ ends line 2, and «նա՝» in the sub has its ՝. No slanted words, no «ԵՒ». The 400-weight sub is thin at feed size."
+         },
+         "craft": {
+          "score": 8,
+          "evidence": "Flat colours throughout. The ribbon follows the card's tilt, the bow has filled loops and notched tails, and the solid pill has crisp white text. The tiles are 158,214,122, a mid green, rather than the identity's pale #DDF3CF, so they are louder than specified."
+         },
+         "copy_truth": {
+          "score": 9,
+          "evidence": "The headline and sub match the brief exactly. The caption claims (occasion, amount, up to 5 brands, wish, the recipient decides, any messenger or e-mail, MyAmeria → Apps) are all in the brand facts. No ended promotions and no logos. The tiles are blank, so the card tells the truth."
+         },
+         "action": {
+          "score": 9,
+          "evidence": "The solid dark pill «MyAmeria → Apps → MyGift» at the bottom left is legible at 320 px and clearly smaller than the headline."
+         },
+         "format": {
+          "score": 8,
+          "evidence": "A single picture is right for one promise. The brief chose 'picture', and the image needs no second slide."
+         }
+        },
+        "defects": [
+         {
+          "element": "slide 1: sub line at 320 px",
+          "problem": "«Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 39 px of ink height in 400 weight (y=518–557). At 320 px that is about 11 px of thin strokes, so the '5 brands' fact that explains the five tiles is weak in the feed. This earlier defect was not fixed.",
+          "fix": "Set the sub to 38 px in 500 weight (or 38 px 400 with slightly wider tracking) so it holds at feed size, keeping it clearly below the headline."
+         },
+         {
+          "element": "slide 1: tile colour",
+          "problem": "The tiles are sampled at rgb 158,214,122 (≈#9ED67A), a mid green that is a near-tint of the lime field. The identity and brand facts specify tiles #DDF3CF. The stronger tone makes the tiles compete with the bow and ribbon.",
+          "fix": "Render the five tiles in #DDF3CF as the identity records."
+         }
+        ]
+       }
+      ],
+      "defects": []
+     }
+    }
+   ],
+   "reviews": "brands/mygift/flow/2026-12-14-r1/package/p1-de268c19/reviews.json",
+   "review_backends": [
+    "handoff",
+    "handoff",
+    "handoff",
+    "handoff",
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "own_wording": [
+    "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի",
+    "Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը",
+    "caption, built from MyGift's own caption facts (25 Sep, 11 Nov, 7 Dec 2026)"
+   ],
+   "decisions": {
+    "alternatives": [
+     {
+      "name": "A: flat lime field, headline top, the MyGift card with five blank tiles below",
+      "reading_order": "headline, sub, card, action",
+      "weakness": "no people: the warmth must come from the words"
+     },
+     {
+      "name": "B: the card as an inset over a stock dinner-table photo (mg01)",
+      "reading_order": "photo, card, headline",
+      "weakness": "the photo would suggest a partner restaurant and a real event; the stock rule forbids that implication"
+     },
+     {
+      "name": "C: five tiles as a large grid filling the post, the headline inside one tile",
+      "reading_order": "grid, headline",
+      "weakness": "reads as an app screen or a template; the gift idea disappears"
+     }
+    ],
+    "chosen": "A",
+    "reason": "the identity recorded in O5: one object carries the idea, no photo implies a partner; checked first with precheck (debug render)",
+    "v2_by_eye": "after v1 was held at 8/10: sub 500 weight at 38 px (readable at 320 px); bow moved to the ribbon crossing so the wrap ties together; action pill flush left on the 76 px edge like all other type; card wordmark reduced to 28 px, below the 34 px name"
+   },
+   "status": "held: defects left after the allowed fixes",
+   "defects_left": [
+    {
+     "element": "verify: slide 1: sub line at 320 px",
+     "problem": "«Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 39 px of ink height in 400 weight (y=518–557). At 320 px that is about 11 px of thin strokes, so the '5 brands' fact that explains the five tiles is weak in the feed. This earlier defect was not fixed.",
+     "fix": "Set the sub to 38 px in 500 weight (or 38 px 400 with slightly wider tracking) so it holds at feed size, keeping it clearly below the headline."
+    },
+    {
+     "element": "verify: slide 1: tile colour",
+     "problem": "The tiles are sampled at rgb 158,214,122 (≈#9ED67A), a mid green that is a near-tint of the lime field. The identity and brand facts specify tiles #DDF3CF. The stronger tone makes the tiles compete with the bow and ribbon.",
+     "fix": "Render the five tiles in #DDF3CF as the identity records."
+    },
+    {
+     "element": "verify",
+     "problem": "not every judge defect was verified",
+     "fix": "verify each"
+    },
+    {
+     "element": "verify",
+     "problem": "judge defect still open: feed: sub line weak at 320 px",
+     "fix": "Measured on the full image: the sub row spans y=518–557 (about 39 px with ascenders), which is roughly the same size as before. At 320 px «Դու ընտրում ես մինչև 5 բրենդ, նա՝ նվերը» is still about 11 px of thin 400-weight text. It can be read, but it does not land at a glance."
+    },
+    {
+     "element": "verify",
+     "problem": "judge defect still open: slide 1 hook below 9",
+     "fix": "The headline is instantly clear, but the sub carrying «մինչև 5 բրենդ» is still small and thin at 320 px."
+    },
+    {
+     "element": "verify",
+     "problem": "judge defect still open: slide 1 mean below 9",
+     "fix": "The re-scored mean is about 8.4 (see scores)."
+    },
+    {
+     "element": "slide 1 hook",
+     "problem": "8/10, below 9: At 320 px the headline Չ-գ-ի-տ-ե-՞-ս-՝ / ի-ն-չ ն-վ-ի-ր-ե-լ-։ / Թ-ո-ղ ի-ն-ք-ն ը-ն-տ-ր-ի gives a question and an answer in two seconds. The sub with the '5 brands' fact is still about 11 px of thin text and does not register at a glance.",
+     "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+    },
+    {
+     "element": "slide 1 concept",
+     "problem": "8/10, below 9: A closed gift card with a bow and five equal empty tiles stands for 'up to 5 brands, they pick' with no contradiction. It is clear and fitting, but it is the expected flat-object idea.",
+     "fix": "Resolve this weakness; if the concept is weak, redesign the composition."
+    },
+    {
+     "element": "slide 1",
+     "problem": "mean 8.33/10 is below 9",
+     "fix": "Raise the weakest dimensions."
+    }
+   ]
+  }
+ },
+ "returned": {},
+ "log": [
+  {
+   "at": "2026-12-09T17:17:03+00:00",
+   "event": "look-test-plan",
+   "local": "2026-12-09T21:16+04:00",
+   "history_items": 0,
+   "level": "look-test",
+   "formats": [
+    "picture"
+   ]
+  },
+  {
+   "at": "2026-12-09T17:19:07+00:00",
+   "event": "update",
+   "model": "none needed",
+   "update_id": 9004,
+   "action": "approve",
+   "v": 1,
+   "post": null,
+   "words": "",
+   "result": "v1 approved"
+  },
+  {
+   "at": "2026-12-09T17:19:28+00:00",
+   "event": "brief",
+   "post": "p1",
+   "plan_v": 1,
+   "rev": "de268c19",
+   "file": "briefs/p1-plan-v1-de268c19.json"
+  },
+  {
+   "at": "2026-12-09T17:26:29+00:00",
+   "event": "build",
+   "post": "p1",
+   "rev": "de268c19",
+   "status": "held: defects left after the allowed fixes",
+   "fixes": 2,
+   "backends": [
+    "handoff"
+   ]
+  },
+  {
+   "at": "2026-12-09T17:35:27+00:00",
+   "event": "build",
+   "post": "p1",
+   "rev": "de268c19",
+   "status": "held: defects left after the allowed fixes",
+   "fixes": 2,
+   "backends": [
+    "handoff"
+   ]
+  },
+  {
+   "at": "2026-12-09T17:37:56+00:00",
+   "event": "look-verdict",
+   "verdict": "approved",
+   "words_file": "brands/mygift/onboarding/owner-look-2026-12-14-r1.txt"
+  }
+ ],
+ "model": "handoff"
+}
