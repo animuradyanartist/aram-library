@@ -1,0 +1,5 @@
+p1 "KET YOGA STUDIO" x 373 707 y 48 85 27px 
+p1 "Ձեռքերդ իրարչեն հասնում։" x 350 730 y 97 316 60px 
+p1 "ԳՐԻՐ ՄԵԶ" x 863 1004 y 1234 1263 22px 
+p1 "+374 93 228732" x 798 1004 y 1268 1297 22px 
+CHECKS OK: 4 text boxes, 1 pictures

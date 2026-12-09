@@ -116,10 +116,10 @@ def chrome(p, b, c):
         out += f'<div class="t lab" style="left:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
         if p.get('count'): out += f'<div class="t lab" style="right:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{p["count"]}</div>'
     elif p.get('brand', True) is not False:
-        out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
+        out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
     l, r = p.get('foot', b.get('foot', ['', '']))
     if l: out += f'<div class="t lab" style="left:{p.get("foot_x", b.get("foot_x", 76))}px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{l}</div>'
-    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{b.get("foot_px", 26)}px;color:{c}">{r}</div>'
+    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{r}</div>'
     if p.get('cta'): out += f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>'
     return out
 

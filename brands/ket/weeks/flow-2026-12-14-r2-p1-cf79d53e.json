@@ -1,0 +1,64 @@
+{
+ "week": "ket flow 2026-12-14-r2 p1 (plan v1, brief cf79d53e)",
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "k02",
+   "pos": "50% 0%",
+   "tone": {
+    "top": 0,
+    "th": 0,
+    "bot": 0,
+    "bh": 0,
+    "mid": 0
+   },
+   "head": "Ձեռքերդ իրար չեն հասնում",
+   "type_blocks": [
+    {
+     "role": "head",
+     "text": "Ձեռքերդ իրար|չեն հասնում։|*Բլոկը* կօգնի",
+     "box": [
+      250,
+      104,
+      580
+     ],
+     "size": 60,
+     "align": "center",
+     "ink": "#9A3826"
+    },
+    {
+     "role": "label",
+     "text": "ԳՐԻՐ ՄԵԶ",
+     "box": [
+      820,
+      1234,
+      184
+     ],
+     "size": 22,
+     "align": "right",
+     "ink": "#9A3826"
+    },
+    {
+     "role": "label",
+     "text": "+374 93 228732",
+     "box": [
+      700,
+      1268,
+      304
+     ],
+     "size": 22,
+     "align": "right",
+     "ink": "#9A3826"
+    }
+   ],
+   "brand_ink": "#9A3826",
+   "brand_y": 48,
+   "foot": [
+    "",
+    ""
+   ],
+   "plan": "Wed 16 Dec, picture (look test): hands do not reach, the block helps"
+  }
+ ]
+}

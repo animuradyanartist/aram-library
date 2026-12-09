@@ -1,0 +1,455 @@
+{
+ "judges": {
+  "feed": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The bright blue foam block in the lower centre, held behind the blonde woman's back; the red headline on the cream wall comes second.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "hook": {
+       "score": 7,
+       "evidence": "The headline reads letter by letter as «Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի». The question mark is on «չե՞ն», the capital «Բ» is correct and «Բլոկը» is slanted. It is brick red on the light wall, top centre, and nothing covers it. The photo below shows the answer: one hand comes over the shoulder, one from below, and the blue block joins them. A stranger gets 'hands don't reach, a block helps' fast. But at 320 px the headline is only about 12-13 px tall in a medium-weight serif. It is a quiet line, not something you take in at a glance. The block wins the first look and the words need a second one. The right end of «հասնում» runs into the blurred green plant, so the contrast drops there."
+      },
+      "action": {
+       "score": 4,
+       "evidence": "The picture has no next step on it. There is only a tiny white spaced-caps footer: «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» at the left and «+374 93 228732» at the right, about 6-7 px tall at 320 px. The address sits on the beige floor and runs onto the woman's arm, so the contrast is low and it is barely readable in the feed. The brief's action, 'write to us for a first class', is only in the caption. The phone number is legible when zoomed and is correctly quieter than the headline. The address is close to unreadable."
+      }
+     },
+     "defects": [
+      {
+       "element": "headline",
+       "problem": "At 320 px the medium serif is small (about 12-13 px cap height) and the block in the photo is read first. The end of «հասնում» touches the blurred plant at the right, so contrast drops there.",
+       "fix": "Make the headline about 10-15% larger within the 104 px limit, or tighten the tracking. Keep the whole line inside the clean wall between the shelf and the plant."
+      },
+      {
+       "element": "footer address",
+       "problem": "The thin white caps «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» sit on the light beige floor and the skin of her arm, so they almost vanish at 320 px.",
+       "fix": "Add the brand's warm brown edge tone rgb(58,32,18) only behind the footer strip, or move the address up to a darker part of the frame. Keep it small."
+      },
+      {
+       "element": "action",
+       "problem": "Nothing on the picture asks the viewer to do anything. The 'write to us' action appears only in the caption.",
+       "fix": "Optional: add a small spaced-caps line such as «ԳՐԻ՛Ր ՄԵԶ» next to the phone, the same size as the footer."
+      },
+      {
+       "element": "footer phone",
+       "problem": "«+374 93 228732» starts just right of her fingers on the block, with only a few pixels between them.",
+       "fix": "Move the phone a little lower or further right so the hand has clear space around it."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "type": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The brick-red two-line headline on the cream wall reads first, then the blue block in her hands. The white footer almost disappears on the light floor.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "typography": {
+       "score": 7,
+       "evidence": "I read the headline letter by letter: «Ձեռքերդ չե՞ն հասնում» / «Բլոկը կօգնի». The ՞ sits on ե of չե՞ն, the capital Բ is correct and there is no ԵՒ. «Բլոկը» is the only slanted word. The break falls at the meaning (question / answer), and the size is medium (about 76-80 px, line about 720 px wide), inside the brand's 68-104 range. There are three clear levels: KET YOGA STUDIO in small spaced red serif, the headline, and the small sans footer. It is clean and readable at 320 px but ordinary. The footer caps «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» are spelled right, but at 320 px they are barely legible."
+      },
+      "craft": {
+       "score": 6,
+       "evidence": "The photo keeps its daylight colour with no wash, and the block and both hands are free of type. But the footer is white on the light wood floor: the phone «+374 93 228732» at the right and the «Ծ» of the address at the left have weak contrast, and the address straddles the light floor and her black top, so it crosses an object. The headline's last letters «ում» run into the blurred green plant at x≈860-900. The second line sits only about 30 px above her raised elbow, which is tight."
+      }
+     },
+     "defects": [
+      {
+       "element": "footer (address and phone)",
+       "problem": "White small caps on the light floor have low contrast and are barely legible at 320 px. The address also crosses from the floor onto her black top, so the type crosses an object.",
+       "fix": "Add the brand's warm brown edge tone rgb(58,32,18) as a soft band only in the bottom ~120 px behind the footer, or set the footer in dark brick/brown. Keep the address fully on one ground."
+      },
+      {
+       "element": "headline line 1, end of «հասնում»",
+       "problem": "The last letters overlap the blurred plant leaves at the right, which lowers contrast and cuts into the calm-zone rule.",
+       "fix": "Narrow the headline a little (about 72 px) or move it slightly left/down so it sits only on the cream wall."
+      },
+      {
+       "element": "headline line 2 vs her raised elbow",
+       "problem": "About 30 px between «Բլոկը կօգնի» and her elbow. That is cramped, and at 320 px they nearly touch.",
+       "fix": "Move the headline block up 20-30 px (there is room under KET YOGA STUDIO) or tighten the gap between the label and the headline."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "photo": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The woman's raised elbow and the blue block, then the brick-red two-line headline on the light wall; at 320 px the question mark on «չե՞ն» reads as a heavy dark blob.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "composition": {
+       "score": 7,
+       "evidence": "The crop keeps the top of k02 as briefed, so the cream wall between the shelf and the plant holds KET YOGA STUDIO and the centred headline. Both hands and the whole block are free of type, and the hierarchy runs headline, then block, then footer. But the headline sits only about 30 px above her raised elbow (text ends near y 320, elbow near y 350), and «հասնում» runs from about x 770 to x 900 over the blurred plant leaves, so the calm zone is crowded at its right and bottom edges."
+      },
+      "craft": {
+       "score": 6,
+       "evidence": "The letters read correctly: «Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի», with the italic capital Բ, and the footer reads «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5 · +374 93 228732», which matches the facts. The top of the photo is untouched (wall pixel 217,205,179 is the same in the post and the source), so the daylight is kept. But the «՞» glyph is much heavier and larger than the 400-weight serif strokes around it, like a fallback or bold mark, and it pulls the eye at 320 px. A warm-brown tone over the bottom ~20% darkens her lower arm and lower hand by about 27% (skin 249,174,134 becomes 182,124,93) and makes the floor muddy compared with the source. No shapes are drawn on this slide, so nothing misstates the picture."
+      }
+     },
+     "defects": [
+      {
+       "element": "«՞» on «չե՞ն»",
+       "problem": "The question mark is rendered much heavier and larger than the regular-weight serif letters. It reads as a dark blob, especially at 320 px.",
+       "fix": "Set «՞» in the same Noto Serif Armenian weight 400 (no fallback or bold glyph) and size it to match the letters' stroke."
+      },
+      {
+       "element": "headline position",
+       "problem": "The second line almost touches her raised elbow (about 30 px gap), and the end of «հասնում» sits over the blurred plant leaves.",
+       "fix": "Move the headline block up 20-30 px and narrow it slightly (or drop to ~76 px) so it stays on clean wall, clear of the plant and the elbow."
+      },
+      {
+       "element": "bottom tone",
+       "problem": "The brown edge tone darkens her lower hand, arm and the floor, so the daylight photo looks muddy at the bottom.",
+       "fix": "Make the tone shorter and lighter, only behind the footer text, so the lower hand keeps its colour; or keep only enough tone for the white footer to read."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "facts": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The brick-red two-line headline on the cream wall, then the blue block between her two hands; the footer is a thin white line that is barely readable at 320 px.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "copy_truth": {
+       "score": 6,
+       "evidence": "I read the headline letter by letter: Ձ-ե-ռ-ք-ե-ր-դ / չ-ե-՞-ն / հ-ա-ս-ն-ու-մ, then the italic Բ-լ-ո-կ-ը / կ-օ-գ-ն-ի. The spelling, the «՞» on «չե՞ն» and the capital «Բ» are all correct. The footer reads ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5 and +374 93 228732, which matches the facts. The photo is a real class with a block bridging hands that do not meet, so the picture is honest. Two weak points: the headline «Ձեռքերդ չե՞ն հասնում» does not say what the hands fail to reach («իրար» is missing), and the caption says «Այենգարի մոտեցմամբ դասերին», which is stronger than the known fact «Iyengar-inspired». The caption line «դիրքը ստացվում է քո մարմնի չափով» also sounds slightly translated."
+      },
+      "action": {
+       "score": 6,
+       "evidence": "The image has no call to action. The only next step on it is the phone number +374 93 228732, small at the bottom right in white spaced type, over the beige floor next to her lower hand. It is about 7 px tall at 320 px and only just legible. The caption does carry a clear, natural call to action: «Ուզո՞ւմ ես գալ առաջին դասին. գրի՛ր մեզ։» It stays quieter than the main idea, as it should, but it is close to too faint on the picture."
+      }
+     },
+     "defects": [
+      {
+       "element": "headline line 1 «Ձեռքերդ չե՞ն հասնում»",
+       "problem": "In Armenian, «հասնում» needs an object. Without «իրար», 'your hands don't reach' is unclear until you read the photo, and natural speech would say what they reach.",
+       "fix": "«Ձեռքերդ իրար չե՞ն հասնում» (if it is too long, set it at the lower end of the 76–84 px range, or break the line after «իրար»)."
+      },
+      {
+       "element": "caption «Մեր Այենգարի մոտեցմամբ դասերին»",
+       "problem": "This overstates the known fact. The bio says Iyengar-inspired among several styles (hatha, restorative and others), but the phrase reads as if the studio's classes are Iyengar-method classes.",
+       "fix": "«Մեր Այենգարից ոգեշնչված դասերին» or «Մեր դասերին»."
+      },
+      {
+       "element": "caption «դիրքը ստացվում է քո մարմնի չափով»",
+       "problem": "This sounds slightly calqued and unnatural.",
+       "fix": "«և դիրքը ստացվում է այնպես, ինչպես հարմար է քո մարմնին»."
+      },
+      {
+       "element": "footer at 320 px",
+       "problem": "The white footer text is only about 7 px tall on a mid-beige floor and hand area, so the phone, the only next step on the image, barely reads.",
+       "fix": "Raise the footer label size slightly toward the top of the 21–29 px range, or add the brand's warm brown edge tone only behind the footer strip."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  },
+  "art": {
+   "ok": false,
+   "seen_at": [
+    "full",
+    "320"
+   ],
+   "first_seen": "The bright blue foam block in the centre held between her two hands behind her back, then the brick-red two-line headline on the cream wall above her elbow.",
+   "slides": [
+    {
+     "slide": 1,
+     "scores": {
+      "concept": {
+       "score": 8,
+       "evidence": "The real class photo does the explaining: one hand comes over the shoulder and grips the top of the blue block, the other comes from below and holds its bottom, and the hands do not touch. The block literally fills the gap the headline asks about, so nothing is decoration. It is a literal photo-plus-caption idea, not a surprising one, which is why it is not a 9."
+      },
+      "brand": {
+       "score": 8,
+       "evidence": "This matches the recorded e2 look: the photo keeps its daylight with no wash; the headline is a centred regular serif in brick red #9A3826 with one slanted word «Բլոկը»; KET YOGA STUDIO sits small and spaced at top centre; the footer has the address on the left and the phone on the right in small spaced caps. It sits beside the Moksae and Kamala Rose references (serif type on a warm daylight room photo) without copying them, and it does not look like Nish, RS or AS. The rings are not used, which is fine for a single picture."
+      },
+      "composition": {
+       "score": 7,
+       "evidence": "The hierarchy works: headline on the wall, block at the optical centre, her face in profile and both hands free of type. Three things weaken it. (1) The blurred second student on the right, in a red top with her own blue block cut off at the frame edge (x~1050, y~440-630), pulls the eye away as a second focal point. (2) The headline's ends touch busy areas: «Ձ» starts beside the yellow pot on the shelf, and «ում» runs onto the blurred green plant, where the red loses contrast. (3) In the footer, the white address runs from light wood floor onto her black top and her bare arm, so «ԾԱՐԱՎ» is low-contrast on the pale floor. The phone number ends about 10 px from her lower fingers."
+      },
+      "format": {
+       "score": 8,
+       "evidence": "One photo, one moment, one message. A single picture post fits here: the whole point is visible in one frame, and a carousel would add nothing."
+      },
+      "hook": {
+       "score": 7,
+       "evidence": "At 320 px the blue block and the hands read at once, and «Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի» is readable but small (cap height about 8 px). The ՞ on «չե՞ն» turns into a dark dot at that size. Even so, a stranger gets 'hands don't reach, the block helps' within about two seconds. I checked the Armenian letter by letter: Ձ-ե-ռ-ք-ե-ր-դ, չ-ե-՞-ն, հ-ա-ս-ն-ո-ւ-մ, Բ-լ-ո-կ-ը, կ-օ-գ-ն-ի are all correct, with capital Բ and the ՞ in place."
+      }
+     },
+     "defects": [
+      {
+       "element": "footer address «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5»",
+       "problem": "The white small caps run from pale wood floor onto her black top and bare arm, so the contrast keeps changing and «ԾԱՐԱՎ» almost disappears on the light floor.",
+       "fix": "Add a very soft warm-brown rgb(58,32,18) edge tone only along the bottom ~140 px (the tone the identity allows behind text), or move the footer up slightly so it sits on a single ground. Keep the phone clear of her lower fingers."
+      },
+      {
+       "element": "headline ends",
+       "problem": "«ում» at the right end overlaps the blurred green plant and «Ձ» at the left sits next to the yellow shelf pot, so the red line touches busy colour at both ends.",
+       "fix": "Set the headline about 6-8% narrower (or 76 px instead of the current size) so both lines stay inside the clean cream wall between the shelf and the plant."
+      },
+      {
+       "element": "second student, right edge",
+       "problem": "Her red top and the second blue block cut off at the frame edge compete with the main block and split attention.",
+       "fix": "Crop about 4-6% tighter from the right, or shift the crop slightly left, so the cut-off block leaves the frame and the only blue block is the hero."
+      }
+     ]
+    }
+   ],
+   "defects": []
+  }
+ },
+ "verification": {
+  "ok": false,
+  "seen_at": [
+   "full",
+   "320"
+  ],
+  "first_seen": "The big blue block between her two hands in the centre-right; the three-line brick-red headline on the cream wall is read second. The footer at the bottom right is a faint red smudge.",
+  "verified": [
+   {
+    "defect": "feed: headline small at 320 px, end of «հասնում» touches the plant",
+    "resolved": true,
+    "evidence": "The headline is now three short centred lines spanning about x 350-730 at full size; the plant leaves start near x 770, so every letter sits on the clean cream wall. At 320 px the lines are readable, though the block still wins the first look."
+   },
+   {
+    "defect": "feed: footer address barely visible on floor and arm",
+    "resolved": true,
+    "evidence": "The address was removed from the picture entirely, so it no longer crosses floor and arm. But this drops the brand's footer rule (address left, phone right); see new defect."
+   },
+   {
+    "defect": "feed: action missing on picture",
+    "resolved": true,
+    "evidence": "A small brick-red spaced-caps line «ԳՐԻՐ ՄԵԶ» now sits above the phone at the bottom right (x ~865-1000, y ~1250)."
+   },
+   {
+    "defect": "feed: footer phone too close to her fingers",
+    "resolved": true,
+    "evidence": "The phone «+374 93 228732» now starts at x ~800, y ~1283, right of the black strap and clearly away from her lower fingers (which end near x 780, y ~1240)."
+   },
+   {
+    "defect": "type: footer white caps low contrast, address crosses objects",
+    "resolved": false,
+    "evidence": "The footer is now brick red instead of white, and the address is gone. But red caps about 22 px tall on mid-tone wood are still weak: at 320 px «ԳՐԻՐ ՄԵԶ» and the phone are about 5-6 px tall and need a zoom to read."
+   },
+   {
+    "defect": "type: end of «հասնում» overlaps the plant",
+    "resolved": true,
+    "evidence": "«հասնում։» now ends at about x 705, well left of the plant."
+   },
+   {
+    "defect": "type: headline line 2 too close to her elbow",
+    "resolved": true,
+    "evidence": "The last headline line «Բլոկը կօգնի» ends near y 300; her raised elbow starts near y 350, so the gap is about 50 px and is visible at 320 px."
+   },
+   {
+    "defect": "photo: heavy «՞» on «չե՞ն»",
+    "resolved": false,
+    "evidence": "The heavy glyph is gone, but only because the question mark was removed: line 2 now reads «չեն հասնում։» with a full stop. The approved brief checklist requires «՞» on «չե՞ն». The headline changed from a question to a statement without the brief being revised."
+   },
+   {
+    "defect": "photo: headline position near the elbow and over the plant",
+    "resolved": true,
+    "evidence": "The headline is on clean wall, clear of the plant (x < 740) and of the elbow (about 50 px gap)."
+   },
+   {
+    "defect": "photo: bottom tone darkens the lower hand",
+    "resolved": true,
+    "evidence": "There is no brown tone at the bottom. The lower hand, the floor and the black strap keep their daylight colour."
+   },
+   {
+    "defect": "facts: «հասնում» lacks an object",
+    "resolved": true,
+    "evidence": "Line 1 reads letter by letter Ձ-ե-ռ-ք-ե-ր-դ ի-ր-ա-ր, so «իրար» is now there."
+   },
+   {
+    "defect": "facts: caption «Այենգարի մոտեցմամբ դասերին» overstates",
+    "resolved": false,
+    "evidence": "The caption now says «Մեր դասերը ոգեշնչված են Այենգարի մեթոդով»: «inspired» is right, but it still says ALL our classes. The bio lists hatha, restorative, integrative and youth yoga beside the Iyengar-inspired classes. «Մեր դասերից շատերը» or «Այենգարից ոգեշնչված դասերին» would be accurate."
+   },
+   {
+    "defect": "facts: caption «քո մարմնի չափով» calqued",
+    "resolved": true,
+    "evidence": "The caption now reads «դիրքը ստացվում է այնքան, որքան հիմա թույլ է տալիս մարմինդ», which is natural Armenian."
+   },
+   {
+    "defect": "facts: footer about 7 px at 320 px",
+    "resolved": false,
+    "evidence": "In the 320 px image the phone and «ԳՐԻՐ ՄԵԶ» are still about 5-6 px tall, brick red on light wood, and barely legible."
+   },
+   {
+    "defect": "art: address straddles floor and black top",
+    "resolved": true,
+    "evidence": "The address was removed; the remaining footer sits on one ground (the wood floor)."
+   },
+   {
+    "defect": "art: headline ends touch the shelf pot and the plant",
+    "resolved": true,
+    "evidence": "Line 1 runs from about x 350 to x 730. The yellow pot ends near x 190 and the plant starts near x 770, so both ends are on the plain wall."
+   },
+   {
+    "defect": "art: second student and second blue block cut off at the right edge",
+    "resolved": false,
+    "evidence": "The crop is unchanged: the red top and a second blue block at x ~1050-1080, y ~440-630 are still sliced by the right frame edge and compete with the hero block."
+   },
+   {
+    "defect": "slide 1 hook 7/10",
+    "resolved": false,
+    "evidence": "Clearer (no plant clash, «իրար» added), but at 320 px the block still reads first and the medium serif needs a second look. Now 7."
+   },
+   {
+    "defect": "slide 1 action 4/10",
+    "resolved": false,
+    "evidence": "Improved by «ԳՐԻՐ ՄԵԶ» + phone, but both are tiny and low contrast at 320 px. Now 6."
+   },
+   {
+    "defect": "slide 1 typography 7/10",
+    "resolved": false,
+    "evidence": "The type is cleaner, but the required «՞» was dropped and the break «իրար / չեն հասնում։» splits the phrase mid-thought. Now 7."
+   },
+   {
+    "defect": "slide 1 craft 6/10",
+    "resolved": false,
+    "evidence": "No tone, clean headline zone, but the right-edge crop of the second student is unchanged and the footer contrast is weak. Now 7."
+   },
+   {
+    "defect": "slide 1 composition 7/10",
+    "resolved": true,
+    "evidence": "The headline has air above the elbow and stays on the calm zone; hands and block are free. Now 8."
+   },
+   {
+    "defect": "slide 1 copy_truth 6/10",
+    "resolved": false,
+    "evidence": "«իրար» fixed and the caption is more natural, but the caption still generalises Iyengar to all classes, and the headline now tells the viewer as a fact that their hands don't reach. Now 7."
+   },
+   {
+    "defect": "slide 1 concept 8/10",
+    "resolved": false,
+    "evidence": "Same literal photo-plus-line idea; honest and clear, not surprising. Still 8."
+   },
+   {
+    "defect": "slide 1 brand 8/10",
+    "resolved": false,
+    "evidence": "The type and colour match e2, but the footer no longer follows the recorded 'address left, phone right' rule. Now 7."
+   },
+   {
+    "defect": "slide 1 mean 6.78 below 9",
+    "resolved": false,
+    "evidence": "The new mean is 7.22."
+   }
+  ],
+  "slides": [
+   {
+    "slide": 1,
+    "scores": {
+     "hook": {
+      "score": 7,
+      "evidence": "At 320 px the three red lines «Ձեռքերդ իրար / չեն հասնում։ / Բլոկը կօգնի» are readable on clean cream wall, and the photo shows the answer. But the line is medium weight, cap height about 12 px, and the blue block takes the first glance."
+     },
+     "concept": {
+      "score": 8,
+      "evidence": "One hand comes over the shoulder and one from below, they do not touch, and the blue block fills the gap. The photo literally is the message, but it is a straightforward photo-plus-caption idea."
+     },
+     "brand": {
+      "score": 7,
+      "evidence": "This is the e2 look: centred Noto Serif Armenian in #9A3826, one slanted word «Բլոկը», KET YOGA STUDIO small and spaced at top centre, daylight photo with no wash. The footer, though, drops the address, which breaks the recorded 'address left, phone right' rule."
+     },
+     "composition": {
+      "score": 8,
+      "evidence": "The headline sits between the shelf (ends ~x 190) and the plant (starts ~x 770), about 50 px above the elbow. Hands and block are free of type, the footer sits bottom right on the floor, and the hierarchy is headline > block > footer."
+     },
+     "typography": {
+      "score": 7,
+      "evidence": "Read letter by letter: Ձեռքերդ իրար / չեն հասնում։ / Բլոկը (italic, capital Բ correct) կօգնի. No ԵՒ, «։» correct. But the brief's required «՞» on «չե՞ն» is gone, the break after «իրար» splits the clause, and «ԳՐԻՐ ՄԵԶ» is tiny."
+     },
+     "craft": {
+      "score": 7,
+      "evidence": "The photo keeps its colour with no tone, and the headline sits cleanly on plain wall. But the second student's red top and second blue block are still cut at the right edge (x ~1050), and the red footer on mid-tone wood has low contrast."
+     },
+     "copy_truth": {
+      "score": 7,
+      "evidence": "Spelling is correct and the phone matches the facts. The headline now states as fact that the viewer's hands don't reach (it was a question in the brief). The caption «Մեր դասերը ոգեշնչված են Այենգարի մեթոդով» still says all classes are Iyengar-inspired, while the bio lists several styles."
+     },
+     "action": {
+      "score": 6,
+      "evidence": "«ԳՐԻՐ ՄԵԶ» above «+374 93 228732» at the bottom right gives a next step, correctly quieter than the headline. At 320 px both are about 5-6 px red on wood and barely legible."
+     },
+     "format": {
+      "score": 8,
+      "evidence": "A single picture post fits: one photo moment carries the idea and needs no slides."
+     }
+    },
+    "defects": [
+     {
+      "element": "headline punctuation",
+      "problem": "The brief requires «՞» on «չե՞ն». The headline now reads «չեն հասնում։», a statement. That tells the viewer as a fact that their hands don't reach, instead of asking.",
+      "fix": "Restore «Ձեռքերդ իրար չե՞ն հասնում» with «՞» set in the same Noto Serif Armenian weight 400, and drop the «։»."
+     },
+     {
+      "element": "headline line breaks",
+      "problem": "«Ձեռքերդ իրար / չեն հասնում։» breaks inside the clause; the meaningful break is question / answer.",
+      "fix": "Set the question on one or two balanced lines (e.g. «Ձեռքերդ իրար / չե՞ն հասնում») and keep «Բլոկը կօգնի» on its own line, so the meaning is clear; or narrow the width so the question fits in two lines."
+     },
+     {
+      "element": "footer legibility",
+      "problem": "«ԳՐԻՐ ՄԵԶ» and the phone are brick red at about 22 px on mid-tone wood, about 5-6 px tall at 320 px, so they barely read.",
+      "fix": "Raise the footer to the top of the 21-29 px range and use cream #F6E9DA with a very soft rgb(58,32,18) tone only behind the footer strip, or use a darker brown that contrasts with the wood."
+     },
+     {
+      "element": "footer address",
+      "problem": "The address was dropped, which breaks the brand's footer rule (address left, phone right).",
+      "fix": "Put «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» back at the bottom left on one ground, legible, with the same treatment as the phone."
+     },
+     {
+      "element": "right edge crop",
+      "problem": "The second student's red top and a second blue block are cut by the right edge (x ~1050-1080) and compete with the hero block.",
+      "fix": "Crop 4-6% tighter from the right, or shift the crop left, so the second block leaves the frame."
+     },
+     {
+      "element": "caption fact",
+      "problem": "«Մեր դասերը ոգեշնչված են Այենգարի մեթոդով» says all classes are Iyengar-inspired; the bio lists hatha, restorative, integrative and youth yoga too.",
+      "fix": "«Մեր Այենգարից ոգեշնչված դասերին բլոկը միացնում է ձեռքերը…»."
+     }
+    ]
+   }
+  ],
+  "defects": []
+ },
+ "review_backends": [
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff",
+  "handoff"
+ ]
+}

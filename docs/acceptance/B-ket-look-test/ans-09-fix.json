@@ -1,0 +1,82 @@
+{
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "k02",
+   "pos": "50% 0%",
+   "tone": {
+    "top": 0,
+    "th": 0,
+    "bot": 0,
+    "bh": 0,
+    "mid": 0
+   },
+   "head": "Ձեռքերդ իրար չեն հասնում",
+   "type_blocks": [
+    {
+     "role": "head",
+     "text": "Ձեռքերդ իրար|չեն հասնում։|*Բլոկը* կօգնի",
+     "box": [
+      250,
+      104,
+      580
+     ],
+     "size": 60,
+     "align": "center",
+     "ink": "#9A3826"
+    },
+    {
+     "role": "label",
+     "text": "ԳՐԻՐ ՄԵԶ",
+     "box": [
+      820,
+      1228,
+      184
+     ],
+     "size": 22,
+     "align": "right",
+     "ink": "#9A3826"
+    },
+    {
+     "role": "label",
+     "text": "093 228732",
+     "box": [
+      760,
+      1262,
+      244
+     ],
+     "size": 24,
+     "align": "right",
+     "ink": "#9A3826"
+    }
+   ],
+   "brand_ink": "#9A3826",
+   "brand_y": 48,
+   "foot": [
+    "",
+    ""
+   ],
+   "plan": "Wed 16 Dec, picture (look test): hands do not reach, the block helps"
+  }
+ ],
+ "caption": "Եթե ձեռքերդ մեջքիդ հետևում իրար չեն հասնում, դա խնդիր չէ։ Մեր դասերը ոգեշնչված են Այենգարի մեթոդով. բլոկը միացնում է ձեռքերը, և դիրքը ստացվում է այնքան, որքան հիմա թույլ է տալիս մարմինդ։ Ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին։\n\nՈւզո՞ւմ ես գալ առաջին դասին. գրի՛ր մեզ։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "own_wording": [
+  "Ձեռքերդ իրար չեն հասնում։ Բլոկը կօգնի",
+  "ԳՐԻՐ ՄԵԶ",
+  "caption except «Ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին» (studio, 18 Oct 2026)"
+ ],
+ "decisions": {
+  "fix": 1,
+  "changes": [
+   "headline adds «իրար» and becomes a statement (no «՞», whose glyph read as a heavy blob); 3 lines at 60 px inside x 250-830, clear of the yellow pot (left) and the plant (right); about 50 px above her elbow",
+   "brand name moved up to y 48 to free the wall",
+   "bottom tone removed: the photo is untouched everywhere",
+   "white footer replaced: «ԳՐԻՐ ՄԵԶ» + the phone in brick red on the light floor at the lower right, below the strap and clear of her hand (the on-image action)",
+   "phone shown in its local form 093 228732 (same number) to fit the free floor; the address stays in the caption because every bottom-left position crosses her black top",
+   "caption: «Այենգարի մոտեցմամբ» → «ոգեշնչված են Այենգարի մեթոդով» (the known fact), «քո մարմնի չափով» → «այնքան, որքան հիմա թույլ է տալիս մարմինդ»"
+  ],
+  "not_fixable_with_this_photo": "the second student's cut-off blue block at the right edge; the photo fills the width, so it cannot be cropped out",
+  "checked_first": "debug render brands/ket/kit-trial-b (NOT FOR DELIVERY), CHECKS OK, opened at full size and 320 px"
+ }
+}

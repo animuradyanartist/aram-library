@@ -1,0 +1,86 @@
+{
+ "status": "ready",
+ "return_reason": null,
+ "first_glance": "a woman holding a blue block between her two hands behind her back: the block is where her hands would not meet",
+ "action": "write to the studio to come to a first class (message)",
+ "format": "picture",
+ "needs_picture": true,
+ "photo": {
+  "id": "k02",
+  "shows": "a blonde student in a black top, one arm over the shoulder and one from below, both hands holding a blue foam block behind her back (the hands do not touch; the block joins them); behind her, blurred, a second student in red and grey doing the same with a block, a shelf with yellow pots at the left, a plant at the right, a light cream wall",
+  "calm_zone": "the cream wall at the top between the shelf (left ~25%) and the plant (right ~30%), above her raised elbow (about 26% from the top in the frame)",
+  "crop": "full width; keep the top of the photo (pos 50% 0%) so the wall stays above her elbow; keep both hands and the whole block"
+ },
+ "type_solution": "the brand's centred Noto Serif Armenian, medium (about 76-84 px), one slanted word «Բլոկը», set in the brand's brick red #9A3826 directly on the light wall: no tone at all, the photo keeps its daylight; KET YOGA STUDIO small at the top; facts small at the bottom",
+ "on_picture": {
+  "label": null,
+  "headline": "Ձեռքերդ չե՞ն հասնում|*Բլոկը* կօգնի",
+  "sub": null
+ },
+ "caption": "Եթե ձեռքերդ մեջքիդ հետևում իրար չեն հասնում, դա խնդիր չէ։ Մեր Այենգարի մոտեցմամբ դասերին բլոկը միացնում է դրանք, և դիրքը ստացվում է քո մարմնի չափով։ Ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին։\n\nՈւզո՞ւմ ես գալ առաջին դասին. գրի՛ր մեզ։\n\nԾարավ Աղբյուր 55/5 · +374 93 228732",
+ "main_visual": "the blue block held between her two hands",
+ "headline_place": "top centre on the cream wall, above her elbow",
+ "empty_space": "the wall around the headline; nothing between the headline and her head",
+ "reading_order": [
+  "headline «Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի»",
+  "the block between her hands",
+  "address and phone"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "both hands and the whole blue block visible and free of type",
+  "headline clear of her elbow and of the blurred plant",
+  "«՞» on «չե՞ն», capital «Բ» typed by hand",
+  "readable at 320 px",
+  "no tone over the photo unless the footer truly needs it; the wall stays light",
+  "footer clear of her hands"
+ ],
+ "own_wording": [
+  "Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի (headline)",
+  "caption, except «Ուսուցիչը պրակտիկան հարմարեցնում է քո ռիթմին», the studio's own words of 18 Oct 2026"
+ ],
+ "brand": "ket",
+ "week": "2026-12-14-r2",
+ "plan_version": 1,
+ "post_id": "p1",
+ "post_rev": "cf79d53e",
+ "post": {
+  "day": "2026-12-16",
+  "format": "picture",
+  "audience": "people who think they are not flexible enough for yoga",
+  "goal": "show, in one visible moment from a real class, that the class meets the body where it is; a message to ask about a first class",
+  "idea": "Ձեռքերը մեջքի հետևում չեն հանդիպում. բլոկը միացնում է դրանք, և դիրքը ստացվում է հենց այսօր",
+  "question": "Իսկ եթե ձեռքերս չեն հասնում իրար",
+  "promise": "Որտեղ ձեռքը չի հասնում, բլոկն է օգնում",
+  "angle": "one concrete limit of the body, solved in front of the viewer",
+  "topic": "not flexible enough: the block bridges the gap",
+  "headline_draft": "Որտեղ ձեռքը չի հասնում, բլոկն է օգնում",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "a student holding a block between her hands behind her back",
+    "have": "k02"
+   },
+   {
+    "kind": "fact",
+    "need": "Iyengar-inspired classes",
+    "have": "bio, read 8 Dec 2026"
+   }
+  ],
+  "unconfirmed": [],
+  "differs_from": [
+   {
+    "earlier": "held look test 2026-12-14-r1 «Աթոռն էլ յոգայի մաս է»",
+    "how": "that one explained the room's objects (why chairs); this one starts from the viewer's own fear (my hands don't reach) and shows the answer happening; its photo k01 could not show the chair, k02 shows the block whole"
+   },
+   {
+    "earlier": "ket-yoga-plan.md post 2 «Այստեղ չկա «կատարյալ» մարմնի չափանիշ»",
+    "how": "that is a general reassurance; this is one concrete, visible solution"
+   }
+  ],
+  "id": "p1",
+  "rev": "cf79d53e"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T16:34:51+00:00"
+}

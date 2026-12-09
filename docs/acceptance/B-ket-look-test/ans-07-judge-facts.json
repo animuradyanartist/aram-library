@@ -1,0 +1,43 @@
+{
+  "ok": false,
+  "seen_at": ["full", "320"],
+  "first_seen": "The brick-red two-line headline on the cream wall, then the blue block between her two hands; the footer is a thin white line that is barely readable at 320 px.",
+  "slides": [
+    {
+      "slide": 1,
+      "scores": {
+        "copy_truth": {
+          "score": 6,
+          "evidence": "I read the headline letter by letter: Ձ-ե-ռ-ք-ե-ր-դ / չ-ե-՞-ն / հ-ա-ս-ն-ու-մ, then the italic Բ-լ-ո-կ-ը / կ-օ-գ-ն-ի. The spelling, the «՞» on «չե՞ն» and the capital «Բ» are all correct. The footer reads ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5 and +374 93 228732, which matches the facts. The photo is a real class with a block bridging hands that do not meet, so the picture is honest. Two weak points: the headline «Ձեռքերդ չե՞ն հասնում» does not say what the hands fail to reach («իրար» is missing), and the caption says «Այենգարի մոտեցմամբ դասերին», which is stronger than the known fact «Iyengar-inspired». The caption line «դիրքը ստացվում է քո մարմնի չափով» also sounds slightly translated."
+        },
+        "action": {
+          "score": 6,
+          "evidence": "The image has no call to action. The only next step on it is the phone number +374 93 228732, small at the bottom right in white spaced type, over the beige floor next to her lower hand. It is about 7 px tall at 320 px and only just legible. The caption does carry a clear, natural call to action: «Ուզո՞ւմ ես գալ առաջին դասին. գրի՛ր մեզ։» It stays quieter than the main idea, as it should, but it is close to too faint on the picture."
+        }
+      },
+      "defects": [
+        {
+          "element": "headline line 1 «Ձեռքերդ չե՞ն հասնում»",
+          "problem": "In Armenian, «հասնում» needs an object. Without «իրար», 'your hands don't reach' is unclear until you read the photo, and natural speech would say what they reach.",
+          "fix": "«Ձեռքերդ իրար չե՞ն հասնում» (if it is too long, set it at the lower end of the 76–84 px range, or break the line after «իրար»)."
+        },
+        {
+          "element": "caption «Մեր Այենգարի մոտեցմամբ դասերին»",
+          "problem": "This overstates the known fact. The bio says Iyengar-inspired among several styles (hatha, restorative and others), but the phrase reads as if the studio's classes are Iyengar-method classes.",
+          "fix": "«Մեր Այենգարից ոգեշնչված դասերին» or «Մեր դասերին»."
+        },
+        {
+          "element": "caption «դիրքը ստացվում է քո մարմնի չափով»",
+          "problem": "This sounds slightly calqued and unnatural.",
+          "fix": "«և դիրքը ստացվում է այնպես, ինչպես հարմար է քո մարմնին»."
+        },
+        {
+          "element": "footer at 320 px",
+          "problem": "The white footer text is only about 7 px tall on a mid-beige floor and hand area, so the phone, the only next step on the image, barely reads.",
+          "fix": "Raise the footer label size slightly toward the top of the 21–29 px range, or add the brand's warm brown edge tone only behind the footer strip."
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

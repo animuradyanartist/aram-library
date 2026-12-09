@@ -1,0 +1,43 @@
+{
+  "ok": false,
+  "seen_at": ["full", "320"],
+  "first_seen": "The bright blue foam block in the lower centre, held behind the blonde woman's back; the red headline on the cream wall comes second.",
+  "slides": [
+    {
+      "slide": 1,
+      "scores": {
+        "hook": {
+          "score": 7,
+          "evidence": "The headline reads letter by letter as «Ձեռքերդ չե՞ն հասնում / Բլոկը կօգնի». The question mark is on «չե՞ն», the capital «Բ» is correct and «Բլոկը» is slanted. It is brick red on the light wall, top centre, and nothing covers it. The photo below shows the answer: one hand comes over the shoulder, one from below, and the blue block joins them. A stranger gets 'hands don't reach, a block helps' fast. But at 320 px the headline is only about 12-13 px tall in a medium-weight serif. It is a quiet line, not something you take in at a glance. The block wins the first look and the words need a second one. The right end of «հասնում» runs into the blurred green plant, so the contrast drops there."
+        },
+        "action": {
+          "score": 4,
+          "evidence": "The picture has no next step on it. There is only a tiny white spaced-caps footer: «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» at the left and «+374 93 228732» at the right, about 6-7 px tall at 320 px. The address sits on the beige floor and runs onto the woman's arm, so the contrast is low and it is barely readable in the feed. The brief's action, 'write to us for a first class', is only in the caption. The phone number is legible when zoomed and is correctly quieter than the headline. The address is close to unreadable."
+        }
+      },
+      "defects": [
+        {
+          "element": "headline",
+          "problem": "At 320 px the medium serif is small (about 12-13 px cap height) and the block in the photo is read first. The end of «հասնում» touches the blurred plant at the right, so contrast drops there.",
+          "fix": "Make the headline about 10-15% larger within the 104 px limit, or tighten the tracking. Keep the whole line inside the clean wall between the shelf and the plant."
+        },
+        {
+          "element": "footer address",
+          "problem": "The thin white caps «ԾԱՐԱՎ ԱՂԲՅՈՒՐ 55/5» sit on the light beige floor and the skin of her arm, so they almost vanish at 320 px.",
+          "fix": "Add the brand's warm brown edge tone rgb(58,32,18) only behind the footer strip, or move the address up to a darker part of the frame. Keep it small."
+        },
+        {
+          "element": "action",
+          "problem": "Nothing on the picture asks the viewer to do anything. The 'write to us' action appears only in the caption.",
+          "fix": "Optional: add a small spaced-caps line such as «ԳՐԻ՛Ր ՄԵԶ» next to the phone, the same size as the footer."
+        },
+        {
+          "element": "footer phone",
+          "problem": "«+374 93 228732» starts just right of her fingers on the block, with only a few pixels between them.",
+          "fix": "Move the phone a little lower or further right so the hand has clear space around it."
+        }
+      ]
+    }
+  ],
+  "defects": []
+}

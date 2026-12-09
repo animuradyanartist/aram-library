@@ -545,6 +545,24 @@ def make_briefs(brand, week, cfg=None):
 
 # ---------------------------------------------------------------- ART DIRECTOR
 
+def precheck(brand, design_file, level='look-test'):
+    """The checks that run BEFORE the reviewers (facts guard, own photos, engine render), on a design the art director is
+    still working on. Costs no fix and no review; makes only a debug render marked NOT FOR DELIVERY. Both acceptance runs
+    of 9 Dec 2026 lost a fix to a check like this (a 21 px line, a re-written phone number)."""
+    d = json.load(open(design_file, encoding='utf-8'))
+    posts, caption = d.get('posts') or [], d.get('caption') or ''
+    ctx = brand_ctx.context(brand, level)
+    problems = [x['problem'] for x in brand_ctx.facts_guard(engine_texts(posts) + [caption], ctx)]
+    problems += [f'photo {p["photo"]} is not in the brand\'s own photos' for p in posts if p.get('photo') and p['photo'] not in ctx['photo_ids']]
+    name = 'precheck-' + os.path.splitext(os.path.basename(design_file))[0]
+    json.dump({'week': f'{brand} precheck (debug)', 'posts': posts}, open(L + f'brands/{brand}/weeks/{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    r = subprocess.run([PY, L + 'kit/make.py', brand, name, '--again'], capture_output=True, text=True)
+    problems += [l.strip() for l in r.stdout.splitlines() if '<--' in l]
+    if r.returncode != 0: problems.append('renderer failed: ' + (r.stdout + r.stderr)[-300:])
+    return {'result': 'precheck ok (debug render, not for delivery)' if not problems else 'precheck found problems', 'problems': problems,
+            'render': f'brands/{brand}/kit-{name}/', 'look_at': 'open posts/ at full size and small/ at 320 px before answering'}
+
+
 def engine_texts(posts):
     out = []
     for p in posts:
@@ -721,6 +739,7 @@ if __name__ == '__main__':
     x = s.add_parser('briefs'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('--answers')
     x = s.add_parser('build'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('post'); x.add_argument('--answers')
     x = s.add_parser('approve-look'); x.add_argument('brand'); x.add_argument('week'); x.add_argument('--words', required=True); x.add_argument('--verdict', required=True, choices=['approved', 'rejected'])
+    x = s.add_parser('precheck'); x.add_argument('brand'); x.add_argument('design'); x.add_argument('--level', default='look-test')
     x = s.add_parser('show'); x.add_argument('brand'); x.add_argument('week')
     A = a.parse_args()
     if getattr(A, 'answers', None): use_answers(A.answers)
@@ -734,6 +753,7 @@ if __name__ == '__main__':
         elif A.cmd == 'update': res = handle_update(json.load(sys.stdin if A.file == '-' else open(A.file, encoding='utf-8')))
         elif A.cmd == 'briefs': res = make_briefs(A.brand, A.week)
         elif A.cmd == 'build': res = build_post(A.brand, A.week, A.post)
+        elif A.cmd == 'precheck': res = precheck(A.brand, A.design, A.level)
         elif A.cmd == 'approve-look': res = approve_look(A.brand, A.week, A.words, A.verdict)
         else: res = chain(A.brand, A.week)
     except gate.WorkflowBlocked as exc:

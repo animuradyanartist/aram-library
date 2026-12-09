@@ -43,7 +43,7 @@ Production for a brand is allowed only when O1–O6 are done. Before O6 is appro
 ## Stage D — Art director (skill `skills/aram-art-director/`, craft `skills/aram-craft/`; `build_post`)
 
 - **Inputs**: the brief, the brand identity, the saved reference images, the approved photo, `fonts/`, the engine schema.
-- **Responsibilities**: three genuinely different compositions from the brand's identity, compared against brief and references, one chosen, all three recorded; render with `kit/make.py` (the only renderer); never select or recolour a package or another brand's layout.
+- **Responsibilities**: three genuinely different compositions from the brand's identity, compared against brief and references, one chosen, all three recorded; render with `kit/make.py` (the only renderer); before answering a design or a fix, run `kit/aram_flow.py precheck <brand> <design.json>` (facts guard, own photos, engine checks on a debug render; costs no fix); never select or recolour a package or another brand's layout.
 - **Output**: `brands/<brand>/weeks/flow-<run>-<post>-<rev>.json`, the render `brands/<brand>/kit-…/`, `design.json` with decisions.
 - **Done when**: stage R passes.
 

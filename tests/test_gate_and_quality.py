@@ -122,4 +122,28 @@ class Renderer(unittest.TestCase):
             os.remove(B / f'weeks/{wk}.json'); shutil.rmtree(B / f'kit-{wk}', ignore_errors=True)
 
 
+class Precheck(unittest.TestCase):
+    """The two pre-review mistakes of the 9 Dec acceptance runs are caught before a fix is spent."""
+    def run_pre(self, posts, caption=''):
+        if not shutil.which('node'): self.skipTest('node not installed')
+        f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8')
+        json.dump({'posts': posts, 'caption': caption}, f, ensure_ascii=False); f.close()
+        name = 'precheck-' + os.path.basename(f.name)[:-5]
+        try:
+            r = subprocess.run([sys.executable, L + 'kit/aram_flow.py', 'precheck', 'ket', f.name], capture_output=True, text=True, cwd=L)
+            return json.loads(r.stdout)
+        finally:
+            os.remove(f.name); shutil.rmtree(L + f'brands/ket/kit-{name}', ignore_errors=True)
+            if os.path.exists(L + f'brands/ket/weeks/{name}.json'): os.remove(L + f'brands/ket/weeks/{name}.json')
+
+    def test_rewritten_phone_and_tiny_line_are_caught(self):
+        head = {'role': 'head', 'text': 'Փորձ', 'box': [76, 200, 928], 'size': 70, 'align': 'center', 'ink': '#ffffff'}
+        bad = self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'type_blocks': [head, {'role': 'label', 'text': '093 228732', 'box': [76, 1200, 928], 'size': 21, 'align': 'center', 'ink': '#ffffff'}]}])
+        text = ' '.join(bad['problems'])
+        self.assertIn('093', text); self.assertIn('renderer failed', text)
+        ok = self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'type_blocks': [head, {'role': 'label', 'text': '+374 93 228732', 'box': [76, 1200, 928], 'size': 22, 'align': 'center', 'ink': '#ffffff'}]}])
+        self.assertEqual(ok['problems'], [])
+        self.assertTrue(any('not in the brand' in x for x in self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'stock-x', 'head': 'Փորձ'}])['problems']))
+
+
 if __name__ == '__main__': unittest.main()
