@@ -1,6 +1,6 @@
 ---
 name: aram-posts
-description: Make a brand's weekly Instagram posts (picture, 3-slide carousel, picture) at art-director quality from the brand's own library. Use when asked for posts, a weekly plan or designs for any brand Aram serves (Ket Yoga, Nish, RS Wedding, AS Cleaning, Getap, Kapan Lodge, or a new one), or to add a brand to the library.
+description: Make a brand's weekly Instagram posts (picture post, 3-slide carousel, simple post without an image) at art-director quality from the brand's own library. Use when asked for posts, a weekly plan or designs for any brand Aram serves (Ket Yoga, Nish, RS Wedding, AS Cleaning, Getap, Kapan Lodge, or a new one), or to add a brand to the library.
 ---
 
 # Aram posts: one brand, one week, high quality
@@ -91,7 +91,7 @@ In the owner's Chrome: open the profile, collect the grid links, read each post 
 
 ## 2. Plan
 
-A week is 3 posts: picture, 3-slide carousel (cover + 2), picture. Each has one "why" line resting on a measured number. Carousel points come from the brand's own captions and bio. The client is asked only for photos.
+A week is 3 posts: picture post (one photo with the headline), 3-slide carousel, SIMPLE post without an image (owner, 9 Dec 2026); see WORKFLOW.md Part C. Each has one "why" line resting on a measured number. Carousel points come from the brand's own captions and bio. The client is asked only for photos.
 
 ## 3. References: go deep, not first-screen
 

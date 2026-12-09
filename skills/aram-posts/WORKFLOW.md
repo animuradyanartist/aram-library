@@ -9,7 +9,7 @@ Aram works alone. The owner is asked for three things only: photos, facts, and a
 | # | Step | Output | Stop if |
 |---|---|---|---|
 | A1 | **Research** the brand's Instagram in the owner's Chrome, read-only (40–100 own posts, 8–20 similar accounts). Every number comes from a page that was opened. | `docs/plans/<brand>-research.md` | no browser: work only from what is saved, say so |
-| A2 | **Plan** one week: picture, 3-slide carousel, picture. One "why" line per post resting on a measured number. | `docs/plans/<brand>-plan.md` | the research is of the wrong account: mark every line "needs the client's confirmation" |
+| A2 | **Plan** one week, always these three: picture post (one photo with the headline), 3-slide carousel, SIMPLE post without an image (owner, 9 Dec 2026). One "why" line per post resting on a measured number. | `docs/plans/<brand>-plan.md` | the research is of the wrong account: mark every line "needs the client's confirmation" |
 | A3 | **Photos**: put the brand's own photos in `photos/<brand>/own/`, write `index.txt` (one line per photo: what is in it, sharp or soft, where it is calm). | the folder + index | fewer than 3 usable photos: ask the client for photos, build nothing yet |
 | A4 | **References**: deep Pinterest search by `kit/pinterest-brief.md` (real businesses of the same trade, not template packs). Owner's references outrank mine. | `brands/<brand>/refs/deep/` + `notes.md` | |
 | A5 | **The look**, from A4 only. Headline font from `fonts/` first, a different one from every other brand. Colours read from the brand's own photos or logo. ONE graphic device. Write it in the brand skill under "The brand's OWN look" and in `brand.json`. | `skills/<brand>/SKILL.md`, `brands/<brand>/brand.json` | the look could be another brand's with new colours: start A5 again |
@@ -42,6 +42,19 @@ Aram works alone. The owner is asked for three things only: photos, facts, and a
 12. **Send to the owner**, in plain Armenian: the pictures only; which photo is on which; my own wording listed; what was not checked; what is unconfirmed.
 13. **Write down**: the verdict and every new rule into the brand skill; a rule that holds for all brands into `SKILL.md`; the owner's words into `docs/owner-rules/`. The next version after a delivered one gets a new week name (`…-b`).
 14. **Publish or send to the client only after the owner's explicit yes** for that post.
+
+## Part C. A whole week without anyone assembling it by hand
+
+The owner (9 Dec 2026): "we must not go and put the posts together by hand every time; Aram must do it himself."
+One request, "the week for <brand>", means Aram runs Part B for all three posts and delivers three finished pictures. Nobody chooses photos, writes texts or fixes layouts for him.
+
+| Post | Needs | If it is missing |
+|---|---|---|
+| Picture post | ONE own photo that carries the headline | ask the client for that one photo; deliver the other two posts meanwhile |
+| Carousel (cover + 2) | a cover photo; the two inner slides are flat colour with a drawing, diagram or text, never dependent on new photos | cover on flat colour |
+| Simple post, no image | nothing from the client | never blocked |
+
+The simple post: the brand's flat colour, its headline font, its one graphic device, ONE sentence. It states no fact about the business that is not confirmed. Its sentence is, in this order of preference: a line from the brand's own captions or bio; a tip already in the plan; a question to the audience. It is judged by two judges only (language, art director): there is no photo to judge.
 
 ## What costs money, and the limits
 

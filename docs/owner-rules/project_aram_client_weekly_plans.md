@@ -33,3 +33,6 @@ What the owner decided (5–6 Dec 2026):
 **Why:** an earlier research job was rejected as too shallow; the owner wants plans a client can approve in seconds.
 
 **How to apply:** method that worked — in the user's Chrome open the profile, collect grid links, fetch each post page's HTML and read `og:description` (likes, comments, date, caption); find competitors via the "Similar accounts" button plus web search; never private API endpoints, never like/follow/message. Research notes are in the shared notes folder (niche-design-studio-research.md, rs-wedding-design-research.md).
+
+
+**Changed by the owner on 2026-12-09:** a week is picture post (with a photo), carousel, and a SIMPLE post without an image (not picture, carousel, picture). Aram must make the whole week himself; nobody assembles posts by hand. Order of work: `skills/aram-posts/WORKFLOW.md` in the aram-library repo (Part C).

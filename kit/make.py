@@ -120,6 +120,8 @@ def extras(p, c):
     for x1, y1, x2, y2, *sw in p.get('lines', []):   # hairline drawing: horizontal or vertical strokes; an optional fifth number is that line's own weight
         sw = sw[0] if sw else p.get('stroke', 1.6)
         out += ln(min(x1, x2) - (sw / 2 if x1 == x2 else 0), min(y1, y2) - (sw / 2 if y1 == y2 else 0), max(abs(x2 - x1), sw), max(abs(y2 - y1), sw), c, .95)
+    for x, y, size, txt, *ink in p.get('texts', []):   # small labels inside a diagram: [x, y, size, text, optional ink]
+        out += f'<div class="t lab" style="left:{x}px;top:{y}px;font-size:{size}px;color:{ink[0] if ink else c}">{txt}</div>'
     m = p.get('measure')                      # a true dimension line: {"x":1004,"top":208,"bottom":1062,"label":"հատակ"}
     if m:
         x, t, bt = m['x'], m['top'], m['bottom']

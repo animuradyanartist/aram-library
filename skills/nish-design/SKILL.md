@@ -23,7 +23,7 @@ Base method: `skills/aram-posts/SKILL.md` (read it first). Last updated 8 Dec 20
 ## Plan (follow exactly; texts go on the posts in Armenian)
 1. Picture "A room that grows with them" = «Սենյակ, որը մեծանում է նրանց հետ»: a finished kids' room. The studio's renders so far show a bedroom with a desk, NOT a kids' room.
 2. Carousel "Getting your keys in 2027? Decide these first": see your home in 3D before work starts; plan floor-to-ceiling storage early. (Points were read on the wrong account: confirm with the real studio.)
-3. Picture "Handover day": the living room of a completed flat with the community name.
+3. Picture "Handover day": the living room of a completed flat with the community name. SINCE 9 Dec 2026 the third post of a week is a SIMPLE post without an image (owner); "Handover day" waits as a future picture post until a real photo and the community name arrive. This week's simple post: the question «Ո՞ր սենյակից կսկսեիք ձեր տան նախագիծը» over a drawn four-room plan (`kit-2026-12-07-m`, all wording mine, states no fact).
 
 ## Look
 Not chosen yet. Five looks of the 7 Dec post, one per owner reference: `brands/nish_dec7_refs.py` → `brands/nish/dec7-refs/posts/variant-1..5.jpg`; the same on render own4: `brands/nish_dec7_refs2.py` → `brands/nish/dec7-refs-2/posts`. Earlier: version A (Bebas, Clean line package), version B (condensed serif capitals + one script word).
@@ -85,3 +85,6 @@ Rules learned:
 - Slide 3 wording «Առաստաղին հասնող պահարանները» («Մինչև առաստաղ պահարանները» is ambiguous).
 - Cost: at most ONE judges round per version; fix from their notes and check by eye, do not loop.
 Own wording: «այս երկուսը», «01», «02», «Նախքան վերանորոգումը», «Այդպես անակնկալներն ավելի քիչ կլինեն։», «հասնող», «առաստաղ», «հատակ», pager lines, «Գրեք մեզ». Still open: both tips need the studio's confirmation; Friday picture needs a real photo of a finished room and the community name.
+
+## Simple post (9 Dec 2026): `brands/nish/kit-2026-12-07-m/posts/3-simple-question.jpg`
+The week's third post, no image: question «Ո՞ր սենյակից կսկսեիք ձեր տան նախագիծը» over a drawn four-room plan, «Գրեք մեկնաբանություններում». Two judges, one round: language 9 (no blocker); art director 6.5 on the first draw (four closed boxes read as a table). Fixed after: outer wall 6 px, inner 2 px, door gaps with quarter arcs (`drape` path), window marks, living room the largest, labels 28 px. Not re-judged. Rule: a floor plan needs doors and unequal rooms or it is a table.
