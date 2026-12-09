@@ -195,7 +195,14 @@ def extras(p, c):
             yy = y + 30 + i * ch
             out += (f'<div class="t lab" style="left:{sx + 40}px;top:{yy + 6:.0f}px;font-size:22px;color:{ink};opacity:.7">{lab}</div>'
                     f'<div class="t" style="left:{sx + 40}px;top:{yy + 40:.0f}px;font-size:{tk.get("cell_px", 56)}px;{code};color:{hot if i == len(cells) - 1 else ink}">{val}</div>')
-    gc = p.get('giftcard')                    # a flat gift card (MyGift): {"x":140,"y":560,"w":800,"h":500,"bg":"#FFFFFF","ribbon":"#6DCF39","tiles":5,"tile":"#E9F7E1","tilt":-6,"open":0}
+    for gc in (p.get('giftcards') or [p.get('giftcard')]):   # one card, or a pile of overlapping cards (POINTITI-style), drawn back to front
+      out += giftcard_svg(gc, c) if gc else ''
+    if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
+    return out
+
+def giftcard_svg(gc, c):
+    out = ''
+    # a flat gift card (MyGift): {"x":140,"y":560,"w":800,"h":500,"bg":"#FFFFFF","ribbon":"#6DCF39","tiles":5,"tilt":-6}; "bow_style": "rays" | "none"
     if gc:                                    # rounded card, a ribbon band, a bow of two flat loops, up to 5 blank tiles = the brands still to be chosen (never real logos)
         x, y, w, h = gc['x'], gc['y'], gc['w'], gc['h']; r = gc.get('r', 40); rb = gc.get('ribbon', c); bx = x + round(w * gc.get('band', .28)); bw = gc.get('band_w', 54)
         n = gc.get('tiles', 0); ts = gc.get('tile_px', 92); gap = gc.get('tile_gap', 22); tx0 = x + w - 48 - n * ts - (n - 1) * gap; ty = y + h - 48 - ts
@@ -210,6 +217,9 @@ def extras(p, c):
                             + ('' if gc.get('bow_solid') else f'M{cx + sgn * 22 * k} {cy - 12 * k} C {cx + sgn * 50 * k} {cy - 74 * k}, {cx + sgn * 118 * k} {cy - 70 * k}, {cx + sgn * 112 * k} {cy - 32 * k} C {cx + sgn * 106 * k} {cy - 10 * k}, {cx + sgn * 60 * k} {cy - 6 * k}, {cx + sgn * 22 * k} {cy - 12 * k} Z') + '"/>')
         tail = lambda sgn: f'<path fill="{rb}" d="M{cx - sgn * 8 * k} {cy + 6} C {cx + sgn * 20 * k} {cy + 50 * k}, {cx + sgn * 50 * k} {cy + 80 * k}, {cx + sgn * 80 * k} {cy + 118 * k} L{cx + sgn * 62 * k} {cy + 100 * k} L{cx + sgn * 46 * k} {cy + 128 * k} C {cx + sgn * 26 * k} {cy + 90 * k}, {cx + sgn * 8 * k} {cy + 50 * k}, {cx - sgn * 14 * k} {cy + 18 * k} Z"/>'
         bow = loop(-1) + loop(1) + tail(-1) + tail(1) + f'<rect x="{cx - 24 * k}" y="{cy - 24 * k}" width="{48 * k}" height="{44 * k}" rx="{12 * k}" fill="{rb}"/>'
+        if gc.get('bow_style') == 'rays':      # a bow as flat bars radiating from the knot (POINTITI reference)
+            nr = gc.get('rays', 7); bow = ''.join(f'<rect x="{cx - 9 * k}" y="{cy - 120 * k}" width="{18 * k}" height="{120 * k}" rx="{9 * k}" fill="{rb}" transform="rotate({-75 + i * 150 / (nr - 1):.1f} {cx} {cy})"/>' for i in range(nr))
+        if gc.get('bow_style') == 'none': bow = ''
         out += (f'<svg class="a" style="left:0;top:0;transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2}px {y + h / 2}px" width="1080" height="1350" viewBox="0 0 1080 1350">'
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{gc.get("bg", "#FFFFFF")}"/>'
                 f'<rect x="{bx}" y="{y}" width="{bw}" height="{h}" fill="{rb}"/>'
@@ -218,7 +228,6 @@ def extras(p, c):
         if gc.get('label'):                    # text printed ON the card (the brand's wordmark), turning with it
             out += (f'<div class="t" style="left:{x + round(w * gc.get("band", .28)) + bw + gc.get("label_gap", 110)}px;top:{y + 48}px;font-size:{gc.get("label_px", 52)}px;font-weight:800;letter-spacing:-.01em;color:{gc.get("label_ink", rb)};'
                     f'transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2 - (x + round(w * gc.get("band", .28)) + bw + gc.get("label_gap", 110))}px {y + h / 2 - y - 48}px">{gc["label"]}</div>')
-    if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
     return out
 
 def post(p, b):
@@ -227,6 +236,7 @@ def post(p, b):
         return '<div class="p">' + photo_layer(p['photo'], k, p.get('tone', {}), p.get('pos', '50% 50%')) + ''.join(f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{col}"></div>' for x, y, w, h, col in p.get('panels', [])) + chrome(p, b, '#fff') + stack(p, '#fff', b) + extras(p, '#fff') + '</div>'
     if p['t'] == 'flat':
         c = p.get('ink', b['ink']); out = f'<div class="p" style="background:{p.get("bg", b["flat"])};color:{c}">'
+        out += ''.join(f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{col};border-radius:{p.get("panel_r", 0)}px"></div>' for x, y, w, h, col in p.get('panels', []))   # flat shapes on the field (a paper slip, a note)
         ins = p.get('inset')                  # {"photo":"own2","box":[110,190,860,500],"pos":"50% 62%"}
         if ins:
             x, y, w, h = ins['box']
@@ -252,6 +262,7 @@ def post(p, b):
             for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)) if ins.get('marks', True) else ():
                 out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
         if p.get('rule_y'): out += ln(490, p['rule_y'], 100, 1.6, c, .7)
+        if p.get('type_over'): return out + extras(p, c) + chrome(p, b, c) + stack(p, c, b) + '</div>'   # the words printed ON the object (wrapped-box reference)
         return out + chrome(p, b, c) + stack(p, c, b) + extras(p, c) + '</div>'
     raise SystemExit('unknown template ' + p['t'])
 

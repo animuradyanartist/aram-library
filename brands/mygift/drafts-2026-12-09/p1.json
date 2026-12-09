@@ -1,0 +1,92 @@
+{
+ "posts": [
+  {
+   "name": "p1",
+   "t": "flat",
+   "bg": "#6DCF39",
+   "ink": "#173F0E",
+   "brand_ink": "#173F0E",
+   "chrome_ink": "#173F0E",
+   "ref": {
+    "file": "10-wrapped-box-type.png",
+    "takes": "the headline is printed ON the gift itself, and the gift fills almost the whole frame"
+   },
+   "giftcard": {
+    "x": 70,
+    "y": 290,
+    "w": 940,
+    "h": 800,
+    "r": 44,
+    "bg": "#FFFFFF",
+    "ribbon": "#173F0E",
+    "band": 0.15,
+    "band_w": 44,
+    "tiles": 5,
+    "tile": "#9ED67A",
+    "tile_px": 92,
+    "tile_gap": 20,
+    "tilt": 0,
+    "bow": 1.15,
+    "bow_solid": true
+   },
+   "type_blocks": [
+    {
+     "role": "head",
+     "text": "Նվեր ղեկավարին՝|առանց սխալվելու",
+     "box": [
+      300,
+      440,
+      680
+     ],
+     "size": 68,
+     "align": "left",
+     "ink": "#173F0E"
+    },
+    {
+     "role": "sub",
+     "text": "Ընտրիր մինչև 5 բրենդ,|իսկ նվերը թող ինքն ընտրի",
+     "box": [
+      300,
+      650,
+      680
+     ],
+     "size": 40,
+     "align": "left",
+     "ink": "#173F0E"
+    }
+   ],
+   "cta": "MyAmeria → Apps → MyGift",
+   "cta_x": 76,
+   "cta_bg": "#173F0E",
+   "cta_ink": "#6DCF39",
+   "type_over": true
+  }
+ ],
+ "caption": "Նվեր ղեկավարին՝ առանց սխալվելու 🎁\n\nՉգիտե՞ս՝ ինչ է նրան պետք։ MyGift-ով ընտրում ես առիթն ու գումարը, նշում մինչև 5 բրենդ և ավելացնում շնորհավորանքդ։ Իսկ նվերը ղեկավարդ ընտրում է ինքը։\n\nMyGift-ը հասանելի է Ամերիաբանկի MyAmeria հավելվածում՝ Apps բաժնում 💚",
+ "own_wording": [
+  "Նվեր ղեկավարին՝ առանց սխալվելու",
+  "Ընտրիր մինչև 5 բրենդ, իսկ նվերը թող ինքն ընտրի",
+  "caption from MyGift's caption facts"
+ ],
+ "decisions": {
+  "alternatives": [
+   {
+    "name": "A",
+    "reading_order": "headline, picture, action",
+    "weakness": "—"
+   },
+   {
+    "name": "B",
+    "reading_order": "picture first",
+    "weakness": "weaker hook"
+   },
+   {
+    "name": "C",
+    "reading_order": "type only",
+    "weakness": "no idea in the picture"
+   }
+  ],
+  "chosen": "A",
+  "reason": "the headline is printed ON the gift itself, and the gift fills almost the whole frame"
+ }
+}
