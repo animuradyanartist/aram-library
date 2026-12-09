@@ -1,0 +1,19 @@
+{
+ "name": "GO TRAVEL",
+ "flat": "#F2490C",
+ "ink": "#FFF6EC",
+ "tone": "14,22,44",
+ "foot": ["Փարպեցի 15", "099 56 66 14"],
+ "photos": "photos/stock/travel",
+ "refs": "brands/gotravel/refs/deep",
+ "skill": "skills/gotravel/SKILL.md",
+ "head_font": "display",
+ "head_file": "fonts/bahamas.ttf",
+ "head_latin": "Squada One",
+ "head_lh": 1.08,
+ "head_track": ".01em",
+ "head_accent": "#57D17E",
+ "lang": "hy",
+ "goal": "more calls and visits to Parpetsi 15 for the advertised packages",
+ "look": "\"The boarding pass\": a real photo of the destination, a bold Bahamas headline top-left on a navy edge tone, and a cream boarding-pass card (GO TRAVEL, route codes with the logo's green paper plane, days and price on the stub). Flat posts: the logo's orange-red field."
+}

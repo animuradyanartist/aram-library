@@ -161,7 +161,7 @@ def history(brand, cfg, week):
     c = brand_conf(cfg, brand); items = []
     if c.get('plan_md'): items += md_plan_items(os.path.join(L, c['plan_md']), os.path.basename(c['plan_md']))
     for f in sorted(glob.glob(L + f'brands/{brand}/weeks/*.json')):
-        if re.search(r'/(new|flow)-', f): continue
+        if re.search(r'/(new|flow|trial)-', f): continue
         try: posts = json.load(open(f, encoding='utf-8'))['posts']
         except (ValueError, KeyError): continue
         for p in posts:

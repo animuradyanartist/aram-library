@@ -1,0 +1,271 @@
+{
+ "brand": "gotravel",
+ "week": "2026-12-14",
+ "tz": "Asia/Yerevan",
+ "chat_id": null,
+ "versions": [
+  {
+   "v": 1,
+   "posts": [
+    {
+     "day": "2026-12-15",
+     "format": "picture",
+     "audience": "people in Yerevan looking for a short winter trip to Europe with a fixed budget",
+     "goal": "calls to 099 56 66 14 or visits to Parpetsi 15 about the Budapest package",
+     "idea": "Բուդապեշտ՝ 5 օր, 410 եվրոյին համարժեք դրամով, ավիատոմսով, հյուրանոցով և նախաճաշով։",
+     "question": "Որքա՞ն արժե 5 օր Բուդապեշտում",
+     "promise": "Բուդապեշտ 5 օր 410 եվրո ավիատոմսով և հյուրանոցով",
+     "angle": "one offer with its price",
+     "topic": "Budapest package",
+     "headline_draft": "Բուդապեշտ, 5 օր",
+     "materials": [
+      {
+       "kind": "photo",
+       "need": "Budapest, recognisable",
+       "have": "tra001"
+      },
+      {
+       "kind": "fact",
+       "need": "price and contents",
+       "have": "caption of 8 Dec 2026"
+      }
+     ],
+     "unconfirmed": [
+      {
+       "what": "410 € գինը դեռ գործո՞ւմ է",
+       "why": "price from the caption of 8 Dec; prices change"
+      }
+     ],
+     "differs_from": [
+      {
+       "earlier": "GoTravel's own Budapest flyer of 8 Dec (4 likes)",
+       "how": "same offer, but one clear promise (place + days + price) instead of a flyer with every detail"
+      }
+     ],
+     "id": "p1",
+     "rev": "8e4d9622"
+    },
+    {
+     "day": "2026-12-17",
+     "format": "carousel",
+     "audience": "families and friends who want New Year away and do not want to organise it themselves",
+     "goal": "sign-ups for the New Year group tour to St Petersburg",
+     "idea": "Ամանորը Սանկտ Պետերբուրգում՝ խմբային տուր, 6 օր, 430 000 դրամ. ինչ է ներառված և ինչպես գրանցվել։",
+     "question": "Ինչո՞վ գնալ Ամանորին, որ ոչինչ չկազմակերպես ինքդ",
+     "promise": "Խմբային տուրում ամեն ինչ ներառված է՝ ավիատոմսից մինչև էքսկուրսիաներ",
+     "angle": "a ready group trip",
+     "topic": "St Petersburg New Year group tour",
+     "headline_draft": "Ամանորը՝ Սանկտ Պետերբուրգում",
+     "materials": [
+      {
+       "kind": "photo",
+       "need": "St Petersburg in winter",
+       "have": "tra002"
+      },
+      {
+       "kind": "fact",
+       "need": "price, days, contents",
+       "have": "caption of 7 Dec 2026"
+      }
+     ],
+     "unconfirmed": [
+      {
+       "what": "Տուրի ճշգրիտ օրերը և 430 000 դրամ գինը",
+       "why": "the caption says only «Ամանորին» and gives the price of 7 Dec"
+      }
+     ],
+     "differs_from": [
+      {
+       "earlier": "this plan's Budapest post",
+       "how": "a group tour for New Year with everything organised, not a short city break; a different city and a different question"
+      }
+     ],
+     "id": "p2",
+     "rev": "ec09e5f7"
+    },
+    {
+     "day": "2026-12-19",
+     "format": "simple",
+     "audience": "people who see GoTravel's offers but do not know the agency",
+     "goal": "trust: 17 years in Armenia, before they call",
+     "idea": "Տասնյոթ տարի Հայաստանում. վստահություն, պրոֆեսիոնալ թիմ, մրցունակ գներ (իրենց բիոյից)։",
+     "question": "Ինչո՞ւ վստահել GoTravel-ին",
+     "promise": "Տասնյոթ տարվա փորձ Հայաստանում",
+     "angle": "trust in one line",
+     "topic": "the agency itself",
+     "headline_draft": "Տասնյոթ տարի Հայաստանում",
+     "materials": [
+      {
+       "kind": "text",
+       "need": "one sentence on the orange field",
+       "have": null
+      }
+     ],
+     "unconfirmed": [],
+     "differs_from": [
+      {
+       "earlier": "every offer post",
+       "how": "says nothing about a destination; only the agency's own bio line"
+      }
+     ],
+     "id": "p3",
+     "rev": "5664b8d9"
+    }
+   ],
+   "parent": null,
+   "made_by": "planner",
+   "created": "2026-12-09T15:14:20+00:00",
+   "status": "approved",
+   "problems_left": []
+  }
+ ],
+ "approved": 1,
+ "approvals": [
+  {
+   "v": 1,
+   "at": "2026-12-09T15:14:24+00:00",
+   "via": "button"
+  }
+ ],
+ "seen_updates": [
+  7101
+ ],
+ "outbox": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T15:14:20+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա GO TRAVEL-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 3 փոստ (տարբերակ 1)։\n\n1 · Երեքշաբթի, 15 դեկտեմբերի · Նկար\n«Բուդապեշտ, 5 օր»\nԲուդապեշտ՝ 5 օր, 410 եվրոյին համարժեք դրամով, ավիատոմսով, հյուրանոցով և նախաճաշով։\n⚠ Հաստատեք՝ 410 € գինը դեռ գործո՞ւմ է\n\n2 · Հինգշաբթի, 17 դեկտեմբերի · Կարուսել (3 էջ)\n«Ամանորը՝ Սանկտ Պետերբուրգում»\nԱմանորը Սանկտ Պետերբուրգում՝ խմբային տուր, 6 օր, 430 000 դրամ. ինչ է ներառված և ինչպես գրանցվել։\n⚠ Հաստատեք՝ Տուրի ճշգրիտ օրերը և 430 000 դրամ գինը\n\n3 · Շաբաթ, 19 դեկտեմբերի · Պարզ փոստ՝ առանց նկարի\n«Տասնյոթ տարի Հայաստանում»\nՏասնյոթ տարի Հայաստանում. վստահություն, պրոֆեսիոնալ թիմ, մրցունակ գներ (իրենց բիոյից)։\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:gotravel:2026-12-14:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:gotravel:2026-12-14:1:p1"
+       },
+       {
+        "text": "✏️ Փոխել 2",
+        "callback_data": "change:gotravel:2026-12-14:1:p2"
+       },
+       {
+        "text": "✏️ Փոխել 3",
+        "callback_data": "change:gotravel:2026-12-14:1:p3"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:gotravel:2026-12-14:1:p1"
+       },
+       {
+        "text": "🔁 Փոխարինել 2",
+        "callback_data": "replace:gotravel:2026-12-14:1:p2"
+       },
+       {
+        "text": "🔁 Փոխարինել 3",
+        "callback_data": "replace:gotravel:2026-12-14:1:p3"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "brand",
+   "plan_v": 1
+  },
+  {
+   "id": "dry-2",
+   "key": "approved:v1",
+   "at": "2026-12-09T15:14:24+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
+   },
+   "to": "brand"
+  }
+ ],
+ "rejected": [],
+ "briefs": {
+  "p1": {
+   "rev": "8e4d9622",
+   "plan_v": 1,
+   "file": "briefs/p1-plan-v1-8e4d9622.json",
+   "model": "authored answers, brands/gotravel/flow/2026-12-14/authored/02-briefs.json",
+   "status": "ready",
+   "problems_left": []
+  },
+  "p2": {
+   "rev": "ec09e5f7",
+   "plan_v": 1,
+   "file": "briefs/p2-plan-v1-ec09e5f7.json",
+   "model": "authored answers, brands/gotravel/flow/2026-12-14/authored/02-briefs.json",
+   "status": "ready",
+   "problems_left": []
+  },
+  "p3": {
+   "rev": "5664b8d9",
+   "plan_v": 1,
+   "file": "briefs/p3-plan-v1-5664b8d9.json",
+   "model": "authored answers, brands/gotravel/flow/2026-12-14/authored/02-briefs.json",
+   "status": "ready",
+   "problems_left": []
+  }
+ },
+ "builds": {},
+ "returned": {},
+ "log": [
+  {
+   "at": "2026-12-09T15:14:20+00:00",
+   "event": "sunday-run",
+   "local": "2026-12-13T10:05+04:00",
+   "history_items": 0
+  },
+  {
+   "at": "2026-12-09T15:14:24+00:00",
+   "event": "update",
+   "model": "none needed",
+   "update_id": 7101,
+   "action": "approve",
+   "v": 1,
+   "post": null,
+   "words": "",
+   "result": "v1 approved"
+  },
+  {
+   "at": "2026-12-09T15:14:49+00:00",
+   "event": "brief",
+   "post": "p1",
+   "plan_v": 1,
+   "rev": "8e4d9622",
+   "file": "briefs/p1-plan-v1-8e4d9622.json"
+  },
+  {
+   "at": "2026-12-09T15:14:49+00:00",
+   "event": "brief",
+   "post": "p2",
+   "plan_v": 1,
+   "rev": "ec09e5f7",
+   "file": "briefs/p2-plan-v1-ec09e5f7.json"
+  },
+  {
+   "at": "2026-12-09T15:14:49+00:00",
+   "event": "brief",
+   "post": "p3",
+   "plan_v": 1,
+   "rev": "5664b8d9",
+   "file": "briefs/p3-plan-v1-5664b8d9.json"
+  }
+ ],
+ "model": "authored answers, brands/gotravel/flow/2026-12-14/authored/01-sunday-plan.json"
+}

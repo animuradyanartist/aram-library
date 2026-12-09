@@ -1,0 +1,5 @@
+GoTravel posts: destination photos from Unsplash (free licence), collected 9 Dec 2026 with the owner's yes. Each is used ONLY for the place it really shows (credits.json).
+tra001 colour  Budapest at night, Chain Bridge and Parliament; dark-blue sky top = calm, bright bridge bottom
+tra002 colour  St Petersburg, Bronze Horseman in snow; pale sky top half = calm
+tra003 colour  Limassol, sea from rocky beach, palm left; sky top = calm
+tra004 colour  airplane window from inside; dark cabin wall around the window = calm

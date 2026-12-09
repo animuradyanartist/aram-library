@@ -144,6 +144,36 @@ def extras(p, c):
             yy = mn['y'] + i * mn.get('gap', 74)
             out += ln(mn['x'], yy, mn['w'], 1.2, mn.get('rule', c), .5) + f'<div class="t sub" style="left:{mn["x"]}px;top:{yy + 16}px;font-size:{mn.get("size", 34)}px;color:{c}">{it}</div>'
         out += ln(mn['x'], mn['y'] + len(mn['items']) * mn.get('gap', 74), mn['w'], 1.2, mn.get('rule', c), .5)
+    tk = p.get('ticket')                      # a boarding pass laid on the photo (GoTravel): {"y":900,"h":260,"from":["EVN","Երևան"],"to":["BUD","Բուդապեշտ"],"cells":[["ՕՐ","5"],["ԳԻՆԸ","410 €"]],"head":"GO TRAVEL"}
+    if tk:
+        x, y, w, h = tk.get('x', 76), tk['y'], tk.get('w', 928), tk.get('h', 260)
+        bg, ink, acc, hot = tk.get('bg', '#FBF6EE'), tk.get('ink', '#1D2433'), tk.get('acc', '#2FA84F'), tk.get('hot', '#F2490C')
+        sx = x + round(w * tk.get('stub', .66))   # the perforation
+        cut = f'radial-gradient(circle 20px at {sx - x}px 0,transparent 19px,#000 20px),radial-gradient(circle 20px at {sx - x}px 100%,transparent 19px,#000 20px)'
+        out += (f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:20px;background:{bg};-webkit-mask:{cut};-webkit-mask-composite:source-in;mask:{cut};mask-composite:intersect"></div>'
+                f'<div class="a" style="left:{sx - 1}px;top:{y + 30}px;width:2px;height:{h - 60}px;background:repeating-linear-gradient(180deg,{ink} 0 9px,transparent 9px 18px);opacity:.35"></div>')
+        code = "font-family:'Squada One',sans-serif;letter-spacing:.02em;line-height:1"
+        top = y + 32
+        if tk.get('head'): out += f'<div class="t lab" style="left:{x + 40}px;top:{top}px;font-size:22px;color:{hot}">{tk["head"]}</div>'; top += 52
+        cy = top + tk.get('code_px', 96) // 2
+        f, t = tk.get('from'), tk.get('to')
+        if f and t:
+            out += (f'<div class="t" style="left:{x + 40}px;top:{top}px;font-size:{tk.get("code_px", 96)}px;{code};color:{ink}">{f[0]}</div>'
+                    f'<div class="t" style="right:{1080 - sx + 40}px;top:{top}px;font-size:{tk.get("code_px", 96)}px;{code};color:{ink};text-align:right">{t[0]}</div>'
+                    f'<div class="t lab" style="left:{x + 40}px;top:{top + tk.get("code_px", 96) + 14}px;font-size:22px;color:{ink};opacity:.7">{f[1]}</div>'
+                    f'<div class="t lab" style="right:{1080 - sx + 40}px;top:{top + tk.get("code_px", 96) + 14}px;font-size:22px;color:{ink};opacity:.7;text-align:right">{t[1]}</div>')
+            a0, a1 = x + 40 + tk.get('route', [150, 150])[0], sx - 40 - tk.get('route', [150, 150])[1]   # the dotted route between the two codes, the logo's green paper plane in its middle
+            out += (f'<div class="a" style="left:{a0}px;top:{cy}px;width:{a1 - a0}px;height:3px;background:repeating-linear-gradient(90deg,{ink} 0 6px,transparent 6px 14px);opacity:.45"></div>'
+                    f'<svg class="a" style="left:{(a0 + a1) // 2 - 26}px;top:{cy - 24}px" width="52" height="50" viewBox="0 0 52 50"><path d="M2 22 L50 3 L36 47 L24 30 Z" fill="{acc}"/><path d="M24 30 L50 3" stroke="{bg}" stroke-width="2"/></svg>')
+        elif tk.get('big'):   # no route: one big line in the ticket's main field (a date, a hotel)
+            out += f'<div class="t" style="left:{x + 40}px;top:{top}px;font-size:{tk.get("big_px", 64)}px;{code};color:{ink}">{tk["big"]}</div>'
+            if tk.get('big_sub'): out += f'<div class="t lab" style="left:{x + 40}px;top:{top + tk.get("big_px", 64) + 14}px;font-size:22px;color:{ink};opacity:.7">{tk["big_sub"]}</div>'
+        cells = tk.get('cells', [])
+        ch = (h - 60) / max(len(cells), 1)
+        for i, (lab, val) in enumerate(cells):
+            yy = y + 30 + i * ch
+            out += (f'<div class="t lab" style="left:{sx + 40}px;top:{yy + 6:.0f}px;font-size:22px;color:{ink};opacity:.7">{lab}</div>'
+                    f'<div class="t" style="left:{sx + 40}px;top:{yy + 40:.0f}px;font-size:{tk.get("cell_px", 56)}px;{code};color:{hot if i == len(cells) - 1 else ink}">{val}</div>')
     if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
     return out
 

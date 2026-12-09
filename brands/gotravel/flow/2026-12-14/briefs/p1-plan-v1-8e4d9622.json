@@ -1,0 +1,102 @@
+{
+ "status": "ready",
+ "format": "picture",
+ "needs_picture": true,
+ "first_glance": "Budapest at night and a boarding pass: EVN to BUD, 5 days, 410 €",
+ "action": "call 099 56 66 14 or come to Parpetsi 15",
+ "photo": {
+  "id": "tra001",
+  "shows": "Budapest at night: Parliament lit across the Danube, the Chain Bridge's lit tower at the bottom, a dark-blue sky at the top",
+  "calm_zone": "the dark sky at the top left; the river and the bridge at the bottom are busy but dark",
+  "crop": "full width; keep the Parliament's dome and the river whole"
+ },
+ "on_picture": {
+  "headline": "Բուդապեշտ|*5 օր*",
+  "label": "GO GO GO",
+  "ticket": {
+   "from": [
+    "EVN",
+    "ԵՐԵՎԱՆ"
+   ],
+   "to": [
+    "BUD",
+    "ԲՈՒԴԱՊԵՇՏ"
+   ],
+   "cells": [
+    [
+     "ՕՐ",
+     "5"
+    ],
+    [
+     "ԳԻՆԸ",
+     "410 €"
+    ]
+   ]
+  }
+ },
+ "caption": "GO GO GOOOOO BUDAPEST 🇭🇺\n\nԲուդապեշտ՝ 5 օր, 410€-ին համարժեք դրամով։\n\nՓաթեթը ներառում է՝ ավիատոմս, հյուրանոց, նախաճաշ, վիզայի աջակցություն, ապահովագրություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+ "main_visual": "the boarding pass on the night photo: route, days, price",
+ "headline_place": "top left on the dark sky, label above it",
+ "empty_space": "the Parliament's dome and the river between the headline and the card",
+ "reading_order": [
+  "Բուդապեշտ 5 օր",
+  "the photo",
+  "the card: EVN → BUD, 410 €",
+  "address and phone"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "the dome not covered by the card or the headline",
+  "410 € readable at 320 px",
+  "city names in capitals typed by hand (ԵՐԵՎԱՆ, never ԵՐԵՒԱՆ)"
+ ],
+ "own_wording": [
+  "GO GO GO (shortened from their opener)",
+  "the layout of the facts on the card"
+ ],
+ "brand": "gotravel",
+ "week": "2026-12-14",
+ "plan_version": 1,
+ "post_id": "p1",
+ "post_rev": "8e4d9622",
+ "post": {
+  "day": "2026-12-15",
+  "format": "picture",
+  "audience": "people in Yerevan looking for a short winter trip to Europe with a fixed budget",
+  "goal": "calls to 099 56 66 14 or visits to Parpetsi 15 about the Budapest package",
+  "idea": "Բուդապեշտ՝ 5 օր, 410 եվրոյին համարժեք դրամով, ավիատոմսով, հյուրանոցով և նախաճաշով։",
+  "question": "Որքա՞ն արժե 5 օր Բուդապեշտում",
+  "promise": "Բուդապեշտ 5 օր 410 եվրո ավիատոմսով և հյուրանոցով",
+  "angle": "one offer with its price",
+  "topic": "Budapest package",
+  "headline_draft": "Բուդապեշտ, 5 օր",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "Budapest, recognisable",
+    "have": "tra001"
+   },
+   {
+    "kind": "fact",
+    "need": "price and contents",
+    "have": "caption of 8 Dec 2026"
+   }
+  ],
+  "unconfirmed": [
+   {
+    "what": "410 € գինը դեռ գործո՞ւմ է",
+    "why": "price from the caption of 8 Dec; prices change"
+   }
+  ],
+  "differs_from": [
+   {
+    "earlier": "GoTravel's own Budapest flyer of 8 Dec (4 likes)",
+    "how": "same offer, but one clear promise (place + days + price) instead of a flyer with every detail"
+   }
+  ],
+  "id": "p1",
+  "rev": "8e4d9622"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T15:14:49+00:00"
+}

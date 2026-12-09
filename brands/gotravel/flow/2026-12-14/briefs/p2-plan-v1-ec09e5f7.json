@@ -1,0 +1,98 @@
+{
+ "status": "ready",
+ "format": "carousel",
+ "needs_picture": true,
+ "first_glance": "St Petersburg in snow: New Year as a group tour",
+ "action": "call to join the group",
+ "photo": {
+  "id": "tra002",
+  "shows": "the Bronze Horseman on its rock in snow, frosted trees, a pale sky in the top half",
+  "calm_zone": "the pale sky at the top",
+  "crop": "keep the horseman and the rock whole, sky above"
+ },
+ "slides": [
+  {
+   "role": "cover: place, days, price on the boarding pass",
+   "headline": "Ամանորը՝|*Սանկտ Պետերբուրգում*",
+   "sub": null,
+   "photo": "tra002"
+  },
+  {
+   "role": "what is included (from the caption)",
+   "headline": "Փաթեթը|*ներառում է*",
+   "sub": "Ավիատոմս · Հյուրանոց · Նախաճաշ · Դիմավորում · Էքսկուրսիոն ծրագիր",
+   "photo": null
+  },
+  {
+   "role": "the action",
+   "headline": "Գրանցվեք|*խմբին*",
+   "sub": "099 56 66 14 · Փարպեցի 15",
+   "photo": null
+  }
+ ],
+ "caption": "GO GO GOOOOO SANKT PETERSBURG 🇷🇺\n\nԱմանորին գնում ենք Սանկտ Պետերբուրգ խմբային տուրի՝ 6 օրը 430 000 դրամով։\n\nՓաթեթը ներառում է՝ ավիատոմս, հյուրանոց, նախաճաշ, դիմավորում, էքսկուրսիոն ծրագիր։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+ "main_visual": "the snowy monument on the cover; then flat orange slides",
+ "headline_place": "cover: top left on the pale sky (navy type), card at the bottom",
+ "empty_space": "the horseman and the rock",
+ "reading_order": [
+  "cover headline",
+  "the card: EVN → LED, 6 days, 430 000",
+  "slide 2 list",
+  "slide 3 action"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "the horseman not covered",
+  "the list on slide 2 exactly the five items of the caption",
+  "no tour dates anywhere (unconfirmed)"
+ ],
+ "own_wording": [
+  "Գրանցվեք խմբին",
+  "slide headlines"
+ ],
+ "brand": "gotravel",
+ "week": "2026-12-14",
+ "plan_version": 1,
+ "post_id": "p2",
+ "post_rev": "ec09e5f7",
+ "post": {
+  "day": "2026-12-17",
+  "format": "carousel",
+  "audience": "families and friends who want New Year away and do not want to organise it themselves",
+  "goal": "sign-ups for the New Year group tour to St Petersburg",
+  "idea": "Ամանորը Սանկտ Պետերբուրգում՝ խմբային տուր, 6 օր, 430 000 դրամ. ինչ է ներառված և ինչպես գրանցվել։",
+  "question": "Ինչո՞վ գնալ Ամանորին, որ ոչինչ չկազմակերպես ինքդ",
+  "promise": "Խմբային տուրում ամեն ինչ ներառված է՝ ավիատոմսից մինչև էքսկուրսիաներ",
+  "angle": "a ready group trip",
+  "topic": "St Petersburg New Year group tour",
+  "headline_draft": "Ամանորը՝ Սանկտ Պետերբուրգում",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "St Petersburg in winter",
+    "have": "tra002"
+   },
+   {
+    "kind": "fact",
+    "need": "price, days, contents",
+    "have": "caption of 7 Dec 2026"
+   }
+  ],
+  "unconfirmed": [
+   {
+    "what": "Տուրի ճշգրիտ օրերը և 430 000 դրամ գինը",
+    "why": "the caption says only «Ամանորին» and gives the price of 7 Dec"
+   }
+  ],
+  "differs_from": [
+   {
+    "earlier": "this plan's Budapest post",
+    "how": "a group tour for New Year with everything organised, not a short city break; a different city and a different question"
+   }
+  ],
+  "id": "p2",
+  "rev": "ec09e5f7"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T15:14:49+00:00"
+}

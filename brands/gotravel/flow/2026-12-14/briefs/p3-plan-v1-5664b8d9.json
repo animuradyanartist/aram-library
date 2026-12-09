@@ -1,0 +1,65 @@
+{
+ "status": "ready",
+ "format": "simple",
+ "needs_picture": false,
+ "first_glance": "17 years in Armenia",
+ "action": "remember the name; trust the agency",
+ "photo": null,
+ "type_solution": "the logo's orange-red field, Bahamas headline left, navy accent word, one line of the bio under it, the green paper plane mark",
+ "on_picture": {
+  "headline": "Տասնյոթ տարի|*Հայաստանում*",
+  "sub": "Վստահություն, պրոֆեսիոնալ թիմ,|մրցունակ գներ"
+ },
+ "caption": "GO TRAVEL՝ 17 տարի Հայաստանում ✈️\nՎստահություն, պրոֆեսիոնալ թիմ, հաճելի միջավայր, մրցունակ գներ։\n\n📍 Փարպեցի 15 · 📲 099 56 66 14",
+ "main_visual": "the headline",
+ "headline_place": "left, upper third",
+ "empty_space": "the lower half",
+ "reading_order": [
+  "headline",
+  "bio line",
+  "address and phone"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "the number written as a word in the headline (Bahamas weight)",
+  "nothing beyond the bio"
+ ],
+ "own_wording": [
+  "Տասնյոթ (the bio writes 17)"
+ ],
+ "brand": "gotravel",
+ "week": "2026-12-14",
+ "plan_version": 1,
+ "post_id": "p3",
+ "post_rev": "5664b8d9",
+ "post": {
+  "day": "2026-12-19",
+  "format": "simple",
+  "audience": "people who see GoTravel's offers but do not know the agency",
+  "goal": "trust: 17 years in Armenia, before they call",
+  "idea": "Տասնյոթ տարի Հայաստանում. վստահություն, պրոֆեսիոնալ թիմ, մրցունակ գներ (իրենց բիոյից)։",
+  "question": "Ինչո՞ւ վստահել GoTravel-ին",
+  "promise": "Տասնյոթ տարվա փորձ Հայաստանում",
+  "angle": "trust in one line",
+  "topic": "the agency itself",
+  "headline_draft": "Տասնյոթ տարի Հայաստանում",
+  "materials": [
+   {
+    "kind": "text",
+    "need": "one sentence on the orange field",
+    "have": null
+   }
+  ],
+  "unconfirmed": [],
+  "differs_from": [
+   {
+    "earlier": "every offer post",
+    "how": "says nothing about a destination; only the agency's own bio line"
+   }
+  ],
+  "id": "p3",
+  "rev": "5664b8d9"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T15:14:49+00:00"
+}
