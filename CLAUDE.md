@@ -5,7 +5,7 @@ This repo makes Instagram posts for small brands at art-director quality. It hol
 ## Read in this order, before making anything
 1. `skills/README.md`: which brands exist and what each one has.
 2. `skills/aram-posts/WORKFLOW.md`: the order of work, step by step, from a new brand to a delivered post. Follow it exactly. `skills/aram-posts/SKILL.md` beside it explains the pieces (engine, looks, the five judges).
-3. `skills/<brand>/SKILL.md`: the brand's facts with sources, its own look, the owner's verdicts, open gaps.
+3. `skills/<brand>/SKILL.md`: the brand's facts with sources, its own look, the owner's verdicts, open gaps. The skill folder and the plan file carry the brand's long name (`skills/nish-design/`, `docs/plans/nish-design-plan.md`), while `brands/` and `photos/` use the short one (`brands/nish/`): the table in `skills/README.md` gives both.
 4. `docs/plans/<brand>-plan.md` and `<brand>-research.md`: the approved weekly plan and the research behind it. A plan that exists is followed exactly.
 5. `docs/owner-rules/`: the owner's rules as they were recorded, with dates and reasons. They outrank your own taste.
 
@@ -25,12 +25,13 @@ Every typeface the library uses is in `fonts/`: the Armenian display faces as `.
 ```bash
 python3 kit/make.py <brand> <week>
 ```
-`brands/<brand>/brand.json` is the brand, `brands/<brand>/weeks/<week>.json` is the only file written for a new post. Output goes to `brands/<brand>/kit-<week>/`: `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. The command must end with `CHECKS OK`. Check every picture yourself first, then start the five judges from `judges.md` as five fresh subagents in one message, ONCE per version; fix, rebuild, check by eye. Nothing is shown to the owner while a BLOCKER is open.
+`brands/<brand>/brand.json` is the brand, `brands/<brand>/weeks/<week>.json` is the only file written for a new post. Output goes to `brands/<brand>/kit-<week>/`: `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. The command must end with `CHECKS OK`. It refuses to build into a folder that already has posts: add `--again` while you are still working on that week, and use a new week name once a version has been shown to the owner. Check every picture yourself first, then start the five judges from `judges.md` as five fresh subagents in one message, ONCE per version; fix, rebuild, check by eye. Nothing is shown to the owner while a BLOCKER is open.
 
 ## Rules that are never broken
 - Every brand has its own look from its own references (`brands/<brand>/refs/deep/notes.md`). Never one brand's look with another's colours.
 - Only the brand's own photos (`photos/<brand>/own/`). No stock, no generated people in client posts.
 - Never invent a fact, price, hour or number. Every word on a post comes from the plan or from a page that was opened; your own wording is listed in the report.
+- If a post's picture cannot carry its claim (no real photo of the thing named), do NOT build a placeholder: hold that post, say exactly which photo is needed, deliver the others (WORKFLOW.md, step B3).
 - Never overwrite a delivered version: a new iteration is a new week name (`…-b`, `-c`).
 - Open every picture at full size and at 320 px before judging it. A check you did not run is reported as not run.
 - Nothing is published or sent to a client without the owner's explicit yes.

@@ -1,0 +1,5 @@
+All four are 3D RENDERS of ONE room (a bedroom with a desk and TV wall), not photos of a finished flat. They can carry "see it in 3D"; they cannot carry "finished", "handover" or "kids' room".
+own1  close view: green chair at the walnut desk, mirror, books. Warm, sharp. Calm zone: none large; used as an inset (slide 2, drawn chair becoming the render).
+own2  frontal view of the TV wall: walnut panels, plaster bay above the TV, green chair, bed edge at the bottom. Warm, sharp. Calm zone: the plaster bay right of x=572, y 188-515. Dark rectangle: the TV.
+own3  angled view with the mirror panel. Warm, sharp. No true horizontals (perspective).
+own4  cooler grey version of the room, angled, grey chair. Breaks the warm walnut series; not used in delivered posts.
