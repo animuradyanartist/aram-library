@@ -1,0 +1,304 @@
+{
+ "week": "7–13 Dec 2026, Nish's own look 'the working drawing', after the five judges' third round",
+ "posts": [
+  {
+   "name": "2-carousel-1",
+   "t": "photo",
+   "photo": "own3",
+   "tone": {
+    "top": 0,
+    "mid": 0,
+    "bot": 0.8,
+    "bh": 18
+   },
+   "grid": {
+    "x": [],
+    "dots": [
+     [
+      707,
+      400
+     ],
+     [
+      536,
+      806
+     ]
+    ]
+   },
+   "lines": [
+    [
+     707,
+     45,
+     707,
+     400
+    ],
+    [
+     536,
+     88,
+     536,
+     806
+    ]
+   ],
+   "box": [
+    729,
+    112,
+    310
+   ],
+   "ink": "#2B1B11",
+   "size": 48,
+   "head": "Բանալիները|*2027-ի՞ն*|եք ստանում",
+   "sub": "Նախ որոշեք|այս երկուսը։",
+   "sub_size": 30,
+   "brand_ink": "#2B1B11",
+   "foot": [
+    "1 / 3 · Թերթեք →",
+    ""
+   ],
+   "plan": "Wed 9 Dec, carousel cover: \"Getting your keys in 2027? Decide these first\"",
+   "own": "«այս երկուսը», «1 / 3 · Թերթեք»"
+  },
+  {
+   "name": "2-carousel-2",
+   "t": "flat",
+   "inset": {
+    "photo": "own1",
+    "box": [
+     246,
+     172,
+     834,
+     620
+    ],
+    "pos": "50% 96%",
+    "marks": false
+   },
+   "grid": {
+    "x": [
+     198
+    ],
+    "span": [
+     150,
+     1256
+    ]
+   },
+   "box": [
+    222,
+    866,
+    800
+   ],
+   "size": 48,
+   "label": "01",
+   "head": "Տեսեք ձեր տունը 3D-ով|*նախքան աշխատանքները սկսելը*",
+   "sub": "Որպեսզի վերանորոգման ժամանակ|անակնկալները քիչ լինեն։",
+   "sub_size": 30,
+   "foot": [
+    "2 / 3 · Թերթեք →",
+    ""
+   ],
+   "foot_x": 222,
+   "plan": "carousel slide: \"see your home in 3D before work starts\"",
+   "own": "«01», «Որպեսզի վերանորոգման ժամանակ անակնկալները քիչ լինեն։», «2 / 3 · Թերթեք»",
+   "brackets": [
+    [
+     224,
+     150,
+     900,
+     664
+    ]
+   ]
+  },
+  {
+   "name": "2-carousel-3",
+   "t": "flat",
+   "grid": {
+    "x": [
+     198
+    ],
+    "span": [
+     150,
+     1256
+    ]
+   },
+   "box": [
+    222,
+    150,
+    790
+   ],
+   "size": 48,
+   "label": "02",
+   "head": "Հատակից առաստաղ հասնող|պահարանները|*պլանավորեք նախապես*",
+   "lines": [
+    [
+     222,
+     480,
+     760,
+     480
+    ],
+    [
+     222,
+     1120,
+     760,
+     1120
+    ],
+    [
+     300,
+     480,
+     300,
+     1120
+    ],
+    [
+     410,
+     480,
+     410,
+     1120
+    ],
+    [
+     520,
+     480,
+     520,
+     1120
+    ],
+    [
+     630,
+     480,
+     630,
+     1120
+    ],
+    [
+     740,
+     480,
+     740,
+     1120
+    ],
+    [
+     300,
+     1090,
+     740,
+     1090
+    ],
+    [
+     300,
+     640,
+     740,
+     640
+    ],
+    [
+     398,
+     840,
+     398,
+     900
+    ],
+    [
+     422,
+     840,
+     422,
+     900
+    ],
+    [
+     618,
+     840,
+     618,
+     900
+    ],
+    [
+     642,
+     840,
+     642,
+     900
+    ],
+    [
+     398,
+     595,
+     398,
+     630
+    ],
+    [
+     422,
+     595,
+     422,
+     630
+    ],
+    [
+     618,
+     595,
+     618,
+     630
+    ],
+    [
+     642,
+     595,
+     642,
+     630
+    ]
+   ],
+   "measure": {
+    "x": 800,
+    "top": 480,
+    "bottom": 1120,
+    "side": "right",
+    "label": "հատակ",
+    "top_label": "առաստաղ"
+   },
+   "foot": [
+    "3 / 3 · Գրեք մեզ",
+    ""
+   ],
+   "foot_x": 222,
+   "plan": "carousel slide: \"plan floor-to-ceiling storage early\". A DRAWN diagram, because no render shows a floor-to-ceiling cabinet.",
+   "own": "«02», «առաստաղ», «հատակ», «3 / 3 · Գրեք մեզ»; the wardrobe drawing is my own diagram; «հասնող» added by me so the headline is not ambiguous",
+   "stroke": 2.4
+  },
+  {
+   "name": "3-picture-handover-day",
+   "t": "photo",
+   "photo": "own4",
+   "pos": "50% 60%",
+   "tone_rgb": "30,24,21",
+   "tone": {
+    "top": 0,
+    "mid": 0,
+    "bot": 0.65,
+    "bh": 18
+   },
+   "box": [
+    760,
+    120,
+    300
+   ],
+   "size": 56,
+   "head": "Հանձնման|*օրը*",
+   "foot": [
+    "",
+    "ԵՐԵՎԱՆ"
+   ],
+   "plan": "Fri 11 Dec, picture: \"Handover day\", the living room of a COMPLETED flat with the community name. LAYOUT ONLY: the photo here is a 3D render of a bedroom, not publishable until the real photo and name arrive.",
+   "own": "«ԵՐԵՎԱՆ» (a true fact, not in the plan)",
+   "ink": "#1E1A18",
+   "lines": [
+    [
+     421,
+     117,
+     421,
+     816
+    ],
+    [
+     564,
+     72,
+     564,
+     833
+    ]
+   ],
+   "grid": {
+    "x": [],
+    "dots": [
+     [
+      421,
+      816
+     ],
+     [
+      564,
+      833
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "week": "7–13 Dec 2026",
+ "posts": [
+  {
+   "name": "1-picture-stretching",
+   "t": "photo",
+   "photo": "k08",
+   "pos": "50% 100%",
+   "tone": {
+    "top": 0.74,
+    "th": 50,
+    "bot": 0.72,
+    "bh": 40,
+    "mid": 0.08
+   },
+   "y": 164,
+   "size": 92,
+   "label": "Շաբաթ օրը · 12:00",
+   "head": "Յոգա-սթրեչինգ|*Գայանեի հետ*",
+   "plan": "Wed 9 Dec, picture: Saturday yoga-stretching with Gayane (12:00 unconfirmed)"
+  },
+  {
+   "name": "2-carousel-1",
+   "t": "photo",
+   "photo": "k03",
+   "tone": {
+    "top": 0.72,
+    "th": 52,
+    "bot": 0.66,
+    "bh": 40,
+    "mid": 0.08
+   },
+   "y": 178,
+   "size": 92,
+   "head": "Առաջին անգա՞մ|ես *յոգայի*",
+   "note": "Երկու բան, որ լավ է իմանալ",
+   "foot": [
+    "1 / 3",
+    "Թերթիր →"
+   ],
+   "plan": "Fri 11 Dec, carousel cover: first time at yoga?",
+   "own": "«Երկու բան, որ լավ է իմանալ», «Թերթիր»"
+  },
+  {
+   "name": "2-carousel-2",
+   "t": "flat",
+   "y": 300,
+   "size": 92,
+   "label": "2 / 3",
+   "head": "Այստեղ չկա|*«կատարյալ»*|մարմնի չափանիշ",
+   "sub": "*Ուսուցիչը պրակտիկան|հարմարեցնում է քո ռիթմին։*",
+   "sub_size": 46,
+   "plan": "carousel slide: there is no 'perfect' body standard here; the teacher adapts the practice to your rhythm"
+  },
+  {
+   "name": "2-carousel-3",
+   "t": "photo",
+   "photo": "k12",
+   "tone": {
+    "top": 0.78,
+    "th": 40,
+    "bot": 0.74,
+    "bh": 40,
+    "mid": 0.36
+   },
+   "y": 178,
+   "size": 84,
+   "label": "3 / 3",
+   "head": "Ընտրիր *քո ձևաչափը*",
+   "rings": [
+    [
+     "խմբային",
+     "դասեր"
+    ],
+    [
+     "անհատական",
+     "դասեր"
+    ],
+    [
+     "առցանց",
+     "դասեր"
+    ]
+   ],
+   "note": "ԳՐԻՐ ՄԵԶ ԵՎ ԸՆՏՐԻՐ ՔՈՆԸ",
+   "plan": "carousel slide: group, individual and online classes",
+   "own": "«Գրիր մեզ և ընտրիր քոնը»"
+  },
+  {
+   "name": "3-picture-teachers",
+   "t": "photo",
+   "photo": "k06",
+   "pos": "50% 0%",
+   "tone": {
+    "top": 0,
+    "th": 10,
+    "bot": 0.86,
+    "bh": 46,
+    "mid": 0.04
+   },
+   "brand": false,
+   "anchor": "bottom",
+   "y": 1210,
+   "size": 68,
+   "label": "KET YOGA STUDIO",
+   "head": "Յուրաքանչյուր ուսուցիչ|ունի *իր պատմությունը*",
+   "sub": "Մեզ միավորում է յոգան բաց սրտով դասավանդելը",
+   "sub_size": 26,
+   "plan": "Sun 13 Dec, picture: every teacher has their own story"
+  }
+ ]
+}

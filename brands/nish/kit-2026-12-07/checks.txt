@@ -1,0 +1,22 @@
+2-carousel-1 "NISH DESIGN STUDIO" x 344 736 y 74 111 27px 
+2-carousel-1 "1 / 3" x 76 148 y 1232 1268 26px 
+2-carousel-1 "Թերթեք →" x 825 1004 y 1232 1268 26px 
+2-carousel-1 "Բանալիները 2027-ի՞նեք ստ" x 163 917 y 140 345 82px 
+2-carousel-1 "Նախ որոշեք այս երկուսը" x 301 779 y 357 409 38px 
+2-carousel-2 "NISH DESIGN STUDIO" x 344 736 y 74 111 27px 
+2-carousel-2 "2 / 3" x 76 148 y 1232 1268 26px 
+2-carousel-2 "Թերթեք →" x 825 1004 y 1232 1268 26px 
+2-carousel-2 "Առաջինը" x 466 614 y 784 817 24px 
+2-carousel-2 "Տեսեք ձեր տունը 3D-ով՝նա" x 92 988 y 832 982 60px 
+2-carousel-2 "Որպեսզի վերանորոգման ժամ" x 93 987 y 997 1038 30px 
+2-carousel-3 "NISH DESIGN STUDIO" x 344 736 y 150 187 27px 
+2-carousel-3 "3 / 3" x 76 148 y 1232 1268 26px 
+2-carousel-3 "Գրեք մեզ" x 413 667 y 1212 1285 32px 
+2-carousel-3 "Երկրորդը" x 459 621 y 208 241 24px 
+2-carousel-3 "Հատակից մինչև առաստաղպահ" x 175 905 y 256 475 60px 
+2-carousel-3 "հատակ" x 881 974 y 1047 1076 22px 
+3-picture-handover-day "NISH DESIGN STUDIO" x 344 736 y 74 111 27px 
+3-picture-handover-day "Ինտերիերի դիզայն" x 76 413 y 1232 1268 26px 
+3-picture-handover-day "ԵՐԵՎԱՆ" x 868 1004 y 1232 1268 26px 
+3-picture-handover-day "Հանձնմանօրը" x 76 491 y 158 378 88px 
+CHECKS OK: 21 text boxes, 4 pictures

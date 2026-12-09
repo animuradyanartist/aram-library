@@ -1,0 +1,34 @@
+1-picture-stretching "KET YOGA STUDIO" x 373 707 y 74 111 27px 
+1-picture-stretching "Ծարավ Աղբյուր 55/5" x 76 437 y 1232 1268 26px 
+1-picture-stretching "+374 93 228732" x 761 1004 y 1232 1268 26px 
+1-picture-stretching "Շաբաթ օրը · 12:00" x 395 685 y 164 197 24px 
+1-picture-stretching "Յոգա-սթրեչինգԳայանեի հետ" x 228 852 y 208 438 92px 
+2-carousel-1 "KET YOGA STUDIO" x 373 707 y 74 111 27px 
+2-carousel-1 "1 / 3" x 76 148 y 1232 1268 26px 
+2-carousel-1 "Թերթիր →" x 824 1004 y 1232 1268 26px 
+2-carousel-1 "Առաջին անգա՞մես յոգայի" x 216 864 y 167 397 92px 
+2-carousel-1 "Երկու բան, որ լավ է իման" x 310 770 y 1150 1183 24px 
+2-carousel-2 "KET YOGA STUDIO" x 373 707 y 74 111 27px 
+2-carousel-2 "Ծարավ Աղբյուր 55/5" x 76 437 y 1232 1268 26px 
+2-carousel-2 "+374 93 228732" x 761 1004 y 1232 1268 26px 
+2-carousel-2 "2 / 3" x 507 573 y 300 333 24px 
+2-carousel-2 "Այստեղ չկա«կատարյալ»մարմ" x 180 900 y 344 679 92px 
+2-carousel-2 "Ուսուցիչը պրակտիկանհարմա" x 214 866 y 690 811 46px 
+2-carousel-3 "KET YOGA STUDIO" x 373 707 y 74 111 27px 
+2-carousel-3 "Ծարավ Աղբյուր 55/5" x 76 437 y 1232 1268 26px 
+2-carousel-3 "+374 93 228732" x 761 1004 y 1232 1268 26px 
+2-carousel-3 "3 / 3" x 507 573 y 178 211 24px 
+2-carousel-3 "Ընտրիր քո ձևաչափը" x 149 931 y 223 338 84px 
+2-carousel-3 "խմբային" x 434 646 y 501 575 54px 
+2-carousel-3 "դասեր" x 491 589 y 590 619 22px 
+2-carousel-3 "անհատական" x 193 519 y 801 875 54px 
+2-carousel-3 "դասեր" x 307 405 y 890 919 22px 
+2-carousel-3 "առցանց" x 625 823 y 801 875 54px 
+2-carousel-3 "դասեր" x 675 773 y 890 919 22px 
+2-carousel-3 "ԳՐԻՐ ՄԵԶ ԵՎ ԸՆՏՐԻՐ ՔՈՆԸ" x 330 750 y 1150 1183 24px 
+3-picture-teachers "Ծարավ Աղբյուր 55/5" x 76 437 y 1232 1268 26px 
+3-picture-teachers "+374 93 228732" x 761 1004 y 1232 1268 26px 
+3-picture-teachers "KET YOGA STUDIO" x 409 671 y 944 977 24px 
+3-picture-teachers "Յուրաքանչյուր ուսուցիչու" x 192 888 y 991 1162 68px 
+3-picture-teachers "Մեզ միավորում է յոգան բա" x 206 874 y 1174 1210 26px 
+CHECKS OK: 33 text boxes, 5 pictures

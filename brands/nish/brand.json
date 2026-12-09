@@ -1,0 +1,29 @@
+{
+ "name": "NISH DESIGN STUDIO",
+ "flat": "#5A3A27",
+ "ink": "#F3E7D6",
+ "tone": "46,26,15",
+ "foot": [
+  "Ինտերիերի դիզայն",
+  "ԵՐԵՎԱՆ"
+ ],
+ "photos": "photos/nish/own",
+ "refs": "brands/nish/dec7-refs/ref",
+ "skill": "skills/nish-design/SKILL.md",
+ "look": "the working drawing",
+ "head_font": "display",
+ "head_weight": 400,
+ "head_stretch": 85,
+ "head_strong": 600,
+ "align": "left",
+ "name_style": "vertical",
+ "head_px": [
+  34,
+  60
+ ],
+ "foot_px": 28,
+ "head_file": "fonts/olive.ttf",
+ "head_latin": "Train One",
+ "head_lh": 1.16,
+ "head_accent": "#E6BE86"
+}
