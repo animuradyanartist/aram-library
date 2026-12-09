@@ -1,0 +1,72 @@
+[
+ {
+  "name": "1 · Կապույտ և կորալ",
+  "source": "տրված՝ 4, ստացված՝ 2",
+  "dark": "#0A1F4D",
+  "light": "#FFE1D7",
+  "soft": "#C9DBFD",
+  "strong": "#0259DD",
+  "bright": "#EE8165",
+  "pop": "#84AFFB"
+ },
+ {
+  "name": "2 · Ծովածոց",
+  "source": "տրված՝ 3, ստացված՝ 2, ավելացված՝ 1",
+  "dark": "#0F2A2A",
+  "light": "#D9FAF4",
+  "soft": "#A6EDE0",
+  "strong": "#00BFA6",
+  "bright": "#FFB347",
+  "pop": "#008F7D"
+ },
+ {
+  "name": "3 · Անտառ և լայմ",
+  "source": "տրված՝ 3, ստացված՝ 2, ավելացված՝ 1",
+  "dark": "#16301F",
+  "light": "#EAF7E8",
+  "soft": "#C5E6B0",
+  "strong": "#7DC242",
+  "bright": "#F2784B",
+  "pop": "#3F8F2B"
+ },
+ {
+  "name": "4 · Ծովային և կորալ",
+  "source": "տրված՝ 4, ստացված՝ 2",
+  "dark": "#0B1F3A",
+  "light": "#F0F4F8",
+  "soft": "#BFE6EA",
+  "strong": "#0FA3B1",
+  "bright": "#EE8165",
+  "pop": "#087482"
+ },
+ {
+  "name": "5 · Սիրամարգ և վարդ",
+  "source": "տրված՝ 3, ստացված՝ 3",
+  "dark": "#0F4C5C",
+  "light": "#F4EBDD",
+  "soft": "#E8DCB8",
+  "strong": "#B5655D",
+  "bright": "#E9A79F",
+  "pop": "#7E3F39"
+ },
+ {
+  "name": "6 · Մատչա և ածուխ",
+  "source": "տրված՝ 2, ստացված՝ 3",
+  "dark": "#222222",
+  "light": "#F3F7F3",
+  "soft": "#C2D8C4",
+  "strong": "#5E8A64",
+  "bright": "#C2D8C4",
+  "pop": "#5E8A64"
+ },
+ {
+  "name": "7 · Վարդագույն և սապֆիր",
+  "source": "տրված՝ 2, ստացված՝ 3",
+  "dark": "#062045",
+  "light": "#FDF3F5",
+  "soft": "#F2C4CE",
+  "strong": "#1B4B9B",
+  "bright": "#F2C4CE",
+  "pop": "#D9728A"
+ }
+]

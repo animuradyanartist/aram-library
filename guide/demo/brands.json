@@ -1,0 +1,74 @@
+{
+ "nur": {
+  "name": "Նուռ",
+  "brand": [
+   "#8E1B2E",
+   "#F2C6A0",
+   "#2E5D4B"
+  ],
+  "roles": {
+   "dark": "#391319",
+   "light": "#F8F0F1",
+   "soft": "#E8BAC2",
+   "strong": "#8E1B2E",
+   "bright": "#F2C6A0",
+   "pop": "#2E5D4B"
+  },
+  "contrast": {
+   "dark on light": 14.62,
+   "dark on soft": 9.55,
+   "light on strong": 7.98,
+   "dark on bright": 10.43,
+   "bright on dark": 10.43,
+   "light on dark": 14.62
+  }
+ },
+ "lazur": {
+  "name": "Լազուր",
+  "brand": [
+   "#1F4E9E",
+   "#FFD166",
+   "#EF5B5B"
+  ],
+  "roles": {
+   "dark": "#132139",
+   "light": "#F0F2F8",
+   "soft": "#BACBE8",
+   "strong": "#1F4E9E",
+   "bright": "#FFD166",
+   "pop": "#EF5B5B"
+  },
+  "contrast": {
+   "dark on light": 14.38,
+   "dark on soft": 9.81,
+   "light on strong": 7.1,
+   "dark on bright": 11.17,
+   "bright on dark": 11.17,
+   "light on dark": 14.38
+  }
+ },
+ "sev-surch": {
+  "name": "Սև սուրճ",
+  "brand": [
+   "#2B2B2B",
+   "#C9A36B",
+   "#E8E1D5"
+  ],
+  "roles": {
+   "dark": "#1F1F1F",
+   "light": "#F5F2EC",
+   "soft": "#DAD5CB",
+   "strong": "#AA7E3E",
+   "bright": "#E8E1D5",
+   "pop": "#2B2B2B"
+  },
+  "contrast": {
+   "dark on light": 14.75,
+   "dark on soft": 11.27,
+   "light on strong": 3.26,
+   "dark on bright": 12.69,
+   "bright on dark": 12.69,
+   "light on dark": 14.75
+  }
+ }
+}

@@ -1,0 +1,1330 @@
+{
+ "version": 1,
+ "note": "Limits are the sample text length plus a small reserve; headlines also shrink automatically, but more than 8 shrink steps means: rewrite shorter.",
+ "packages": [
+  {
+   "id": "pk-premium-frames",
+   "name": "Պրեմիում շրջանակներ",
+   "look": [
+    "bold",
+    "minimal"
+   ],
+   "needs": "brand photos",
+   "recolour": "full",
+   "font_head": "Noto Sans Armenian 700-800",
+   "layouts": [
+    {
+     "id": "pk-premium-frames/grid-01",
+     "file": "pk-premium-frames/posts/grid-01.jpg",
+     "type": "photo-hero",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Քո ճանապարհը սկսվում է այստեղ",
+      "max_chars": 35,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": true
+    },
+    {
+     "id": "pk-premium-frames/grid-02",
+     "file": "pk-premium-frames/posts/grid-02.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Քիչ իրեր, շատ ճանապարհ",
+      "max_chars": 27,
+      "lines": 3
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": true
+    },
+    {
+     "id": "pk-premium-frames/grid-03",
+     "file": "pk-premium-frames/posts/grid-03.jpg",
+     "type": "photo-labels",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "ՕՐԻՆԱԿ\\\\",
+      "max_chars": 11,
+      "lines": 1
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/grid-04",
+     "file": "pk-premium-frames/posts/grid-04.jpg",
+     "type": "hours",
+     "has_photo": false,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Բաց ենք ամեն օր",
+      "max_chars": 19,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Երևան · օրինակ հասցե 12",
+      "max_chars": 31
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/grid-05",
+     "file": "pk-premium-frames/posts/grid-05.jpg",
+     "type": "number-feature",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "ՄՐՑՄԱՆ ՕՐ",
+      "max_chars": 12,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/grid-06",
+     "file": "pk-premium-frames/posts/grid-06.jpg",
+     "type": "offer",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "ՕՐԻՆԱԿ",
+      "max_chars": 8,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Միայն այս շաբաթ՝ բոլոր հեծանիվները",
+      "max_chars": 44
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/grid-07",
+     "file": "pk-premium-frames/posts/grid-07.jpg",
+     "type": "values",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Ինչն է մեզ համար կարևոր",
+      "max_chars": 28,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Մեր արժեքներն ու տեսլականը։",
+      "max_chars": 36
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/grid-08",
+     "file": "pk-premium-frames/posts/grid-08.jpg",
+     "type": "quote",
+     "has_photo": false,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Հավատում ենք լավ պատրաստված իրերին, որոնք երկար են ծառայում։",
+      "max_chars": 71,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Օրինակ բրենդ",
+      "max_chars": 18
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/grid-09",
+     "file": "pk-premium-frames/posts/grid-09.jpg",
+     "type": "carousel-cover",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "3 իր, որ պետք են աշնանը",
+      "max_chars": 28,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/carousel-01",
+     "file": "pk-premium-frames/posts/carousel-1.jpg",
+     "type": "carousel-cover",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "3 իր, որ պետք են աշնանը",
+      "max_chars": 28,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/carousel-02",
+     "file": "pk-premium-frames/posts/carousel-2.jpg",
+     "type": "carousel-step",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Տաք վերարկու",
+      "max_chars": 15,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Մուգ գույնը սազում է ամեն ինչի հետ և չի հոգնեցնում։",
+      "max_chars": 65
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/carousel-03",
+     "file": "pk-premium-frames/posts/carousel-3.jpg",
+     "type": "carousel-step",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Հարմար կոշիկ",
+      "max_chars": 15,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Որ երկար քայլելուց հետո էլ ոտքը չհոգնի։",
+      "max_chars": 50
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/carousel-04",
+     "file": "pk-premium-frames/posts/carousel-4.jpg",
+     "type": "carousel-step",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Շարֆ և ակնոց",
+      "max_chars": 15,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Երկու մանրուք, որ ամբողջ տեսքը հավաքում են։",
+      "max_chars": 55
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-premium-frames/carousel-05",
+     "file": "pk-premium-frames/posts/carousel-5.jpg",
+     "type": "carousel-closing",
+     "has_photo": true,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Պահիր այս փոստը",
+      "max_chars": 19,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Եվ գրիր մեզ՝ կօգնենք ընտրել չափսը։",
+      "max_chars": 44
+     },
+     "has_number": false,
+     "has_button": true
+    }
+   ]
+  },
+  {
+   "id": "pk-playful",
+   "name": "Խաղային",
+   "look": [
+    "bold",
+    "handmade"
+   ],
+   "needs": "illustration pack Ե",
+   "recolour": "full; see recolour.py",
+   "font_head": "ArmBahamas (no ք, ձ, և) + Bebas Neue for numbers",
+   "layouts": [
+    {
+     "id": "pk-playful/grid-01",
+     "file": "pk-playful/posts/grid-01.jpg",
+     "type": "news",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Դդմով լատեն արդեն այստեղ է",
+      "max_chars": 31,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Միայն այս աշնանը",
+      "max_chars": 23
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-02",
+     "file": "pk-playful/posts/grid-02.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Լավ օրը սկսվում է լավ սուրճից",
+      "max_chars": 35,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Բաց ենք ամեն օր 8:00-ից",
+      "max_chars": 31
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-03",
+     "file": "pk-playful/posts/grid-03.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "բան, որ չգիտեիր սուրճի մասին",
+      "max_chars": 34,
+      "lines": 3
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-04",
+     "file": "pk-playful/posts/grid-04.jpg",
+     "type": "hours",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Դռները բաց են",
+      "max_chars": 16,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Ամեն օր",
+      "max_chars": 12
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-05",
+     "file": "pk-playful/posts/grid-05.jpg",
+     "type": "offer",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "երկրորդ բաժակին, մինչև կիրակի",
+      "max_chars": 35,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": true,
+     "has_button": true
+    },
+    {
+     "id": "pk-playful/grid-06",
+     "file": "pk-playful/posts/grid-06.jpg",
+     "type": "news",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Նոր թեյեր ցուրտ օրերին",
+      "max_chars": 27,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Չորս համ՝ դարչինից մինչև մասուր",
+      "max_chars": 41
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-07",
+     "file": "pk-playful/posts/grid-07.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Մի շտապիր, սուրճը սպասում է",
+      "max_chars": 33,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Տեղ կա և՛ կարդալու, և՛ լռելու համար",
+      "max_chars": 46
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-08",
+     "file": "pk-playful/posts/grid-08.jpg",
+     "type": "welcome",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Բարի գալուստ ամեն առավոտ",
+      "max_chars": 29,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Օրինակ սրճարան · Երևան",
+      "max_chars": 30
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/grid-09",
+     "file": "pk-playful/posts/grid-09.jpg",
+     "type": "news",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Պաղպաղակ՝ ամբողջ տարին",
+      "max_chars": 27,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Տնական, երեք համով",
+      "max_chars": 25
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/carousel-01",
+     "file": "pk-playful/posts/carousel-1.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "բան, որ չգիտեիր սուրճի մասին",
+      "max_chars": 34,
+      "lines": 3
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/carousel-02",
+     "file": "pk-playful/posts/carousel-2.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Սուրճի հատիկը պտղի կորիզ է",
+      "max_chars": 31,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Սուրճի ծառը տալիս է կարմիր պտուղ, իսկ հատիկը դրա կորիզն է։",
+      "max_chars": 73
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/carousel-03",
+     "file": "pk-playful/posts/carousel-3.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Սուրճը եկել է Եթովպիայից",
+      "max_chars": 29,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Արաբիկա տեսակի ծառը սկզբում աճել է հենց այնտեղ։",
+      "max_chars": 60
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/carousel-04",
+     "file": "pk-playful/posts/carousel-4.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Էսպրեսոն եփելու եղանակ է",
+      "max_chars": 29,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Դա հատիկի տեսակ չէ․ սուրճը եփվում է ճնշման տակ։",
+      "max_chars": 60
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-playful/carousel-05",
+     "file": "pk-playful/posts/carousel-5.jpg",
+     "type": "carousel-closing",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Պահիր ու արի հյուր",
+      "max_chars": 22,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": true
+    }
+   ]
+  },
+  {
+   "id": "pk-clean-line",
+   "name": "Մաքուր գծային",
+   "look": [
+    "minimal",
+    "bold"
+   ],
+   "needs": "illustration pack Ա",
+   "recolour": "full (line and accent of every drawing follow the brand)",
+   "font_head": "Bebas Neue (caps only)",
+   "layouts": [
+    {
+     "id": "pk-clean-line/grid-01",
+     "file": "pk-clean-line/posts/grid-01.jpg",
+     "type": "service",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Առաքում նույն օրը",
+      "max_chars": 21,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Երևանում՝ ամեն օր",
+      "max_chars": 24
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-02",
+     "file": "pk-clean-line/posts/grid-02.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Պատվիրիր մինչև 14:00, ստացիր այսօր",
+      "max_chars": 41,
+      "lines": 4
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-03",
+     "file": "pk-clean-line/posts/grid-03.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ինչպես պատվիրել 3 քայլով",
+      "max_chars": 29,
+      "lines": 3
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-04",
+     "file": "pk-clean-line/posts/grid-04.jpg",
+     "type": "offer",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "առաջին պատվերին",
+      "max_chars": 19,
+      "lines": 2
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": true,
+     "has_button": true
+    },
+    {
+     "id": "pk-clean-line/grid-05",
+     "file": "pk-clean-line/posts/grid-05.jpg",
+     "type": "service",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Փաթեթավորում անվճար",
+      "max_chars": 23,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Ասա՝ ում համար է, մնացածը մենք",
+      "max_chars": 40
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-06",
+     "file": "pk-clean-line/posts/grid-06.jpg",
+     "type": "thanks",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Շնորհակալ ենք վստահության համար",
+      "max_chars": 37,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Օրինակ խանութ · առցանց",
+      "max_chars": 30
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-07",
+     "file": "pk-clean-line/posts/grid-07.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Վճարիր քարտով կամ կանխիկ",
+      "max_chars": 29,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Ինչպես քեզ հարմար է",
+      "max_chars": 26
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-08",
+     "file": "pk-clean-line/posts/grid-08.jpg",
+     "type": "news",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Նոր ապրանք ամեն ուրբաթ",
+      "max_chars": 27,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Միացրու ծանուցումները",
+      "max_chars": 29
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/grid-09",
+     "file": "pk-clean-line/posts/grid-09.jpg",
+     "type": "service",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ամբողջ Հայաստանում",
+      "max_chars": 22,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Մարզեր՝ 2–3 օրում",
+      "max_chars": 24
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/carousel-01",
+     "file": "pk-clean-line/posts/carousel-1.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ինչպես պատվիրել 3 քայլով",
+      "max_chars": 29,
+      "lines": 3
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/carousel-02",
+     "file": "pk-clean-line/posts/carousel-2.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Գրիր մեզ",
+      "max_chars": 11,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Instagram-ով կամ Telegram-ով։ Պատասխանում ենք արագ։",
+      "max_chars": 65
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/carousel-03",
+     "file": "pk-clean-line/posts/carousel-3.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ընտրիր օրը",
+      "max_chars": 13,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Ասա՝ երբ ես տանը, և մենք կհարմարվենք։",
+      "max_chars": 48
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/carousel-04",
+     "file": "pk-clean-line/posts/carousel-4.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ստացիր",
+      "max_chars": 8,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Վճարիր տեղում՝ քարտով կամ կանխիկ։",
+      "max_chars": 43
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-clean-line/carousel-05",
+     "file": "pk-clean-line/posts/carousel-5.jpg",
+     "type": "carousel-closing",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Սկսենք",
+      "max_chars": 8,
+      "lines": 1
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": true
+    }
+   ]
+  },
+  {
+   "id": "pk-earthy",
+   "name": "Հողագույն",
+   "look": [
+    "handmade"
+   ],
+   "needs": "illustration pack Գ",
+   "recolour": "full; see recolour.py",
+   "font_head": "Armenian Olive (caps only)",
+   "layouts": [
+    {
+     "id": "pk-earthy/grid-01",
+     "file": "pk-earthy/posts/grid-01.jpg",
+     "type": "news",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Նոր սեզոն, նոր կերպար",
+      "max_chars": 26,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Գրանցումը բաց է",
+      "max_chars": 22
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-02",
+     "file": "pk-earthy/posts/grid-02.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Գեղեցկությունը սկսվում է խնամքից",
+      "max_chars": 38,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Օրինակ սրահ",
+      "max_chars": 17
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-03",
+     "file": "pk-earthy/posts/grid-03.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Մազերի խնամքը ձմռանը",
+      "max_chars": 25,
+      "lines": 3
+     },
+     "body": {
+      "sample": "3 պարզ խորհուրդ",
+      "max_chars": 22
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-04",
+     "file": "pk-earthy/posts/grid-04.jpg",
+     "type": "offer",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Նվեր քարտ",
+      "max_chars": 12,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Նվեր, որ միշտ սազում է",
+      "max_chars": 30
+     },
+     "has_number": false,
+     "has_button": true
+    },
+    {
+     "id": "pk-earthy/grid-05",
+     "file": "pk-earthy/posts/grid-05.jpg",
+     "type": "free-slots",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Այս շաբաթ",
+      "max_chars": 12,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Ուրբաթ · 15:00 Շաբաթ · 11:00 Կիրակի · 13:30",
+      "max_chars": 55
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-06",
+     "file": "pk-earthy/posts/grid-06.jpg",
+     "type": "reviews",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ձեր կարծիքը կարևոր է",
+      "max_chars": 25,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Գրեք մեզ այցից հետո",
+      "max_chars": 26
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-07",
+     "file": "pk-earthy/posts/grid-07.jpg",
+     "type": "statement",
+     "has_photo": false,
+     "has_illustration": false,
+     "headline": {
+      "sample": "Քեզ համար ժամանակ գտիր",
+      "max_chars": 27,
+      "lines": 3
+     },
+     "body": {
+      "sample": "Օրինակ սրահ",
+      "max_chars": 17
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-08",
+     "file": "pk-earthy/posts/grid-08.jpg",
+     "type": "welcome",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Սպասում ենք ձեզ",
+      "max_chars": 19,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Երկուշաբթիից շաբաթ",
+      "max_chars": 25
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/grid-09",
+     "file": "pk-earthy/posts/grid-09.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Խոնավացրու",
+      "max_chars": 13,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Շաբաթը մեկ անգամ դիմակ՝ ծայրերից մինչև մեջտեղը։",
+      "max_chars": 60
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/carousel-01",
+     "file": "pk-earthy/posts/carousel-1.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Մազերի խնամքը ձմռանը",
+      "max_chars": 25,
+      "lines": 3
+     },
+     "body": {
+      "sample": "3 պարզ խորհուրդ",
+      "max_chars": 22
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/carousel-02",
+     "file": "pk-earthy/posts/carousel-2.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Գոլ ջուր",
+      "max_chars": 11,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Շատ տաք ջուրը չորացնում է մազը։ Լվա գոլ ջրով։",
+      "max_chars": 58
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/carousel-03",
+     "file": "pk-earthy/posts/carousel-3.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Խոնավացրու",
+      "max_chars": 13,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Շաբաթը մեկ անգամ դիմակ՝ ծայրերից մինչև մեջտեղը։",
+      "max_chars": 60
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/carousel-04",
+     "file": "pk-earthy/posts/carousel-4.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Կտրիր ծայրերը",
+      "max_chars": 16,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Երկու ամիսը մեկ, որ մազը չճեղքվի։",
+      "max_chars": 43
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-earthy/carousel-05",
+     "file": "pk-earthy/posts/carousel-5.jpg",
+     "type": "carousel-closing",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Գրանցվիր խնամքի",
+      "max_chars": 19,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Կընտրենք քո մազին սազողը",
+      "max_chars": 32
+     },
+     "has_number": false,
+     "has_button": true
+    }
+   ]
+  },
+  {
+   "id": "pk-characters",
+   "name": "Կերպարներով",
+   "look": [
+    "handmade",
+    "bold"
+   ],
+   "needs": "illustration pack Դ (PNG)",
+   "recolour": "full except skin and the warm coral family",
+   "font_head": "Artsakh (caps only, no % sign)",
+   "layouts": [
+    {
+     "id": "pk-characters/grid-01",
+     "file": "pk-characters/posts/grid-01.jpg",
+     "type": "team",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Նա գիտի ձեր սիրած սուրճը",
+      "max_chars": 29,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Ծանոթացեք մեր բարիստայի հետ",
+      "max_chars": 36
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-02",
+     "file": "pk-characters/posts/grid-02.jpg",
+     "type": "hours",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Բաց ենք ամեն օր",
+      "max_chars": 19,
+      "lines": 2
+     },
+     "body": {
+      "sample": "9:00 – 21:00",
+      "max_chars": 18
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-03",
+     "file": "pk-characters/posts/grid-03.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ինչպես ընտրել ծաղկեփունջ",
+      "max_chars": 29,
+      "lines": 2
+     },
+     "body": {
+      "sample": "3 պարզ խորհուրդ",
+      "max_chars": 22
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-04",
+     "file": "pk-characters/posts/grid-04.jpg",
+     "type": "service",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Առաքում նույն օրը",
+      "max_chars": 21,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Երևանում՝ մինչև 20:00",
+      "max_chars": 29
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-05",
+     "file": "pk-characters/posts/grid-05.jpg",
+     "type": "team",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Մենք այստեղ ենք ձեզ համար",
+      "max_chars": 30,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Գրեք մեզ ցանկացած ժամի",
+      "max_chars": 30
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-06",
+     "file": "pk-characters/posts/grid-06.jpg",
+     "type": "offer",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "առաջին այցին",
+      "max_chars": 15,
+      "lines": 1
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": true,
+     "has_button": true
+    },
+    {
+     "id": "pk-characters/grid-07",
+     "file": "pk-characters/posts/grid-07.jpg",
+     "type": "thanks",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Շնորհակալ ենք",
+      "max_chars": 16,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Ամեն պատվեր մեզ համար կարևոր է",
+      "max_chars": 40
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-08",
+     "file": "pk-characters/posts/grid-08.jpg",
+     "type": "team",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Նոր վարպետ մեր թիմում",
+      "max_chars": 26,
+      "lines": 2
+     },
+     "body": {
+      "sample": "Ծանոթացեք այս շաբաթ",
+      "max_chars": 26
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/grid-09",
+     "file": "pk-characters/posts/grid-09.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Սկսիր գույնից",
+      "max_chars": 16,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Ընտրիր մեկ գլխավոր գույն և երկու հանգիստ երանգ։",
+      "max_chars": 60
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/carousel-01",
+     "file": "pk-characters/posts/carousel-1.jpg",
+     "type": "carousel-cover",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ինչպես ընտրել ծաղկեփունջ",
+      "max_chars": 29,
+      "lines": 2
+     },
+     "body": {
+      "sample": "3 պարզ խորհուրդ",
+      "max_chars": 22
+     },
+     "has_number": false,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/carousel-02",
+     "file": "pk-characters/posts/carousel-2.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Սկսիր գույնից",
+      "max_chars": 16,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Ընտրիր մեկ գլխավոր գույն և երկու հանգիստ երանգ։",
+      "max_chars": 60
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/carousel-03",
+     "file": "pk-characters/posts/carousel-3.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Ընտրիր չափը",
+      "max_chars": 14,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Փոքր փունջը հարմար է սեղանին, մեծը՝ տոնին։",
+      "max_chars": 54
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/carousel-04",
+     "file": "pk-characters/posts/carousel-4.jpg",
+     "type": "carousel-step",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Պատվիրիր շուտ",
+      "max_chars": 16,
+      "lines": 1
+     },
+     "body": {
+      "sample": "Մեկ օր առաջ, որ ծաղիկները թարմ լինեն։",
+      "max_chars": 48
+     },
+     "has_number": true,
+     "has_button": false
+    },
+    {
+     "id": "pk-characters/carousel-05",
+     "file": "pk-characters/posts/carousel-5.jpg",
+     "type": "carousel-closing",
+     "has_photo": false,
+     "has_illustration": true,
+     "headline": {
+      "sample": "Պատվիրիր այսօր",
+      "max_chars": 18,
+      "lines": 1
+     },
+     "body": {
+      "sample": "",
+      "max_chars": 0
+     },
+     "has_number": false,
+     "has_button": true
+    }
+   ]
+  }
+ ]
+}

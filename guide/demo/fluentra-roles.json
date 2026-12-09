@@ -1,0 +1,16 @@
+{
+ "dark": "#131D39",
+ "light": "#F0F2F8",
+ "soft": "#BAC6E8",
+ "strong": "#4E7CFF",
+ "bright": "#FF7A5C",
+ "pop": "#101828",
+ "_checks": {
+  "dark on light": 14.86,
+  "dark on soft": 9.77,
+  "light on strong": 3.32,
+  "dark on bright": 6.49,
+  "bright on dark": 6.49,
+  "light on dark": 14.86
+ }
+}
