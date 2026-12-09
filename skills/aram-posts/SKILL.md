@@ -10,6 +10,8 @@ Written 8 Dec 2026 from the Ket Yoga and Nish work. The owner's words on the sta
 
 **The order of work, step by step, is in `WORKFLOW.md` next to this file. Read it first and follow it; the sections below explain the pieces.**
 
+**Mandatory:** read AGENTS.md and WORKFLOW.md in full. Every applicable step is required. Existing layouts are demos, not production shortcuts. Use actual saved reference images and their principles; never design a brand look before research and reference collection.
+
 ## THE SYSTEM (9 Dec 2026). Use it every day; never start a post from zero.
 
 The owner: "create a system that works every day, not one that starts from zero for every post."

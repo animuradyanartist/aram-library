@@ -28,6 +28,8 @@ L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
 import aram_model
 import new_post
+import workflow_gate
+import workflow_review
 
 CONFIG = L + 'brands/flow.json'
 STATE_ROOT = L + 'brands/'          # tests point this at a temporary folder
@@ -306,6 +308,10 @@ def run_sunday(now=None, brands=None, cfg=None):
         ok, local = due(now, c)
         if not ok: out.append({'brand': brand, 'result': f'not due (local {local:%a %H:%M}, runs Sunday from {c.get("sunday_hour", 10)}:00 {c.get("tz")})'}); continue
         week = week_of(local)
+        try:
+            new_post.context(brand)
+        except (workflow_gate.WorkflowBlocked, SystemExit) as exc:
+            out.append({'brand': brand, 'week': week, 'result': 'held: onboarding', 'problems': [str(exc)]}); continue
         with Lock(brand, week):
             st = load(brand, week)
             if st and st['versions']:
@@ -442,11 +448,11 @@ def architect_prompt(brand, st, post, v):
     ctx = new_post.context(brand)
     system = 'You are Aram\'s POST ARCHITECT.\n' + RULES + '\n\n' + read(L + 'skills/aram-architect/SKILL.md', 20000)
     text = (f'{new_post.brand_text(ctx)}\n\nTHE APPROVED PLAN: {brand}, week {st["week"]}, version {v}.\nTHE POST (build the brief for exactly this):\n{json.dumps(post, ensure_ascii=False)}\n\n'
-            'The candidate photos named in the post materials are attached; look at what each REALLY shows.\n'
+            'The candidate photos named in the post materials are attached first; look at what each REALLY shows. Remaining images are approved design references, not client photos.\n'
             'Return {"status": "ready"|"return_to_planner", "return_reason", "first_glance", "action", "format", "needs_picture": true|false, '
             '"photo": {"id", "shows", "calm_zone", "crop"} or null, "type_solution", "on_picture": {"headline", "sub", "label"} or for a carousel "slides": [{"role", "headline", "sub", "photo"}], '
             '"caption", "main_visual", "headline_place", "empty_space", "reading_order", "missing_shot", "check_for_art_director": [...], "own_wording": [...]}.')
-    imgs = [ctx['photos_dir'] + m['have'] + '.jpg' for m in post.get('materials', []) if m.get('have') in ctx['photo_ids']]
+    imgs = [ctx['photos_dir'] + m['have'] + '.jpg' for m in post.get('materials', []) if m.get('have') in ctx['photo_ids']] + ctx['evidence']['images']
     return system, text, imgs, ctx
 
 
@@ -528,27 +534,31 @@ def review_defects(review):
 def build_post(brand, week, pid, cfg=None):
     """Design, render, look at full size and at 320 px, fix (twice at most), package for the publish approval."""
     cfg = cfg or config()
+    ctx = new_post.context(brand)
     with Lock(brand, week):
         st = load(brand, week); br = (st or {}).get('briefs', {}).get(pid)
-        if not br or br['status'] != 'ready': raise SystemExit(f'{brand} {week} {pid}: no ready brief')
+        if not br or br['status'] != 'ready' or not st.get('approved'): raise SystemExit(f'{brand} {week} {pid}: no approved plan and ready brief')
+        approved_post = next((p for p in version(st, st['approved'])['posts'] if p['id'] == pid), None)
+        if not approved_post or approved_post['rev'] != br['rev']: raise SystemExit('Stale brief: regenerate from approved plan first')
         have = st['builds'].get(pid)
         if have and have['rev'] == br['rev'] and have['status'] == 'ready for publish approval':
             return {'post': pid, 'result': 'already built for this brief; nothing done again', 'files': have['files']}
-        brief = json.load(open(wdir(brand, week) + br['file'], encoding='utf-8')); ctx = new_post.context(brand)
+        brief = json.load(open(wdir(brand, week) + br['file'], encoding='utf-8'))
         skills = new_post.catalog('carousel' if brief['format'] == 'carousel' else 'picture')
         system = ('You are Aram\'s ART DIRECTOR AND DESIGNER.\n' + RULES + '\n\n' + read(L + 'skills/aram-art-director/SKILL.md', 20000) + '\n\n'
                   + new_post.skills_prompt(skills) + '\n\n' + read(L + 'skills/aram-posts/adapters/engine-post.md'))
         look = read(L + ctx['b'].get('skill', ''), 9000)
-        text = (f'BRAND LOOK, VERDICTS, FACTS:\n{look}\n\nbrand.json: {json.dumps(ctx["b"], ensure_ascii=False)}\n\nTHE APPROVED BRIEF (keep its facts and promise):\n{json.dumps(brief, ensure_ascii=False)}\n\n'
-                'Compare three distinct compositions internally, select one against the approved brief and brand references, and record the alternatives and selection reason in decisions.\n'
+        text = (f'BRAND LOOK, VERDICTS, FACTS:\n{look}\n\nAPPROVED REFERENCE NOTES:\n{ctx["evidence"]["notes"]}\n\nbrand.json: {json.dumps(ctx["b"], ensure_ascii=False)}\n\nTHE APPROVED BRIEF (keep its facts and promise):\n{json.dumps(brief, ensure_ascii=False)}\n\n'
+                'Compare three distinct compositions internally against the attached actual brand references, select one and record alternatives and reason. The approved photo, if present, is first; other images are references only. Never select a legacy package.\n'
                 'Return {"posts": [engine post objects for kit/make.py, one per picture/slide, names "<id>" or "<id>-1".."<id>-3"], "caption", "own_wording": [...], "decisions": {...}}.')
         photo = (brief.get('photo') or {}).get('id')
-        imgs = [ctx['photos_dir'] + photo + '.jpg'] if photo else []
+        imgs = ([ctx['photos_dir'] + photo + '.jpg'] if photo else []) + ctx['evidence']['images']
         design = aram_model.ask(system, text, imgs, purpose='design', cwd=L)
         base = f'flow-{week}-{pid}-{br["rev"]}'; name = base; n = 0
         while os.path.exists(L + f'brands/{brand}/kit-{name}/posts') and not (have and have.get('week_file', '').endswith(name + '.json')):
             n += 1; name = f'{base}-{n}'   # a folder from an earlier attempt is never overwritten
         steps, fixes = [], 0
+        judges, judge_defects = None, []
         while True:
             posts = design.get('posts') or []
             defects = [{'element': 'text', 'problem': d['problem']} for d in new_post.facts_guard(engine_texts(posts), ctx)]
@@ -572,17 +582,23 @@ def build_post(brand, week, pid, cfg=None):
                 v = aram_model.ask('You check a finished Instagram post exactly as its owner will see it. The text is Armenian. Be strict.',
                     f'Brief: {json.dumps({k: brief.get(k) for k in ("first_glance", "action", "on_picture", "slides", "check_for_art_director")}, ensure_ascii=False)}\n'
                     'The images: each picture at full size (1080x1350) and at 320 px wide. Check: Armenian correct and readable at 320 px, no cut headline, the main part of the photo visible, '
-                    'contrast, free space, balance, the idea clear on a phone, every point of check_for_art_director. Judge whether the main visual communicates the promise and whether the composition expresses the recorded brand look. Give concrete visible evidence for each failure.\n'
+                    'contrast, free space, balance, the idea clear on a phone, every point of check_for_art_director. Judge whether the main visual communicates the promise and whether the composition expresses the recorded brand look. Give concrete visible evidence for each failure.\n' + 'Prior judge defects to verify individually: ' + json.dumps(judge_defects, ensure_ascii=False) + '\n'
                     'Return {"ok": true|false, "first_seen", "seen_at": ["full", "320"], "defects": [{"element", "problem", "fix"}]}.', pngs + smalls, purpose='check', cwd=L)
                 ran.append(f'look at full size and 320 px ({aram_model.backend()}): ' + ('ok' if v.get('ok') else 'defects'))
                 defects = review_defects(v)
+                if not defects and judges is None:
+                    judges, judge_defects = workflow_review.round_once(brief['format'], brief, ctx['facts'], design.get('caption') or brief.get('caption', ''), pngs, smalls, [ctx['photos_dir'] + photo + '.jpg'] if photo else [], ctx['evidence']['images'], L)
+                    defects = list(judge_defects)
+                    ran.append('one role-review round: ' + ', '.join(judges))
+                    if any(not isinstance(x,dict) or not x.get('evidence') or not isinstance(x.get('defects'),list) or (not x['defects'] and x.get('ok') is not True) for x in judges.values()):
+                        fixes = MAX_FIXES  # incomplete review cannot be repaired by design edits
             steps.append({'attempt': fixes + 1, 'week_file': f'brands/{brand}/weeks/{name}.json', 'checks_ran': ran, 'defects': defects})
             if not defects or fixes == MAX_FIXES: break
             fixes += 1
             fixed = aram_model.ask(system, text + f'\n\nYour design:\n{json.dumps({"posts": posts}, ensure_ascii=False)}\n\nDefects found in the exported picture:\n{json.dumps(defects, ensure_ascii=False)}\n\n'
                                    'Refine ONLY the named elements. Return {"posts": [...]}.', pngs + smalls or imgs, purpose='fix', cwd=L)
             design['posts'] = fixed.get('posts', posts)
-        ok = bool(pngs) and not defects
+        ok = bool(pngs) and not defects and judges is not None
         pkg = wdir(brand, week) + f'package/{pid}-{br["rev"]}/'; os.makedirs(pkg, exist_ok=True)
         files = []
         for p in pngs: shutil.copy(p, pkg + os.path.basename(p)); files.append(os.path.relpath(pkg + os.path.basename(p), L))
@@ -592,7 +608,7 @@ def build_post(brand, week, pid, cfg=None):
         open(pkg + 'caption.txt', 'w', encoding='utf-8').write(caption)
         json.dump(design, open(pkg + 'design.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         st['builds'][pid] = {'rev': br['rev'], 'plan_v': br['plan_v'], 'model': ANSWERS or aram_model.backend(), 'brief': br['file'], 'week_file': f'brands/{brand}/weeks/{name}.json', 'editable_source': f'brands/{brand}/kit-{name}/index.html',
-                             'files': files, 'caption': caption, 'fixes': fixes, 'steps': steps, 'own_wording': design.get('own_wording'),
+                             'files': files, 'caption': caption, 'fixes': fixes, 'steps': steps, 'judge_reviews': judges, 'own_wording': design.get('own_wording'),
                              'status': 'ready for publish approval' if ok else 'held: defects left after the allowed fixes', 'defects_left': [] if ok else defects}
         if ok:
             k = f'publish:{brand}:{week}:{pid}:{br["rev"]}'

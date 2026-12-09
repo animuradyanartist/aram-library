@@ -36,6 +36,10 @@ class Fake:
 
 class NewPost(unittest.TestCase):
     made = []
+    def setUp(self):
+        from unittest.mock import patch
+        for p in (patch('workflow_gate.require_ready', return_value={'notes':'test fixture','images':[],'look':{}}), patch('workflow_gate.require_weekly_route')):
+            p.start(); self.addCleanup(p.stop)
     def run_post(self, fake, brand='test-cafe', **kw):
         aram_model.set_fake(fake); log = new_post.new_post(brand, **kw); self.made.append((brand, log['run'])); return log
     @classmethod

@@ -50,6 +50,7 @@ class Fake:
         if purpose in ('design', 'fix'):
             return {'posts': [{'name': 'p1', 't': 'photo', 'photo': 'res005', 'pos': '50% 50%', 'tone': {'top': 0, 'bot': .6}, 'box': [76, 980, 900], 'size': 60, 'head': 'ՊԱՏՈՒՀԱՆԻ ՄՈՏ ՍԵՂԱՆԸ'}], 'caption': 'c'}
         if purpose == 'check': return {'ok': True, 'first_seen': 'headline', 'defects': []}
+        if purpose.startswith('judge-'): return {'ok': True, 'evidence': 'fixture only', 'defects': []}
         raise AssertionError(purpose)
 
 
@@ -58,6 +59,9 @@ def cb(n, data): return {'update_id': n, 'callback_query': {'id': str(n), 'data'
 
 class Flow(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        p = patch('workflow_gate.require_ready', return_value={'notes':'test fixture','images':[],'look':{}})
+        p.start(); self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp(); F.STATE_ROOT = self.tmp + '/'
         self.cfg = {'owner_chat_id': None, 'defaults': {'tz': 'Asia/Yerevan', 'sunday_hour': 10, 'formats': ['picture', 'carousel', 'simple']},
                     'brands': {'test-cafe': {'enrolled': True, 'chat_id': 77}}}

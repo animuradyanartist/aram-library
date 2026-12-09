@@ -19,12 +19,14 @@ import argparse, glob, json, os, re, secrets, shutil, subprocess, sys, time
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, L + 'kit')
 import aram_model
+import workflow_gate
 
 PY = sys.executable
 MAX_FIXES = 2
 BUTTON = re.compile(r'^\s*(➕\s*)?(Նոր\s+(փոստ|պոստ)|Новый пост|New post)\s*', re.I)
 FORMATS = ('picture', 'carousel')
 RULES = '''Rules that are never broken:
+- Follow AGENTS.md and WORKFLOW.md in full; no legacy package fallback. Use the actual saved reference images and approved brand-specific identity.
 - Use only this brand's own material given below. Never another brand's colours, fonts, photos or words.
 - Never invent a price, a discount, a number, opening hours, stock, an award or a customer's words. A fact on the post must be in "Facts" below.
 - If the material is not enough for a topic, choose another topic the material does carry and say so in `topic_reason`.
@@ -63,6 +65,7 @@ def context(brand):
     B = L + f'brands/{brand}/'
     if not os.path.exists(B + 'brand.json'): raise SystemExit(f'unknown brand: {brand}')
     b = json.load(open(B + 'brand.json'))
+    evidence = workflow_gate.require_ready(L, brand, b)
     photos_dir = L + b['photos'] + '/'
     recent = []
     for f in sorted(glob.glob(B + 'new/*/run.json'))[-6:]:
@@ -72,7 +75,7 @@ def context(brand):
         try: recent += [{'format': 'carousel' if 'carousel' in p.get('name', '') else 'picture', 'headline': p.get('head'), 'photos': [p.get('photo') or (p.get('inset') or {}).get('photo')]} for p in json.load(open(f))['posts']]
         except (ValueError, KeyError): pass
     plan = ''.join(read(p) for p in glob.glob(L + f'docs/plans/{os.path.basename(os.path.dirname(b.get("skill", "x/x")))}-plan.md'))
-    return {'brand': brand, 'b': b, 'B': B, 'photos_dir': photos_dir,
+    return {'brand': brand, 'b': b, 'B': B, 'photos_dir': photos_dir, 'evidence': evidence,
             'photo_ids': sorted(os.path.basename(p)[:-4] for p in glob.glob(photos_dir + '*.jpg')),
             'index': read(photos_dir + 'index.txt'), 'facts': read(L + b.get('skill', ''), 9000), 'plan': plan, 'recent': recent[-8:]}
 
@@ -80,7 +83,7 @@ def context(brand):
 def brand_text(c):
     b = c['b']
     return (f'BRAND: {b["name"]}\nGoal of the business: {b.get("goal", "not recorded; infer from the facts")}\n'
-            f'Brand look: {b.get("look", "see the facts")}\nColours: field {b["flat"]}, ink {b["ink"]}, tone rgb({b["tone"]})\nBottom line of every post: {b.get("foot")}\n\n'
+            f'Brand look: {b.get("look", "see the facts")}\nApproved look: {json.dumps(c["evidence"]["look"], ensure_ascii=False)}\nReference notes:\n{c["evidence"]["notes"]}\nColours: field {b["flat"]}, ink {b["ink"]}, tone rgb({b["tone"]})\nBottom line of every post: {b.get("foot")}\n\n'
             f'Facts (the only facts allowed on a post):\n{c["facts"] or "(none recorded)"}\n\nPlan:\n{c["plan"] or "(no plan file)"}\n\n'
             f'Own photos (id, then what is in it):\n{c["index"] or ", ".join(c["photo_ids"]) or "(no photos)"}\n\n'
             f'Its last posts, oldest first (do not repeat a topic, a headline or a photo; vary the format):\n{json.dumps(c["recent"], ensure_ascii=False)}')
@@ -188,7 +191,10 @@ def phone(pngs, out):
 # ---------------------------------------------------------------- the run
 
 def new_post(brand, fmt=None, lang=None, style=None, idea=None, send='dry', chat=None):
+    workflow_gate.require_weekly_route(send)
     c = context(brand); n0 = len(aram_model.CALLS)
+    if style and style != c['b'].get('look'):
+        raise workflow_gate.WorkflowBlocked('Style change needs new approved brand identity; no package fallback.')
     run = time.strftime('%Y%m%d-%H%M%S-') + secrets.token_hex(3)
     out = c['B'] + f'new/{run}/'; os.makedirs(out, exist_ok=True)
     lang = lang or c['b'].get('lang', 'hy')
@@ -212,7 +218,7 @@ def new_post(brand, fmt=None, lang=None, style=None, idea=None, send='dry', chat
     skills = catalog(fmt)
     log['skills'] = [{'id': s['id'], 'commit': s['commit'], 'path': s['path']} for s in skills]
     system = 'You are Aram, the marketing designer of one small business.\n' + RULES + '\n\n' + skills_prompt(skills)
-    imgs = [c['photos_dir'] + p + '.jpg' for p in d['photos']]
+    imgs = [c['photos_dir'] + p + '.jpg' for p in d['photos']] + c['evidence']['images']
     if fmt == 'picture':
         shape = ('Return {"philosophy_md", "decisions": {"accent", "composition", "crop", "text_place"}, "post": {...}, "caption", "own_wording": [...]}.\n\n' + read(L + 'skills/aram-posts/adapters/engine-post.md'))
     else:
@@ -220,7 +226,7 @@ def new_post(brand, fmt=None, lang=None, style=None, idea=None, send='dry', chat
         shape = ('Return {"philosophy_md", "decisions": {"accent", "composition", "crop", "text_place"}, "card_script": {"meta": {"angles": [...], "angle", "angle_reason"}, "cards": [...], "captions": {"instagram"}, "alt_text": [...]}, "own_wording": [...]}. '
                  f'Themes of this brand: {themes}. Photo ids are the ones listed; a photo may be used on the cover only.')
     ask_text = (f'{brand_text(c)}\n\n{chosen}\nFormat: {fmt}. Topic: {d.get("topic")}. Post language: {lang}.\n'
-                f'The candidate photos are attached in this order: {", ".join(d["photos"])}. Look at them: where is each calm, what steals the eye.\n\n{shape}')
+                f'The candidate photos are attached in this order: {", ".join(d["photos"])}. Look at them: where is each calm, what steals the eye. Remaining images are brand references, not client photos.\n\n{shape}')
     design = aram_model.ask(system, ask_text, imgs, purpose='design', cwd=L)
     dump(str(design.get('philosophy_md', '')), out + 'philosophy.md')
     step('design', decisions=design.get('decisions'), angle=(design.get('card_script', {}).get('meta', {}) or {}).get('angle'), angle_reason=(design.get('card_script', {}).get('meta', {}) or {}).get('angle_reason'))
