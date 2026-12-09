@@ -1,0 +1,1 @@
+{"update_id": 9001, "note": "ACCEPTANCE TEST 2026-12-09: simulated owner press of the plan-approve button (not the owner)", "callback_query": {"id": "9001", "data": "approve:ket:2026-12-14-r1:1", "message": {"chat": {"id": null}}}}

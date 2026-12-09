@@ -1,0 +1,75 @@
+## S2 new brand (no folder, no evidence): request
+{
+ "brand": "zara-bakery",
+ "week": "2026-12-14-r1",
+ "result": "held: onboarding",
+ "problems": [
+  "unknown brand: zara-bakery (new brand: WORKFLOW.md stage O, `aram_flow.py onboarding zara-bakery`)"
+ ]
+}
+exit 0
+## S2b new brand: onboarding report
+{
+ "brand": "zara-bakery",
+ "stages": [
+  {
+   "stage": "O1 research",
+   "done": false,
+   "missing": "brands/zara-bakery/onboarding.json missing or invalid (FileNotFoundError)"
+  },
+## S3 insufficient materials: GoTravel (22 posts read, 1 Pinterest search, no evidence file)
+{
+ "brand": "gotravel",
+ "week": "2026-12-14-r1",
+ "result": "held: onboarding",
+ "problems": [
+  "gotravel: HELD at O1 research — brands/gotravel/onboarding.json missing or invalid (FileNotFoundError). Complete it (WORKFLOW.md stage O); nothing is skipped or substituted."
+ ]
+}
+exit 0
+## S5 weekly request for Ket at production level (O6 not approved)
+{
+ "brand": "ket",
+ "week": "2026-12-14-r1",
+ "result": "held: onboarding",
+ "problems": [
+  "ket: HELD at O6 look approval — O6: the owner has not approved the look test yet. Complete it (WORKFLOW.md stage O); nothing is skipped or substituted."
+ ]
+}
+exit 0
+## S5b Sunday run for Ket
+[
+ {
+  "brand": "ket",
+  "week": "2026-12-14",
+  "result": "held: onboarding",
+  "problems": [
+   "ket: HELD at O6 look approval — O6: the owner has not approved the look test yet. Complete it (WORKFLOW.md stage O); nothing is skipped or substituted."
+  ]
+ }
+]
+exit 0
+## S7a bypass: ask for a package/template style
+{
+ "result": "HELD",
+ "why": "unknown format ['package-6-editorial']; formats are ('picture', 'carousel', 'simple'). A style, package or template is not a request: the brand's own identity decides the look."
+}
+exit 2
+## S7b bypass: build a post with no approved plan or brief
+{
+ "result": "HELD",
+ "why": "ket: HELD at O6 look approval — O6: the owner has not approved the look test yet. Complete it (WORKFLOW.md stage O); nothing is skipped or substituted."
+}
+exit 2
+## S7c bypass: look test of three posts at once
+{
+ "result": "HELD",
+ "why": "a look test is ONE post (WORKFLOW.md O6)"
+}
+exit 2
+## S7d bypass: approve the look without a finished look test
+{
+ "result": "HELD",
+ "why": "ket 2026-12-14: not a look-test run"
+}
+exit 2

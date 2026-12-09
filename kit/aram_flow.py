@@ -210,7 +210,7 @@ def planner_material(brand, cfg, week, level='production', formats=None):
     c = brand_conf(cfg, brand); ctx = brand_ctx.context(brand, level)
     if formats: c = dict(c, formats=list(formats))
     items, rejected = history(brand, cfg, week)
-    rules = ''.join(f'\n--- {os.path.basename(p)} ---\n' + read(p, 2500) for p in sorted(glob.glob(L + 'docs/owner-rules/*.md')) if re.search(r'client_weekly|two_second|no_repeated|send_only', p))
+    rules = ''.join(f'\n--- {os.path.basename(p)} ---\n' + read(p, 2500) for p in sorted(glob.glob(L + 'docs/owner-rules/*.md')) if re.search(r'client_weekly|no_repeated|send_only|brands_must_differ', p))
     results = read(L + c['research_md'], 5000) if c.get('research_md') else '(no results recorded)'
     return c, ctx, items, rejected, rules, results
 
@@ -739,4 +739,6 @@ if __name__ == '__main__':
     except gate.WorkflowBlocked as exc:
         print(json.dumps({'result': 'HELD', 'why': str(exc)}, ensure_ascii=False, indent=1)); sys.exit(2)
     print(json.dumps(res, ensure_ascii=False, indent=1))
+    rs = res if isinstance(res, list) else [res]
+    if any(str((r or {}).get('result', '')).startswith('held') for r in rs if isinstance(r, dict)): sys.exit(2)
 
