@@ -1,0 +1,11 @@
+{
+  "name": "aram-library",
+  "private": true,
+  "description": "Aram post library: engine, brand looks, skills and checks",
+  "scripts": {
+    "setup": "npm install && npx playwright-core install chromium"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

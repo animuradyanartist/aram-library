@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+# ARAM POST KIT: one engine for every brand and every day. Nothing is designed from zero.
+#   A brand   = brands/<brand>/brand.json   (name, colours, tone, footer, where its photos / references / skill are)
+#   A week    = brands/<brand>/weeks/<week>.json   (per post: template options, photo name, the words, the plan line)
+#   One command, from the library root:
+#       illustrations/.venv-trace/bin/python kit/make.py <brand> <week>
+#   It writes brands/<brand>/kit-<week>/ : index.html, posts/*.jpg + sheet.jpg, small/*.jpg (320 px), checks.txt, judges.md
+#   and exits with 1 if an automatic check fails. A folder that already holds posts is never overwritten: pass a new week name (…-b, -c).
+# Words: "*word*" = slanted, "|" = line break. Templates: "photo" (text stacked on the photo's calm zone) and "flat" (brand colour, optional inset).
+import json, os, sys, subprocess, shutil, re
+L = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+NODE_CWD = L if os.path.isdir(L + 'node_modules/playwright-core') else os.path.expanduser('~/lemo-opuscar')   # `npm run setup` in the repo root installs the renderer here
+
+def small(src, dst):  # 320 px copy: sips on macOS, Pillow elsewhere
+    if shutil.which('sips'): subprocess.run(['sips', '-Z', '320', src, '--out', dst], capture_output=True); return
+    try:
+        from PIL import Image
+        im = Image.open(src); im.thumbnail((320, 320)); im.save(dst, quality=90)
+    except ImportError: print('NO SMALL COPIES: install Pillow (pip install pillow)')
+
+def md(s):  # *x* -> <i>x</i>, | -> <br>
+    return re.sub(r'\*(.+?)\*', r'<i>\1</i>', s).replace('|', '<br>')
+
+CSS = ("html,body{margin:0;background:#1b1b1b}main{display:grid;grid-template-columns:repeat(NCOL,1080px);gap:0}"
+ ".p{width:1080px;height:1350px;position:relative;overflow:hidden;box-sizing:border-box;font-family:'Noto Sans Armenian',sans-serif;color:#fff;background:#333}.p *{box-sizing:border-box;margin:0}"
+ ".a,.t{position:absolute}.t,.s{white-space:nowrap}.c{left:0;width:1080px;text-align:center}.p img{position:absolute;object-fit:cover;display:block}"
+ ".stack{position:absolute;display:flex;flex-direction:column}"
+ ".h{font-family:'Noto Serif Armenian',serif;font-stretch:88%;font-weight:400;line-height:1.14;letter-spacing:-.012em}.h i{font-style:italic}"
+ ".lab{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}"
+ ".sub{font-size:36px;font-weight:500;line-height:1.3}"
+ ".pill{display:inline-block;border:1.8px solid currentColor;border-radius:999px;padding:12px 44px 16px;font-size:32px;font-weight:600;letter-spacing:.04em}")
+
+def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*word*" means
+    if b.get('head_font') == 'sans':
+        return (f".h{{font-family:'Noto Sans Armenian',sans-serif;font-stretch:{b.get('head_stretch', 85)}%;font-weight:{b.get('head_weight', 300)};line-height:1.16;letter-spacing:-.005em}}"
+                f".h i{{font-style:normal;font-weight:{b.get('head_strong', 600)}}}.sub{{font-weight:400;font-stretch:90%}}.lab{{font-weight:500;letter-spacing:.2em}}")
+    return ''
+
+def ln(x, y, w, h=1.8, c='#fff', o=.9): return f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{c};opacity:{o}"></div>'
+
+def photo_layer(src, k, tone, pos):
+    top, th, bot, bh, mid = tone.get('top', .7), tone.get('th', 44), tone.get('bot', .6), tone.get('bh', 26), tone.get('mid', .03)
+    return (f'<img src="{src}.jpg" style="left:0;top:0;width:1080px;height:1350px;object-position:{pos}">'
+     f'<div class="a" style="inset:0;background:rgba({k},{mid})"></div>'
+     f'<div class="a" style="inset:0;background:linear-gradient(180deg,rgba({k},{top}) 0%,rgba({k},{top * .78}) {th * .55}%,rgba({k},0) {th}%)"></div>'
+     f'<div class="a" style="inset:0;background:linear-gradient(0deg,rgba({k},{bot}) 0%,rgba({k},0) {bh}%)"></div>')
+
+def stack(p, c, b={}):
+    al, y = p.get('align', b.get('align', 'center')), p.get('y', 150)
+    box = ('left:0;width:1080px;align-items:center;text-align:center' if al == 'center' else 'left:76px;width:928px;align-items:flex-start;text-align:left')
+    if p.get('box'): box, y = f'left:{p["box"][0]}px;width:{p["box"][2]}px;align-items:flex-start;text-align:left', p['box'][1]   # [x, y, width]: text set on a real line of the picture
+    c = p.get('ink', c)
+    anchor = f'bottom:{1350 - y}px' if p.get('anchor') == 'bottom' else f'top:{y}px'
+    out = f'<div class="stack" style="{anchor};{box};color:{c}">'
+    if p.get('label'): out += f'<div class="s lab" style="margin-bottom:22px">{p["label"]}</div>'
+    out += f'<div class="s h" style="font-size:{p.get("size", 80)}px">{md(p["head"])}</div>'
+    if p.get('sub'): out += f'<div class="s sub" style="margin-top:22px;font-size:{p.get("sub_size", 36)}px">{md(p["sub"])}</div>'
+    return out + '</div>'
+
+def chrome(p, b, c):
+    out = ''
+    c = p.get('chrome_ink', c)
+    if p.get('brand', True) is not False and b.get('name_style') == 'vertical':
+        out += f'<div class="t lab" style="left:{p.get("brand_x", 88)}px;top:76px;font-size:22px;transform-origin:0 0;transform:rotate(90deg);color:{p.get("brand_ink", c)}">{b["name"]}</div>'
+    elif p.get('brand', True) is not False:
+        out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
+    l, r = p.get('foot', b.get('foot', ['', '']))
+    if l: out += f'<div class="t lab" style="left:76px;top:1232px;font-size:26px;color:{c}">{l}</div>'
+    if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:26px;color:{c}">{r}</div>'
+    if p.get('cta'): out += f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>'
+    return out
+
+def extras(p, c):
+    out = ''
+    g = p.get('grid')                         # hairlines that sit on the picture's OWN lines: {"x":[..],"y":[..],"dots":[[x,y],..]}
+    if g:
+        gc = g.get('ink', c)
+        for x in g.get('x', []): out += ln(x, 0, 1.2, 1350, gc, .55)
+        for y in g.get('y', []): out += ln(0, y, 1080, 1.2, gc, .55)
+        for x, y in g.get('dots', [[x, y] for x in g.get('x', []) for y in g.get('y', [])]):
+            out += f'<div class="a" style="left:{x - 4}px;top:{y - 4}px;width:9px;height:9px;border-radius:50%;background:{gc}"></div>'
+    for x, y, w, h in p.get('brackets', []):   # corner brackets round the thing the post talks about
+        for cx, cy, dx, dy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
+            out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
+    m = p.get('measure')                      # a true dimension line: {"x":1004,"top":208,"bottom":1062,"label":"հատակ"}
+    if m:
+        x, t, bt = m['x'], m['top'], m['bottom']
+        out += ln(x, t, 1.8, bt - t, c) + ln(x - 17, t, 36, 1.8, c) + ln(x - 17, bt, 36, 1.8, c)
+        if m.get('label'): out += f'<div class="t lab" style="right:{1080 - x + 30}px;top:{bt - 15}px;font-size:22px;color:{c}">{m["label"]}</div>'
+        if m.get('top_label'): out += f'<div class="t lab" style="right:{1080 - x + 30}px;top:{t - 15}px;font-size:22px;color:{c}">{m["top_label"]}</div>'
+    for i, (w, under) in enumerate(p.get('rings', [])):   # up to three overlapping rings, one word in each
+        cx, cy = [(540, 572), (356, 872), (724, 872)][i]
+        out += (f'<div class="a" style="left:{cx - 200}px;top:{cy - 200}px;width:400px;height:400px;border-radius:50%;border:1.8px solid rgba(255,255,255,.9)"></div>'
+         f'<div class="t h" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy - 64}px;font-size:54px;font-style:italic">{w}</div>'
+         f'<div class="t lab" style="left:{cx - 200}px;width:400px;text-align:center;top:{cy + 18}px;font-size:22px">{under}</div>')
+    if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
+    return out
+
+def post(p, b):
+    if p['t'] == 'photo':
+        k = p.get('tone_rgb', b['tone'])
+        return '<div class="p">' + photo_layer(p['photo'], k, p.get('tone', {}), p.get('pos', '50% 50%')) + chrome(p, b, '#fff') + stack(p, '#fff', b) + extras(p, '#fff') + '</div>'
+    if p['t'] == 'flat':
+        c, out = b['ink'], f'<div class="p" style="background:{b["flat"]};color:{b["ink"]}">'
+        ins = p.get('inset')                  # {"photo":"own2","box":[110,190,860,500],"pos":"50% 62%"}
+        if ins:
+            x, y, w, h = ins['box']
+            out += f'<img src="{ins["photo"]}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;object-position:{ins.get("pos", "50% 50%")}">'
+            for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)):
+                out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
+        if p.get('rule_y'): out += ln(490, p['rule_y'], 100, 1.6, c, .7)
+        return out + chrome(p, b, c) + stack(p, c, b) + extras(p, c) + '</div>'
+    raise SystemExit('unknown template ' + p['t'])
+
+JUDGES = [
+ ('Feed stranger', 'Look ONLY at the 320 px copies in {small}. You are a stranger scrolling the feed for 2 seconds on a phone. Per post: what do you understand in 2 seconds (what is it, who is it from, what should I do); the first, second and third thing the eye lands on and whether that order is right; which text is unreadable at this size; would a carousel cover make someone swipe.'),
+ ('Typographer', 'Open every picture in {posts} at full size; exact sizes are in {html}. Judge only type: one clear first level and at most 3 levels; headline between 60 and 92 px (the owner rejected giant headlines); every line breaks at a meaning boundary, no orphan word; one slanted word or phrase per headline; line and letter spacing; optical centring and margins; consistency between the pictures; Armenian marks (՞ ՝ ։) present and correctly placed; any text crossing an object or sitting on a busy or light area.'),
+ ('Photo editor', 'Open every picture in {posts} and the untouched source photos in {photos}. Judge only image and composition: is the photo still the hero in its own colour or has the toning made it muddy; is the crop good; is the text on the calm part; is there a dark rectangle or bright area that steals the eye from the headline; does every drawn shape (lines, rings, corner marks) tell the truth about the picture; do the slides of a carousel read as one series; do two posts of the week look like duplicates in the grid.'),
+ ('Fact and language checker', 'Open every picture in {posts}; the exact strings are in {week}; the brand facts are in {skill}. The approved plan lines are listed below. Check every phrase: is it natural, correct Armenian the brand would write (spelling, punctuation, one form of address throughout); does it match the plan; list every phrase that is NOT in the plan; does anything state or imply a fact that is not known to be true, or does a picture fail to carry the claim written on it. Give the exact corrected Armenian text.'),
+ ('Art director', 'Open every picture in {posts}, then the references the owner wants as the level in {refs} (convert .webp copies with sips into the scratchpad if they will not open). Rejected by the owner so far: giant headlines, ivory field with a photo in a circle, a whole week in black and white, colour-grade moods, script fonts with frames and ornaments, template-looking gradients, phone mock-ups. Would the posts sit beside the references or do they look plainer; is there ONE idea in each post or just a headline on a ground; which picture is the weakest and why; the ONE change per picture that would raise it most, concrete enough to change in the week file.'),
+]
+
+def main():
+    if len(sys.argv) < 3: raise SystemExit(__doc__ or 'usage: make.py <brand> <week>')
+    brand, week = sys.argv[1], sys.argv[2]
+    B = L + f'brands/{brand}/'; b = json.load(open(B + 'brand.json')); wfile = B + f'weeks/{week}.json'; w = json.load(open(wfile))
+    OUT = B + f'kit-{week}/'
+    if os.path.exists(OUT + 'posts') and '--again' not in sys.argv: raise SystemExit(f'{OUT}posts exists: a delivered version is never overwritten. Use a new week name (…-b) or --again while still working on it.')
+    os.makedirs(OUT, exist_ok=True)
+    posts = w['posts']
+    for p in posts:
+        for n in filter(None, [p.get('photo'), (p.get('inset') or {}).get('photo')]): shutil.copy(L + b['photos'] + f'/{n}.jpg', OUT + n + '.jpg')
+    html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wdth,wght@62.5..100,100..900&family=Noto+Serif+Armenian:wdth,wght@62.5..100,300..700&display=swap"><style>'
+     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(post(p, b) for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
+    open(OUT + 'index.html', 'w').write(html)
+    json.dump([p['name'] for p in posts], open(OUT + 'names.json', 'w'))
+    r = subprocess.run(['node', L + 'kit/shot.mjs', OUT], cwd=NODE_CWD, capture_output=True, text=True)
+    open(OUT + 'checks.txt', 'w').write(r.stdout + r.stderr)
+    os.makedirs(OUT + 'small', exist_ok=True)
+    for p in posts: small(OUT + f'posts/{p["name"]}.jpg', OUT + f'small/{p["name"]}.jpg')
+    paths = dict(small=OUT + 'small/', posts=OUT + 'posts/', html=OUT + 'index.html', photos=L + b['photos'] + '/', week=wfile, skill=L + b.get('skill', ''), refs=L + b.get('refs', ''))
+    plan = '\n'.join(f'- {p["name"]}: {p.get("plan", "(no plan line)")}' + (f'  [my own wording: {p["own"]}]' if p.get('own') else '') for p in posts)
+    J = f'# Five judges for {b["name"]}, {week}\n\nStart all five as fresh subagents in ONE message. Each gets its block below, unchanged. Pass = no BLOCKER and no picture under 8.\n'
+    for name, ask in JUDGES:
+        J += (f'\n## {name}\n\nYou are an independent, strict judge of Instagram posts (1080x1350) for {b["name"]}. Text is Armenian. Use the Read tool to look at images. Do NOT edit any file. '
+         + ask.format(**paths) + f'\n\nThe approved plan, per picture:\n{plan}\n\nReturn: a score 1-10 per picture, and a list of defects each marked BLOCKER or MINOR with an exact fix. Under 300 words.\n')
+    open(OUT + 'judges.md', 'w').write(J)
+    bad = [l for l in r.stdout.splitlines() if '<--' in l]
+    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr)
+    for l in bad: print(l)
+    print('out:', OUT)
+    sys.exit(1 if bad or r.returncode else 0)
+
+if __name__ == '__main__': main()

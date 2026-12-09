@@ -1,0 +1,52 @@
+# Aram library: how to work in this repo
+
+This repo makes Instagram posts for small brands at art-director quality. It holds the engine, each brand's photos, references, plan and look, the owner's recorded verdicts, and the checks every post must pass. If you are Claude (or another agent) opened in this folder, this file is your start.
+
+## Read in this order, before making anything
+1. `skills/README.md`: which brands exist and what each one has.
+2. `skills/aram-posts/SKILL.md`: the method. The daily routine, the nine-step working order, the five judges. Follow it exactly.
+3. `skills/<brand>/SKILL.md`: the brand's facts with sources, its own look, the owner's verdicts, open gaps.
+4. `docs/plans/<brand>-plan.md` and `<brand>-research.md`: the approved weekly plan and the research behind it. A plan that exists is followed exactly.
+5. `docs/owner-rules/`: the owner's rules as they were recorded, with dates and reasons. They outrank your own taste.
+
+All paths in the skills are relative to the repo root. Older notes may mention `/Users/animuradyan/project/Zarg-video/aram-library`, `~/lemo-opuscar` or `illustrations/.venv-trace/bin/python`: read those as the repo root, the repo root, and `python3`.
+
+## One-time setup
+```bash
+npm run setup
+```
+Needs Node 18+, Python 3.9+ and internet (pages load Noto fonts from Google Fonts). On macOS nothing else. On Linux or Windows also `pip install pillow` (used for the 320 px copies).
+
+## Make a week of posts
+```bash
+python3 kit/make.py <brand> <week>
+```
+`brands/<brand>/brand.json` is the brand, `brands/<brand>/weeks/<week>.json` is the only file written for a new post. Output goes to `brands/<brand>/kit-<week>/`: `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. The command must end with `CHECKS OK`. Then start the five judges from `judges.md` as five fresh subagents in one message, fix, rebuild, judge again. Nothing is shown to the owner while a BLOCKER is open or a picture scores under 8.
+
+## Rules that are never broken
+- Every brand has its own look from its own references (`brands/<brand>/refs/deep/notes.md`). Never one brand's look with another's colours.
+- Only the brand's own photos (`photos/<brand>/own/`). No stock, no generated people in client posts.
+- Never invent a fact, price, hour or number. Every word on a post comes from the plan or from a page that was opened; your own wording is listed in the report.
+- Never overwrite a delivered version: a new iteration is a new week name (`…-b`, `-c`).
+- Open every picture at full size and at 320 px before judging it. A check you did not run is reported as not run.
+- Nothing is published or sent to a client without the owner's explicit yes.
+- Reports to the owner are in plain Armenian.
+
+## What is where
+| Path | What |
+|---|---|
+| `kit/` | the post engine (`make.py`, `shot.mjs`) and the Pinterest research brief |
+| `skills/` | base skill + one skill per brand |
+| `brands/<brand>/` | `brand.json`, `weeks/`, `refs/`, every built version (kept as history, including rejected ones) |
+| `photos/<brand>/own/` | the brand's own photos with `index.txt` |
+| `docs/plans/` | weekly plans and research (copied on 9 Dec 2026 from the Claude Doc "Aram weekly plans — all brands") |
+| `docs/research-notes/` | the first research notes per brand |
+| `docs/owner-rules/` | the owner's recorded rules and decisions |
+| `guide/`, `variants/`, `groups/`, `illustrations/`, `il-e/`, `fonts/`, `layouts.json` | the older package system: 6 packages × 20 templates × 7 colour groups. Start at `guide/ARAM-GUIDE.md` |
+| `photos/stock/` | Unsplash photos by field, for package demos only, never for a client's posts |
+
+## What this repo cannot give you
+- The quality depends on the model that reads it. It was built and judged with Claude's strongest model in Claude Code; a weaker model following the same files will make weaker posts.
+- Research and Pinterest references need a real browser (the owner's Chrome). Without one, work only from what is already saved here.
+- `fonts/coronet.ttf` (ArmCoronet) has an unknown licence: samples only until cleared.
+- Client photos and research here are private. Do not make this repo public.

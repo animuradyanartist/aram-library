@@ -1,0 +1,10 @@
+# machine-specific and rebuildable
+node_modules/
+.venv*/
+illustrations/.venv-trace/
+__pycache__/
+.DS_Store
+# duplicates of what is already in this repo
+*.zip
+handoff/
+index-before-*.html
