@@ -26,6 +26,6 @@ for (const x of info) { const f = [];
   for (const y of info) if (y !== x && y.i === x.i && x.l < y.r && y.l < x.r && x.top + 6 < y.bot && y.top + 6 < x.bot) { f.push('OVERLAP with ' + JSON.stringify(y.t.slice(0, 14))); break; }
   if (f.length) bad++;
   console.log(names[x.i], JSON.stringify(x.t.slice(0, 24)), 'x', x.l, x.r, 'y', x.top, x.bot, x.fs + 'px', f.length ? '  <-- ' + f.join(', ') : ''); }
-const posts = await p.$$('.p'); for (let i = 0; i < posts.length; i++) await posts[i].screenshot({ path: out + names[i] + '.jpg', type: 'jpeg', quality: 95 });
+const posts = await p.$$('.p'); for (let i = 0; i < posts.length; i++) { await posts[i].screenshot({ path: out + names[i] + '.jpg', type: 'jpeg', quality: 95 }); if (process.env.ARAM_PNG) await posts[i].screenshot({ path: out + names[i] + '.png', type: 'png' }); }
 await p.screenshot({ path: out + 'sheet.jpg', type: 'jpeg', quality: 80 }); await b.close();
 console.log(bad ? `CHECKS FAILED: ${bad} text boxes flagged` : `CHECKS OK: ${info.length} text boxes, ${names.length} pictures`);

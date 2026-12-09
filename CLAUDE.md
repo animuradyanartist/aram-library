@@ -27,6 +27,13 @@ python3 kit/make.py <brand> <week>
 ```
 `brands/<brand>/brand.json` is the brand, `brands/<brand>/weeks/<week>.json` is the only file written for a new post. Output goes to `brands/<brand>/kit-<week>/`: `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. The command must end with `CHECKS OK`. It refuses to build into a folder that already has posts: add `--again` while you are still working on that week, and use a new week name once a version has been shown to the owner. Check every picture yourself first, then start the five judges from `judges.md` as five fresh subagents in one message, ONCE per version; fix, rebuild, check by eye. Nothing is shown to the owner while a BLOCKER is open.
 
+## "New post": one request, one checked preview
+```bash
+python3 kit/new_post.py --brand <brand> [--format picture|carousel] [--lang hy] [--idea "..."]
+python3 kit/new_post.py --update update.json     # a Telegram bot update: {"brand", "message": {"text": "➕ Նոր փոստ"}, "prefs": {...}}
+```
+Aram chooses what the owner did not (format, topic, photo), designs with the skills in `skills/catalog.json` (`canvas-design`, `carousel-skill`), renders, looks at the final PNG at phone size, fixes at most twice, and writes the Telegram request to `brands/<brand>/new/<run>/outbox.json` without sending it. Each run keeps `run.json` (every step and what really ran). The model is called through `kit/aram_model.py`: the Claude API when credentials are set (`ANTHROPIC_API_KEY` or `ant auth login`; no Claude Code needed), else `claude -p`. Extra setup for carousels: `python3 -m pip install playwright img2pdf anthropic && python3 -m playwright install chromium`. Tests: `python3 -m unittest tests/test_new_post.py`.
+
 ## Rules that are never broken
 - Every brand has its own look from its own references (`brands/<brand>/refs/deep/notes.md`). Never one brand's look with another's colours.
 - Only the brand's own photos (`photos/<brand>/own/`). No stock, no generated people in client posts.

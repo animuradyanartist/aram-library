@@ -1,0 +1,107 @@
+{
+  "_comment": "Everything brand-specific lives here. Edit this file, not the scripts.",
+
+  "brand": {
+    "name": "Your Brand",
+    "domain": "example.com"
+  },
+
+  "logo": {
+    "dir": "assets/logo",
+    "height_px": 30,
+    "mark_color": "#5B9BD5",
+    "min_mark_contrast": 1.7,
+    "_comment": "Four files must exist in dir: fullcolor-light.svg, fullcolor-dark.svg, mono-light.svg, mono-dark.svg. 'light' means a light logo for use ON a dark background. mark_color is the accent colour inside your logo; when a slide background sits too close to it, the renderer falls back to mono automatically."
+  },
+
+  "type": {
+    "body_family": "DM Sans",
+    "headline_family": "DM Sans",
+    "headline_weight": 800,
+    "headline_scale": 1.0,
+    "_comment": "headline_scale trims optical size when swapping in a display face that sets larger or smaller than DM Sans at the same px value. Custom faces go in assets/fonts and get declared in font_files."
+  },
+
+  "themes": {
+    "ink": {
+      "bg": "#16202A", "fg": "#F7F9FA", "accent": "#5B9BD5",
+      "muted": "rgba(247,249,250,.62)", "rule": "rgba(247,249,250,.18)"
+    },
+    "light": {
+      "bg": "#F7F9FA", "fg": "#16202A", "accent": "#2E6DA4",
+      "muted": "rgba(22,32,42,.60)", "rule": "rgba(22,32,42,.14)"
+    },
+    "tint": {
+      "bg": "#E8EFF5", "fg": "#16202A", "accent": "#2E6DA4",
+      "muted": "rgba(22,32,42,.62)", "rule": "rgba(22,32,42,.16)"
+    },
+    "accent": {
+      "bg": "#5B9BD5", "fg": "#16202A", "accent": "#16202A",
+      "muted": "rgba(22,32,42,.72)", "rule": "rgba(22,32,42,.22)"
+    }
+  },
+
+  "deck": {
+    "min": 5,
+    "max": 12,
+    "ideal": [6, 8]
+  },
+
+  "caption_limits": {
+    "linkedin": 3000,
+    "instagram": 2200
+  },
+
+  "budgets": {
+    "kicker": 22,
+    "cover.headline": 95,
+    "cover.sub": 120,
+    "headline": 62,
+    "body": 300,
+    "value": 6,
+    "label": 115,
+    "list.item": 85,
+    "quote": 110,
+    "attribution": 42,
+    "source": 62,
+    "cta": 26,
+    "_comment": "Derived from the render template. A bust means the slide would have shrunk its own type to compensate, so fix the copy rather than raising the ceiling."
+  },
+
+  "voice_rules": [
+    {
+      "pattern": "—",
+      "message": "em dash in display copy (attribution lines only)",
+      "except_slots": ["attribution"]
+    },
+    {
+      "pattern": "\\b(best|most powerful|revolutionary|unmatched|unparalleled|cutting[- ]edge|game[- ]chang\\w+|transformative)\\b",
+      "message": "superlative or hype phrase"
+    },
+    {
+      "pattern": "\\b(delve|dive in|it's worth noting|in conclusion)\\b",
+      "message": "AI tell-tale phrasing"
+    },
+    {
+      "pattern": ",\\s*not\\s+(a|an|the|just)?\\s*\\w+",
+      "message": "possible 'not X but Y' construction, rephrase"
+    },
+    {
+      "pattern": "\\b(genuinely|honestly|straightforward)\\b",
+      "message": "banned filler word"
+    },
+    {
+      "_comment": "Add your own. Two patterns worth copying, shown with placeholder values:",
+      "pattern": "\\bYourBrand\\b(?!\\s+Inc)",
+      "message": "use the full company name",
+      "enabled": false
+    },
+    {
+      "pattern": "\\bcompetitor-term\\b",
+      "message": "that is a competitor's brand name, use the generic category term",
+      "enabled": false
+    }
+  ],
+
+  "url_exempt_slots": ["cta_sub"]
+}

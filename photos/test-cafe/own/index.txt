@@ -1,0 +1,9 @@
+TEST CAFE: TEST brand. Photos are demo stock (Unsplash), allowed only because this brand is never published.
+res001  square  chef pouring sauce over plated steak
+res002  landscape  red tomato on white ceramic plate
+res003  square  a person pouring sauce on a plate of food
+res004  square  a white plate topped with fish and vegetables
+res005  landscape  a table topped with plates of food and drinks
+res006  landscape  a plate of food
+res007  portrait  a white plate topped with a chicken and a salad
+res008  portrait  Chef carefully garnishing a gourmet dish with precision

@@ -1,0 +1,9 @@
+TEST STUDIO: TEST brand. Photos are demo stock (Unsplash), allowed only because this brand is never published.
+wed001  portrait  gray and beige gazebo near green leafed tree
+wed002  portrait  clear long-stem wine glasses on table
+wed003  landscape  A wedding ceremony with a green carpet and white flowers
+wed004  portrait  5 layer wedding cake surrounded with assorted-color flower arrangement
+wed005  portrait  table centerpiee
+wed006  portrait  white flower arrangement on glass bottle on tabletop
+wed007  square  A table with a white table cloth and a chandelier
+wed008  portrait  a table topped with a ring box and flowers

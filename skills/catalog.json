@@ -1,0 +1,41 @@
+{
+ "_comment": "Skills Aram may load when he makes a post. kit/new_post.py reads this file at run time; `use_when` is matched against the post format.",
+ "skills": [
+  {
+   "id": "canvas-design",
+   "path": "skills/vendor/canvas-design",
+   "entry": "SKILL.md",
+   "adapter": "skills/aram-posts/adapters/canvas-design.md",
+   "use_when": [
+    "picture",
+    "carousel"
+   ],
+   "role": "visual idea: the main accent, composition, the crop of the photo, where the text sits; for a carousel the cover and the visual direction of the whole deck",
+   "source": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+   "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "licence": "Apache-2.0"
+  },
+  {
+   "id": "carousel-skill",
+   "path": "skills/vendor/carousel-skill",
+   "entry": "SKILL.md",
+   "extra": [
+    "references/angles.md",
+    "references/card-types.md"
+   ],
+   "adapter": "skills/aram-posts/adapters/carousel-skill.md",
+   "use_when": [
+    "carousel"
+   ],
+   "role": "slide structure (angle, card script), preflight, assembly and export of the slides",
+   "scripts": {
+    "preflight": "scripts/preflight.py",
+    "render": "scripts/render_carousel.py",
+    "review": "scripts/build_review.py"
+   },
+   "source": "https://github.com/moihars/carousel-skill",
+   "commit": "4f2f5114aa74d3eb425cbef4db8bc5f565a37a89",
+   "licence": "MIT"
+  }
+ ]
+}

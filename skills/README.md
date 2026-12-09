@@ -21,3 +21,13 @@ Engine `kit/make.py` + `kit/shot.mjs`; per brand `brands/<brand>/brand.json`; pe
 
 ## Looks (9 Dec 2026)
 Every brand has its own look from its own deep Pinterest references (`brands/<brand>/refs/deep/`): Ket = centred serif + rings; Nish = "The working drawing"; RS Wedding = "White cloth, fine line"; AS Cleaning = «Մաքուր շերտ»; Getap = "The host drew on the photo"; Kapan Lodge = «Проектный лист». Only Ket's is built in the engine so far.
+
+## Design skills Aram loads when he makes a post (9 Dec 2026)
+Registered in `skills/catalog.json`, one master copy each in `skills/vendor/` (sources, commits, licences, our four marked changes: `skills/vendor/SOURCES.md`).
+
+| Skill | Used for | When |
+|---|---|---|
+| `canvas-design` | the visual idea: main accent, composition, crop, where the text sits | every picture post; a carousel's cover and direction |
+| `carousel-skill` | slide structure, preflight, assembly and export | carousels |
+
+How Aram applies each one: `skills/aram-posts/adapters/`. The door: `kit/new_post.py` ("New post": decide → design → render → phone-size check, at most two fixes → dry preview). Tests: `tests/test_new_post.py`. `test-cafe` and `test-studio` are test brands with demo stock photos, never published.

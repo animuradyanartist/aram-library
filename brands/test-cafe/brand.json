@@ -1,0 +1,16 @@
+{
+ "name": "TEST CAFE",
+ "flat": "#2F4A3A",
+ "ink": "#F3EBDD",
+ "tone": "24,36,28",
+ "foot": [
+  "",
+  ""
+ ],
+ "photos": "photos/test-cafe/own",
+ "skill": "skills/test-cafe/SKILL.md",
+ "test": true,
+ "lang": "hy",
+ "goal": "more table bookings for weekend evenings",
+ "look": "quiet: one real photo, a short headline low on the photo, light sans capitals; the brand colour only as the flat field and tone"
+}

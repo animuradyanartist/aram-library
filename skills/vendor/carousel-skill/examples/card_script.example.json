@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "source_url": "https://example.com/blog/remote-onboarding-week-one",
+    "source_title": "Why New Hires Disengage in Week One",
+    "persona": "people_ops_lead",
+    "angle": "counterintuitive_stat",
+    "platforms": ["instagram", "linkedin"],
+    "slug": "onboarding-week-one",
+    "cut_for_length": [
+      "30-60-90 plan template section -> moved to caption",
+      "second case study -> dropped, one proof point is enough at this length"
+    ]
+  },
+
+  "cards": [
+    {
+      "n": 1,
+      "type": "cover",
+      "theme": "ink",
+      "kicker": "ONBOARDING",
+      "headline": "Most new hires decide how they feel about the job in five days",
+      "sub": "What the first week actually signals, and how to fix the parts that go wrong."
+    },
+    {
+      "n": 2,
+      "type": "statement",
+      "theme": "light",
+      "kicker": "THE PROBLEM",
+      "headline": "Week one is mostly paperwork",
+      "body": "New hires spend their first days on forms, access requests, and tool setup. The work they were actually hired for often does not appear until week two. That gap is where early enthusiasm quietly drains away."
+    },
+    {
+      "n": 3,
+      "type": "stat",
+      "theme": "accent",
+      "kicker": "THE NUMBER",
+      "value": "42%",
+      "label": "of new hires report having no meaningful task in their first week",
+      "source": "Illustrative figure, for template demonstration"
+    },
+    {
+      "n": 4,
+      "type": "ranked",
+      "theme": "light",
+      "kicker": "WHAT HELPS",
+      "headline": "What new hires say made week one work",
+      "items": [
+        { "label": "A real task on day one", "value": 68, "highlight": true, "callout": true },
+        { "label": "A named buddy", "value": 61, "highlight": true },
+        { "label": "Manager 1:1 in week one", "value": 54, "highlight": false },
+        { "label": "Tools ready before day one", "value": 47, "highlight": false },
+        { "label": "Written 30-day plan", "value": 39, "highlight": false }
+      ],
+      "source": "Illustrative figures, for template demonstration"
+    },
+    {
+      "n": 5,
+      "type": "case",
+      "theme": "tint",
+      "kicker": "IN PRACTICE",
+      "headline": "One team moved real work to day one",
+      "body": "Instead of a week of setup, they now ship a small scoped task on the first morning. Setup happens alongside it. Completion rates in the first 30 days rose sharply.",
+      "quote": "Shipping something on day one changed how people saw themselves here.",
+      "attribution": "Ops Lead, fictional example company"
+    },
+    {
+      "n": 6,
+      "type": "list",
+      "theme": "light",
+      "kicker": "DO THIS",
+      "headline": "Five changes worth making",
+      "items": [
+        "Ship access and tools before the start date",
+        "Give a real, scoped task on day one",
+        "Name a buddy who sits outside the reporting line",
+        "Book the first manager 1:1 inside week one",
+        "Write the 30-day plan down and share it"
+      ]
+    },
+    {
+      "n": 7,
+      "type": "cta",
+      "theme": "ink",
+      "headline": "Rebuild your first week",
+      "body": "Your Brand helps teams design onboarding that starts with real work instead of forms.",
+      "cta": "See how it works",
+      "cta_sub": "example.com/onboarding"
+    }
+  ],
+
+  "captions": {
+    "linkedin": "Most new hires decide how they feel about a job in the first five days.\n\nThat is usually before they have done any of the work they were hired for. Week one goes to forms, access requests, and tool setup, while the actual role shows up somewhere in week two.\n\nThis deck covers what new hires say makes the difference, and five changes worth making before the next start date.\n\nOne thing that did fit here rather than on a slide: a written 30-day plan matters less for its content than for the fact that it exists. It gives a new hire something to point at when they are unsure whether they are on track.\n\nAll figures shown are illustrative, for template demonstration.",
+    "instagram": "Most new hires decide how they feel about the job in the first five days.\n\nUsually before they have touched the work they were hired to do.\n\nSwipe for what actually helps, and five changes worth making before your next start date.\n\nFigures are illustrative, for template demonstration.\n\n#onboarding #peopleops #employeeexperience #hr #newhire"
+  },
+
+  "alt_text": [
+    "Cover slide: most new hires decide how they feel about the job within five days.",
+    "Week one is mostly paperwork, so the work people were hired for arrives in week two.",
+    "Statistic slide: 42 percent of new hires report no meaningful task in their first week.",
+    "Bar chart ranking what new hires say made week one work, led by a real task on day one.",
+    "Case slide: one team moved real work to day one and saw 30-day completion rates rise.",
+    "List of five changes: early tool access, a day-one task, a buddy, an early 1:1, a written plan.",
+    "Closing slide inviting the reader to rebuild their onboarding first week."
+  ]
+}
