@@ -36,6 +36,10 @@ def sketch(src, dst, size, pos, ink, erase=(), minlen=70, eps=1.6):  # contour d
     cv2.imwrite(dst, np.dstack([np.full_like(a, b_), np.full_like(a, g), np.full_like(a, r), a]))
 
 def md(s):  # *x* -> <i>x</i>, | -> <br>
+    s = re.sub(r'(?<=\w)-(?=\w)', '\x01', s)
+    # digits and Latin letters come from the Latin face, which is thinner than the Armenian one: their own stroke (--ns)
+    s = re.sub(r'[0-9A-Za-z]+(?: [0-9]+)*', lambda m: f'<span class="n">{m.group(0)}</span>', s)
+    s = s.replace('\x01', '<span class="hy">-</span>')   # the display face's hyphen is tiny: widened in the headline
     s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s).replace('|', '<br>')
     # the Armenian question mark fuses with the letter under it at small sizes: set it larger, raised, with air
     return s.replace('՞', '<span class="q">՞</span>')
@@ -57,7 +61,7 @@ def theme_css(b):   # the brand's OWN look: type family, weight, width, what "*w
     if b.get('head_font') == 'display':   # one of Aram's own Armenian display fonts (fonts/*.ttf, caps designs) + its matched Latin partner
         return (f"@font-face{{font-family:'AramHead';src:url('head.ttf');unicode-range:U+0530-058F,U+002D}}"   # the hyphen too: Train One draws it as two strokes, which reads as '='
                 f".h{{font-family:'AramHead','{b.get('head_latin', 'Train One')}',sans-serif;font-stretch:100%;font-weight:400;line-height:{b.get('head_lh', 1.16)};letter-spacing:{b.get('head_track', '.02em')}}}"
-                ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0 -.1em;font-weight:400}.sub{font-weight:400;font-stretch:90%}.lab{font-weight:500;letter-spacing:.2em}")
+                ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit);font-size:var(--as,1em)}.h .n{-webkit-text-stroke:var(--ns,0px) currentColor}.h .hy{display:inline-block;transform:scaleX(1.5);margin:0 .09em}.q{font-size:1em;top:-.1em;margin:0 .08em 0 -.06em;font-weight:400}.sub{font-weight:400;font-stretch:90%}.lab{font-weight:500;letter-spacing:.2em}")
     if b.get('head_font') == 'serif-caps':   # light serif in spaced capitals (type the capitals by hand), a quiet sans second line; "*word*" = the accent colour, not a slant
         return (f".h{{font-family:'Noto Serif Armenian',serif;font-stretch:100%;font-weight:{b.get('head_weight', 300)};line-height:{b.get('head_lh', 1.3)};letter-spacing:{b.get('head_track', '.09em')}}}"
                 ".h{-webkit-text-stroke:var(--hs,0px) currentColor}.h i{font-style:normal;color:var(--acc,inherit)}.q{font-size:1em;top:0;margin:0 -.06em 0 -.02em;font-weight:400}.sub{font-weight:400;letter-spacing:.01em}.lab{font-weight:500;letter-spacing:.24em}")
@@ -95,7 +99,7 @@ def chrome(p, b, c):
     elif p.get('brand', True) is not False:
         out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{c}">{b["name"]}</div>'
     l, r = p.get('foot', b.get('foot', ['', '']))
-    if l: out += f'<div class="t lab" style="left:{p.get("foot_x", b.get("foot_x", 76))}px;top:1232px;font-size:{b.get("foot_px", 26)}px;color:{c}">{l}</div>'
+    if l: out += f'<div class="t lab" style="left:{p.get("foot_x", b.get("foot_x", 76))}px;top:1232px;font-size:{p.get("foot_px", b.get("foot_px", 26))}px;color:{p.get("foot_ink", c)}">{l}</div>'
     if r: out += f'<div class="t lab" style="right:76px;top:1232px;font-size:{b.get("foot_px", 26)}px;color:{c}">{r}</div>'
     if p.get('cta'): out += f'<div class="t c" style="top:1212px;color:{c}"><span class="pill">{p["cta"]}</span></div>'
     return out
@@ -113,16 +117,18 @@ def extras(p, c):
     for x, y, w, h in p.get('brackets', []):   # corner brackets round the thing the post talks about
         for cx, cy, dx, dy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
             out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
-    for x1, y1, x2, y2 in p.get('lines', []):   # hairline drawing: horizontal or vertical strokes
-        out += ln(min(x1, x2), min(y1, y2), max(abs(x2 - x1), p.get('stroke', 1.6)), max(abs(y2 - y1), p.get('stroke', 1.6)), c, .95)
+    for x1, y1, x2, y2, *sw in p.get('lines', []):   # hairline drawing: horizontal or vertical strokes; an optional fifth number is that line's own weight
+        sw = sw[0] if sw else p.get('stroke', 1.6)
+        out += ln(min(x1, x2) - (sw / 2 if x1 == x2 else 0), min(y1, y2) - (sw / 2 if y1 == y2 else 0), max(abs(x2 - x1), sw), max(abs(y2 - y1), sw), c, .95)
     m = p.get('measure')                      # a true dimension line: {"x":1004,"top":208,"bottom":1062,"label":"հատակ"}
     if m:
         x, t, bt = m['x'], m['top'], m['bottom']
         c = m.get('ink', c)
+        ms = m.get('size', 24)
         out += ln(x, t, 1.8, bt - t, c) + ln(x - 17, t, 36, 1.8, c) + ln(x - 17, bt, 36, 1.8, c)
         side = (lambda: f'left:{x + 30}px') if m.get('side') == 'right' else (lambda: f'right:{1080 - x + 30}px')
-        if m.get('label'): out += f'<div class="t lab" style="{side()};top:{bt - 15}px;font-size:24px;color:{c}">{m["label"]}</div>'
-        if m.get('top_label'): out += f'<div class="t lab" style="{side()};top:{t - 15}px;font-size:24px;color:{c}">{m["top_label"]}</div>'
+        if m.get('label'): out += f'<div class="t lab" style="{side()};top:{bt - ms * .62:.0f}px;font-size:{ms}px;color:{c}">{m["label"]}</div>'
+        if m.get('top_label'): out += f'<div class="t lab" style="{side()};top:{t - ms * .62:.0f}px;font-size:{ms}px;color:{c}">{m["top_label"]}</div>'
     for i, (w, under) in enumerate(p.get('rings', [])):   # up to three overlapping rings, one word in each
         cx, cy = [(540, 572), (356, 872), (724, 872)][i]
         out += (f'<div class="a" style="left:{cx - 200}px;top:{cy - 200}px;width:400px;height:400px;border-radius:50%;border:1.8px solid rgba(255,255,255,.9)"></div>'
@@ -148,10 +154,24 @@ def post(p, b):
         ins = p.get('inset')                  # {"photo":"own2","box":[110,190,860,500],"pos":"50% 62%"}
         if ins:
             x, y, w, h = ins['box']
-            out += f'<img src="{ins["photo"]}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;object-position:{ins.get("pos", "50% 50%")}">'
+            if ins.get('src'):                   # an exact part of the photo, in the photo's own pixels: [x, y, width, height]
+                X, Y, W, H = ins['src']; sc = w / W
+                out += f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;overflow:hidden"><img src="{ins["photo"]}.jpg" style="left:{-X * sc}px;top:{-Y * sc}px;width:{ins["nat"][0] * sc}px;height:{ins["nat"][1] * sc}px"></div>'
+            else: out += f'<img src="{ins["photo"]}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;object-position:{ins.get("pos", "50% 50%")}">'
             if ins.get('sketch'):                # the left part of the inset as a line drawing of the SAME photo, the rest as the photo: "drawing becomes room"
                 sx = round(w * ins['sketch'])
-                out += (f'<div class="a" style="left:{x}px;top:{y}px;width:{sx}px;height:{h}px;overflow:hidden;background:{p.get("bg", b["flat"])}"><img src="{ins["photo"]}-lines.png" style="left:0;top:0;width:{w}px;height:{h}px"></div>'
+                if ins.get('draw'):             # a drawing made by hand over the photo, in the photo's own pixels: a few clean strokes on the object's real edges. An automatic trace was rejected three times as "a filter".
+                    def path(d):
+                        P = d['p']
+                        if not d.get('c'): return 'M' + ' L'.join(f'{a} {b_}' for a, b_ in P)
+                        Q = [P[0]] + P + [P[-1]]; o = f'M{P[0][0]} {P[0][1]}'
+                        for i in range(1, len(Q) - 2):
+                            p0, p1, p2, p3 = Q[i - 1], Q[i], Q[i + 1], Q[i + 2]
+                            o += f' C{p1[0] + (p2[0] - p0[0]) / 6:.1f} {p1[1] + (p2[1] - p0[1]) / 6:.1f} {p2[0] - (p3[0] - p1[0]) / 6:.1f} {p2[1] - (p3[1] - p1[1]) / 6:.1f} {p2[0]} {p2[1]}'
+                        return o
+                    lines_ = f'<svg class="a" style="left:0;top:0" width="{sx}" height="{h}" viewBox="{X} {Y} {sx / sc} {h / sc}" fill="none" stroke="{c}" stroke-width="{ins.get("draw_w", 2.4) / sc}" stroke-linecap="round" stroke-linejoin="round">' + ''.join(f'<path d="{path(d)}"/>' for d in ins['draw']) + '</svg>'
+                else: lines_ = f'<img src="{ins["photo"]}-lines.png" style="left:0;top:0;width:{w}px;height:{h}px">'
+                out += (f'<div class="a" style="left:{x}px;top:{y}px;width:{sx}px;height:{h}px;overflow:hidden;background:{p.get("bg", b["flat"])}">{lines_}</div>'
                         + ln(x + sx, y - 22, 1.8, h + 44, c) + f'<div class="a" style="left:{x + sx - 4}px;top:{y - 26}px;width:9px;height:9px;border-radius:50%;background:{c}"></div><div class="a" style="left:{x + sx - 4}px;top:{y + h + 18}px;width:9px;height:9px;border-radius:50%;background:{c}"></div>')
             for cx, cy, dx, dy in ((x - 22, y - 22, 1, 1), (x + w + 22, y - 22, -1, 1), (x - 22, y + h + 22, 1, -1), (x + w + 22, y + h + 22, -1, -1)) if ins.get('marks', True) else ():
                 out += ln(cx if dx > 0 else cx - 46, cy, 46, c=c) + ln(cx, cy if dy > 0 else cy - 46, 1.8, 46, c=c)
@@ -181,10 +201,12 @@ def main():
             shutil.copy(own if os.path.exists(own) else glob.glob(L + f'photos/stock/*/{n}.jpg')[0], OUT + n + '.jpg')
     for p in posts:
         ins = p.get('inset') or {}
-        if ins.get('sketch'): sketch(OUT + ins['photo'] + '.jpg', OUT + ins['photo'] + '-lines.png', ins['box'][2:], ins.get('pos', '50% 50%'), p.get('ink', b['ink']), ins.get('sketch_erase', ()))
+        if ins.get('src'):
+            from PIL import Image; ins['nat'] = Image.open(OUT + ins['photo'] + '.jpg').size
+        if ins.get('sketch') and not ins.get('draw'): sketch(OUT + ins['photo'] + '.jpg', OUT + ins['photo'] + '-lines.png', ins['box'][2:], ins.get('pos', '50% 50%'), p.get('ink', b['ink']), ins.get('sketch_erase', ()))
     if b.get('head_file'): shutil.copy(L + b['head_file'], OUT + 'head.ttf')
     html = ('<!doctype html><html lang="hy"><meta charset="utf-8"><link rel="stylesheet" href="' + os.path.relpath(L + 'fonts/google/fonts.css', OUT) + '"><style>'   # the repo's own copies of the Noto / Train One / Imperial Script / Squada One files: no network needed
-     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(f'<div style="display:contents;--acc:{p.get("accent", b.get("head_accent", "inherit"))};--hs:{p.get("head_stroke", 0)}px">' + post(p, b) + '</div>' for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
+     + CSS.replace('NCOL', str(len(posts))) + theme_css(b) + f'</style><main data-hmin="{b.get("head_px", [56, 92])[0]}" data-hmax="{b.get("head_px", [56, 92])[1]}">' + ''.join(f'<div style="display:contents;--acc:{p.get("accent", b.get("head_accent", "inherit"))};--hs:{p.get("head_stroke", 0)}px;--ns:{p.get("num_stroke", 0)}px;--as:{p.get("accent_size", 1)}em">' + post(p, b) + '</div>' for p in posts) + '</main><script>document.fonts.ready.then(()=>{window.READY=true})</script></html>')
     open(OUT + 'index.html', 'w').write(html)
     json.dump([p['name'] for p in posts], open(OUT + 'names.json', 'w'))
     r = subprocess.run(['node', L + 'kit/shot.mjs', OUT], cwd=NODE_CWD, capture_output=True, text=True)

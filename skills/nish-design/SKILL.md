@@ -72,3 +72,16 @@ The owner asked two things: "why are you not using our fonts that we installed f
 - Cover moved to own2 (frontal render): headline in the plaster bay drawn by two real edges (x=572 from the ceiling edge y=188 to the TV top y=515; y=188 to the right edge).
 - Stock (owner allowed it on 9 Dec): tried int038 (tall cabinet) on slide 3 and int083 (living room) on Friday. Judges failed both: a cool grey kitchen breaks the warm walnut series; the cabinet does not reach the ceiling, so the dimension line lied; and "Handover day" + the studio name + «Երևան» on someone else's room is a false work claim. Rule: stock may illustrate a TIP (never a project, handover or "our work" post), must match the brand's colour world, must really show the thing the text says, and carries a small «Նկարը՝ օրինակի համար». Slide 3 went back to the drawn wardrobe.
 - Judges on H (feed stranger, typographer, art director only; photo editor and fact checker did not see H): art director passed the carousel 8 / 8 / 8.5 and failed Friday (6.5, placeholder). Feed stranger gave the cover 7 (headline weak, sub small), typographer gave slide 2 a 6 (orphan word). Both were fixed after that (thicker stroke, 36 px sub, two-line headline) and NOT judged again.
+
+## Version L (9 Dec 2026): carousel only, `brands/nish/kit-2026-12-07-l/`
+Shown to the owner after rounds i, j, k failed the judges. Round k scores: stranger 8/8/7, language 8.5/8.5/9, photo editor 8.5/7.5/8.5, art director 8/7/8, typographer 6/7/8; their fixes are in L, L itself was NOT re-judged (owner: stop spending credits on rounds).
+Rules learned:
+- A drawing of a render is drawn BY HAND (`inset.draw`: polylines in the photo's own pixels over `inset.src`). Automatic traces (edge filter, Canny) were failed three times as "a filter".
+- The seam between drawing and render runs THROUGH one object (the chair). With the object wholly on one side nobody understood the idea.
+- No horizontal stroke between chair legs (reads as a crossbar); only object edges.
+- Olive headlines 48–52 px; the year is the one large accent (1.42×). Latin letters and digits get their own stroke (`num_stroke`), the hyphen is widened, «՞» needs air before the next letter.
+- Cover pager sits on a flat walnut band (`panels`), not on the bedspread; pager x = 222 on all slides.
+- Wardrobe diagram: carcass 4.5 px, doors 2 px, wall + ceiling + floor lines, labels 28 px in the sand accent.
+- Slide 3 wording «Առաստաղին հասնող պահարանները» («Մինչև առաստաղ պահարանները» is ambiguous).
+- Cost: at most ONE judges round per version; fix from their notes and check by eye, do not loop.
+Own wording: «այս երկուսը», «01», «02», «Նախքան վերանորոգումը», «Այդպես անակնկալներն ավելի քիչ կլինեն։», «հասնող», «առաստաղ», «հատակ», pager lines, «Գրեք մեզ». Still open: both tips need the studio's confirmation; Friday picture needs a real photo of a finished room and the community name.

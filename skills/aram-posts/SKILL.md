@@ -8,6 +8,8 @@ description: Make a brand's weekly Instagram posts (picture, 3-slide carousel, p
 Library root: the folder that holds this `skills/` folder (the repo root; on the owner's Mac `/Users/animuradyan/project/Zarg-video/aram-library`). Everything below is relative to it. Setup on a new machine and the map of the repo: `CLAUDE.md`. Plans and research are also kept as files in `docs/plans/`; the owner's recorded rules in `docs/owner-rules/`.
 Written 8 Dec 2026 from the Ket Yoga and Nish work. The owner's words on the standard: "until you are sure as art director that the post is good, don't send it to me".
 
+**The order of work, step by step, is in `WORKFLOW.md` next to this file. Read it first and follow it; the sections below explain the pieces.**
+
 ## THE SYSTEM (9 Dec 2026). Use it every day; never start a post from zero.
 
 The owner: "create a system that works every day, not one that starts from zero for every post."
@@ -23,7 +25,7 @@ Daily routine:
 2. Add the post to the week file (copy the nearest post of the same kind and change photo + words). Templates: `photo` (label / headline / sub stacked on the calm zone; `align` centre or left, `anchor` top or bottom, optional `measure`, `rings`, `cta`, `note`) and `flat` (brand colour, optional `inset` with corner marks). `*word*` slants, `|` breaks the line.
 3. `python3 kit/make.py <brand> <week>` (from the repo root) → `brands/<brand>/kit-<week>/` with `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. It refuses to overwrite a folder that has posts (`--again` only while still working; a delivered week gets a new name, `…-b`).
 4. Automatic checks must print CHECKS OK: EDGE, SMALL (<22 px), BIG / TINY-HEAD (headline outside 56–92 px), UPPER-ԵՎ, OVERLAP.
-5. Start the five judges from `judges.md` (five subagents, one message). Fix in the week file, rebuild, judge again (rules in the working order below).
+5. Own check by eye at full size and 320 px, then ONE round of the five judges from `judges.md` (five subagents, one message). Fix in the week file, rebuild, check by eye. No second round for the same version (owner, 9 Dec 2026: "you are eating credits").
 6. Report; write new rules into the brand skill. A layout need that no template covers is added to the ENGINE as an option, so the next brand has it too.
 
 Proof (9 Dec 2026): the Nish week (version D) and the Ket week (version e2) were rebuilt from two JSON files through the engine: `brands/nish/kit-2026-12-07`, `brands/ket/kit-2026-12-07`. The UPPER-ԵՎ check caught «ԵՒ» in the delivered Ket carousel slide 3.
@@ -53,13 +55,13 @@ Nine steps, always in this order. The owner is asked only for what only she has:
 4. **Read the photo.** Where is it calm, where is the dark rectangle that will steal the eye (a TV, a window), which lines (rails, edges) will cut through type. Choose the crop and the text zone from that.
 5. **Build** (section 5). Tone only behind the text; compare with the untouched source so the photo has not gone muddy.
 6. **Own check** (section 6): EDGE list empty, every picture opened at full size AND at 320 px.
-7. **Five judges, every time, before the owner sees anything.** Five fresh subagents in one message, each sees the pictures and not my reasoning, each returns a score 1-10 per picture and defects marked BLOCKER / MINOR with an exact fix:
+7. **Five judges, ONE round per version, before the owner sees anything.** Five fresh subagents in one message, each sees the pictures and not my reasoning, each returns a score 1-10 per picture and defects marked BLOCKER / MINOR with an exact fix:
    - **Feed stranger**: only the 320 px copies; what is understood in 2 seconds, eye order, what is unreadable, would the cover make one swipe.
    - **Typographer**: hierarchy (max 3 levels), headline 60-92 px, line breaks at meaning, one slanted word, spacing, punctuation, type crossing an object.
    - **Photo editor**: posts beside the untouched sources; muddy toning, crop, text on the calm zone, does every drawn shape tell the truth about the picture.
    - **Fact and language checker**: every phrase against the plan and the brand skill; natural Armenian, spelling (CSS uppercase breaks «և»: type capitals by hand), anything implied that is not known.
    - **Art director**: the posts beside the owner's references and the rejected list; is there one idea per post; the weakest picture; the one change that raises each most.
-8. **Fix and judge again.** Every BLOCKER is fixed or the post is held. A new version = new script and folder. Judges contradict each other (the stranger asks for bigger type, the owner rejected giant type): the owner's recorded verdicts win, then facts, then the art director. Send only when no BLOCKER is left and no picture is under 8; at most three rounds, then send the best with the open defects named.
+8. **Fix, then check by eye; do not judge again.** Every BLOCKER is fixed or the post is held. A new version = a new week name. Judges contradict each other (the stranger asks for bigger type, the owner rejected giant type): the owner's recorded verdicts win, then facts, then the art director. Send only what I would sign as my real maximum; a post whose BLOCKER cannot be fixed with what the brand has is held, with what is needed named.
 9. **Report and write down.** Posts only; scores per judge; what is my own wording; what is not publishable and why. Then the brand skill gets the new rules.
 
 First run (Nish, 9 Dec 2026, version C -> D): my own check had passed C; the judges scored it 2-7 and found a false dimension line, «ԵՐԵՒԱՆ», a calque headline, unreadable 22 px lines and a claim the picture could not carry. Version D was NOT judged a second time.
@@ -116,7 +118,7 @@ Take principles, never copy a layout whole. If the owner sends references, they 
 
 ## 5. Build
 
-A Python script writes one HTML page of 1080×1350 `.p` posts; a node script renders each to JPG and flags text near the edges.
+OLD WAY, kept as history only; build with `python3 kit/make.py <brand> <week>` (THE SYSTEM above). A Python script writes one HTML page of 1080×1350 `.p` posts; a node script renders each to JPG and flags text near the edges.
 
 ```bash
 cd brands && ../illustrations/.venv-trace/bin/python <brand>_week<N>.py

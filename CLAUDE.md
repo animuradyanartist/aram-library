@@ -4,7 +4,7 @@ This repo makes Instagram posts for small brands at art-director quality. It hol
 
 ## Read in this order, before making anything
 1. `skills/README.md`: which brands exist and what each one has.
-2. `skills/aram-posts/SKILL.md`: the method. The daily routine, the nine-step working order, the five judges. Follow it exactly.
+2. `skills/aram-posts/WORKFLOW.md`: the order of work, step by step, from a new brand to a delivered post. Follow it exactly. `skills/aram-posts/SKILL.md` beside it explains the pieces (engine, looks, the five judges).
 3. `skills/<brand>/SKILL.md`: the brand's facts with sources, its own look, the owner's verdicts, open gaps.
 4. `docs/plans/<brand>-plan.md` and `<brand>-research.md`: the approved weekly plan and the research behind it. A plan that exists is followed exactly.
 5. `docs/owner-rules/`: the owner's rules as they were recorded, with dates and reasons. They outrank your own taste.
@@ -25,7 +25,7 @@ Every typeface the library uses is in `fonts/`: the Armenian display faces as `.
 ```bash
 python3 kit/make.py <brand> <week>
 ```
-`brands/<brand>/brand.json` is the brand, `brands/<brand>/weeks/<week>.json` is the only file written for a new post. Output goes to `brands/<brand>/kit-<week>/`: `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. The command must end with `CHECKS OK`. Then start the five judges from `judges.md` as five fresh subagents in one message, fix, rebuild, judge again. Nothing is shown to the owner while a BLOCKER is open or a picture scores under 8.
+`brands/<brand>/brand.json` is the brand, `brands/<brand>/weeks/<week>.json` is the only file written for a new post. Output goes to `brands/<brand>/kit-<week>/`: `posts/`, `small/` (320 px), `checks.txt`, `judges.md`. The command must end with `CHECKS OK`. Check every picture yourself first, then start the five judges from `judges.md` as five fresh subagents in one message, ONCE per version; fix, rebuild, check by eye. Nothing is shown to the owner while a BLOCKER is open.
 
 ## Rules that are never broken
 - Every brand has its own look from its own references (`brands/<brand>/refs/deep/notes.md`). Never one brand's look with another's colours.

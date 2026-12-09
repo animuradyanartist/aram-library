@@ -1,7 +1,7 @@
 # Aram skills library
 
 One base skill and one skill per brand. Owner's rule (8 Dec 2026): every brand keeps research, plan, images and references, and has its own skill so posts come out at the same quality.
-To make posts for a brand: read `aram-posts/SKILL.md`, then the brand's skill.
+To make posts for a brand: read `aram-posts/WORKFLOW.md` (the order of work), then `aram-posts/SKILL.md`, then the brand's skill.
 
 | Skill | Brand | Research | Plan | Images | References | Look | Posts made |
 |---|---|---|---|---|---|---|---|
