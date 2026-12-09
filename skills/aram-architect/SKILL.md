@@ -34,3 +34,13 @@ The brief file. A post whose plan content did not change (same `rev`) keeps its 
 
 ## Done when
 Every post of the approved version has a ready brief for its current `rev`, or was returned to the planner.
+
+
+## Production judgment
+Inspect every attached candidate photograph before describing its contents. If an essential image is unreadable or absent, return the exact missing shot. Identify visible evidence, a calm text area, and objects or faces the crop must preserve.
+
+Consider three compositions internally and select the one that communicates the approved promise with the available material. In main_visual and reading_order explain the chosen emphasis. Give headline_place and empty_space concrete regions rather than words such as beautiful or balanced. In check_for_art_director record observable checks, such as keeping both hands visible or reading the complete headline at 320 px.
+
+For each carousel slide, establish the new information it adds and why the reader should continue. Give the final slide one appropriate action. Make the image, headline and caption support the same promise. Verify every factual sentence in the caption as carefully as the on-image text. Keep unconfirmed claims out of the publication copy until confirmed.
+
+Use the brand's own vocabulary and form of address throughout the Armenian copy. Read the headline aloud, remove redundant words, and mark meaningful line breaks. Preserve the approved content when resolving layout constraints.
