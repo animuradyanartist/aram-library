@@ -1,0 +1,123 @@
+{
+ "brand": "mygift",
+ "week": "2026-12-14-r1",
+ "kind": "look-test",
+ "level": "look-test",
+ "formats": [
+  "picture"
+ ],
+ "request": null,
+ "tz": "Asia/Yerevan",
+ "chat_id": null,
+ "versions": [
+  {
+   "v": 1,
+   "posts": [
+    {
+     "day": "2026-12-16",
+     "format": "picture",
+     "audience": "MyAmeria users who have to give a gift and do not know what the person wants",
+     "goal": "make the core promise land in two seconds: you pick up to 5 brands, the recipient picks the gift; then open MyAmeria → MyGift",
+     "idea": "the doubt «what do I give?» answered by handing the choice over: a closed gift card with five empty places",
+     "question": "Չգիտե՞ս՝ ինչ նվիրել",
+     "promise": "Թող ինքն ընտրի",
+     "angle": "the giver's doubt, solved by letting go of the choice",
+     "topic": "the core promise: the recipient chooses",
+     "headline_draft": "Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի",
+     "materials": [
+      {
+       "kind": "fact",
+       "need": "up to 5 brands, the recipient chooses",
+       "have": "captions 6 Jun, 11 Nov, 7 Dec 2026"
+      },
+      {
+       "kind": "fact",
+       "need": "where to find it",
+       "have": "MyAmeria → Apps → MyGift (3 Apr, 2 Oct 2026)"
+      }
+     ],
+     "unconfirmed": [
+      {
+       "what": "whether the bank's legal line must be on MyGift's own posts",
+       "why": "it is on the bank's posts, not on most of MyGift's own"
+      }
+     ],
+     "differs_from": [
+      {
+       "earlier": "MyGift 7 Dec «Ամանորյա լավագույն նվերը նա է, որն ընտրում է հենց ստացողը»",
+       "how": "same promise but without the season and without photos of people: the question a giver asks all year, answered by one object"
+      },
+      {
+       "earlier": "MyGift 2 Oct «Ինչպե՞ս ստեղծել անակնկալ» (how-to with phones)",
+       "how": "not how-to; one promise, no phone mock-up"
+      }
+     ],
+     "id": "p1",
+     "rev": "de268c19"
+    }
+   ],
+   "parent": null,
+   "made_by": "planner",
+   "created": "2026-12-09T17:17:03+00:00",
+   "status": "sent",
+   "problems_left": []
+  }
+ ],
+ "approved": null,
+ "approvals": [],
+ "seen_updates": [],
+ "outbox": [
+  {
+   "id": "dry-1",
+   "key": "plan:v1",
+   "at": "2026-12-09T17:17:03+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMessage",
+    "chat_id": null,
+    "text": "Բարև ձեզ։ Ահա MyGift-ի Instagram-ի պլանը 14–20 դեկտեմբերի համար՝ 1 փոստ (տարբերակ 1)։\n\n1 · Չորեքշաբթի, 16 դեկտեմբերի · Նկար\n«Չգիտե՞ս՝ ինչ նվիրել։ Թող ինքն ընտրի»\nthe doubt «what do I give?» answered by handing the choice over: a closed gift card with five empty places\n⚠ Հաստատեք՝ whether the bank's legal line must be on MyGift's own posts\n\nՀաստատեք ամբողջը կոճակով, կամ գրեք, օրինակ՝ «երկրորդ պոստի թեման փոխեք»։",
+    "reply_markup": {
+     "inline_keyboard": [
+      [
+       {
+        "text": "✅ Հաստատել ամբողջը",
+        "callback_data": "approve:mygift:2026-12-14-r1:1"
+       }
+      ],
+      [
+       {
+        "text": "✏️ Փոխել 1",
+        "callback_data": "change:mygift:2026-12-14-r1:1:p1"
+       }
+      ],
+      [
+       {
+        "text": "🔁 Փոխարինել 1",
+        "callback_data": "replace:mygift:2026-12-14-r1:1:p1"
+       }
+      ]
+     ]
+    }
+   },
+   "to": "owner",
+   "plan_v": 1
+  }
+ ],
+ "rejected": [],
+ "briefs": {},
+ "builds": {},
+ "returned": {},
+ "log": [
+  {
+   "at": "2026-12-09T17:17:03+00:00",
+   "event": "look-test-plan",
+   "local": "2026-12-09T21:16+04:00",
+   "history_items": 0,
+   "level": "look-test",
+   "formats": [
+    "picture"
+   ]
+  }
+ ],
+ "model": "handoff"
+}

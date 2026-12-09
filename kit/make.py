@@ -113,7 +113,7 @@ def chrome(p, b, c):
     if p.get('brand', True) is not False and b.get('name_style') == 'vertical':
         out += f'<div class="t lab" style="left:{p.get("brand_x", 88)}px;top:{p.get("brand_top", 76)}px;font-size:22px;transform-origin:0 0;transform:rotate(90deg);color:{p.get("brand_ink", c)}">{b["name"]}</div>'
     elif p.get('brand', True) is not False and b.get('name_style') == 'toprow':   # a fine top row: studio name left, slide counter right
-        out += f'<div class="t lab" style="left:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
+        out += f'<div class="t lab" style="left:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}{";text-transform:none;letter-spacing:.02em;font-weight:800" if b.get("name_case") == "keep" else ""}">{b["name"]}</div>'
         if p.get('count'): out += f'<div class="t lab" style="right:76px;top:{p.get("brand_y", 72)}px;font-size:{b.get("top_px", 22)}px;color:{p.get("brand_ink", c)}">{p["count"]}</div>'
     elif p.get('brand', True) is not False:
         out += f'<div class="t c" style="top:{p.get("brand_y", 74)}px;font-family:\'Noto Serif Armenian\',serif;font-weight:500;font-size:27px;letter-spacing:.22em;color:{p.get("brand_ink", c)}">{b["name"]}</div>'
@@ -193,6 +193,19 @@ def extras(p, c):
             yy = y + 30 + i * ch
             out += (f'<div class="t lab" style="left:{sx + 40}px;top:{yy + 6:.0f}px;font-size:22px;color:{ink};opacity:.7">{lab}</div>'
                     f'<div class="t" style="left:{sx + 40}px;top:{yy + 40:.0f}px;font-size:{tk.get("cell_px", 56)}px;{code};color:{hot if i == len(cells) - 1 else ink}">{val}</div>')
+    gc = p.get('giftcard')                    # a flat gift card (MyGift): {"x":140,"y":560,"w":800,"h":500,"bg":"#FFFFFF","ribbon":"#6DCF39","tiles":5,"tile":"#E9F7E1","tilt":-6,"open":0}
+    if gc:                                    # rounded card, a ribbon band, a bow of two flat loops, up to 5 blank tiles = the brands still to be chosen (never real logos)
+        x, y, w, h = gc['x'], gc['y'], gc['w'], gc['h']; r = gc.get('r', 40); rb = gc.get('ribbon', c); bx = x + round(w * gc.get('band', .28)); bw = gc.get('band_w', 54)
+        n = gc.get('tiles', 0); ts = gc.get('tile_px', 92); gap = gc.get('tile_gap', 22); tx0 = x + w - 48 - n * ts - (n - 1) * gap; ty = y + h - 48 - ts
+        tiles = ''.join(f'<rect x="{tx0 + i * (ts + gap)}" y="{ty}" width="{ts}" height="{ts}" rx="18" fill="{gc.get("tile", "#EEEEEE")}"/>' for i in range(n))
+        k = gc.get('bow', 1.0)
+        bow = (f'<path d="M{bx + bw / 2} {y + 6} C {bx - 150 * k} {y - 170 * k}, {bx - 210 * k} {y + 40 * k}, {bx + bw / 2} {y + 6} Z" fill="{rb}"/>'
+               f'<path d="M{bx + bw / 2} {y + 6} C {bx + bw + 150 * k} {y - 170 * k}, {bx + bw + 210 * k} {y + 40 * k}, {bx + bw / 2} {y + 6} Z" fill="{rb}"/>'
+               f'<rect x="{bx - 10}" y="{y - 26}" width="{bw + 20}" height="52" rx="14" fill="{rb}"/>')
+        out += (f'<svg class="a" style="left:0;top:0;transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2}px {y + h / 2}px" width="1080" height="1350" viewBox="0 0 1080 1350">'
+                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{gc.get("bg", "#FFFFFF")}"/>'
+                f'<rect x="{bx}" y="{y}" width="{bw}" height="{h}" fill="{rb}"/>{tiles}{bow}</svg>')
+        if gc.get('label'): out += f'<div class="t lab" style="left:{x + 48}px;top:{y + 44}px;font-size:{gc.get("label_px", 26)}px;color:{gc.get("label_ink", rb)};transform:rotate({gc.get("tilt", 0)}deg);transform-origin:{x + w / 2 - x - 48}px {y + h / 2 - y - 44}px">{gc["label"]}</div>'
     if p.get('note'): out += f'<div class="t lab c" style="top:{p.get("note_y", 1150)}px;color:{c}">{p["note"]}</div>'
     return out
 

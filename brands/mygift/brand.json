@@ -1,11 +1,21 @@
 {
  "name": "MyGift",
  "flat": "#6DCF39",
- "ink": "#FFFFFF",
+ "ink": "#173F0E",
  "tone": "30,70,20",
- "foot": ["", ""],
- "photos": "photos/mygift/own",
+ "foot": [
+  "",
+  ""
+ ],
+ "photos": "photos/stock/mygift",
  "refs": "brands/mygift/refs/deep",
  "skill": "skills/mygift/SKILL.md",
- "note": "flat green measured from the logo in a profile screenshot (9 Dec 2026), approximate; the exact value comes from the client's logo file. The bank's legal line and any footer need the client's confirmation."
+ "note": "flat green measured from the logo in a profile screenshot (9 Dec 2026), approximate; the exact value comes from the client's logo file. The bank's legal line and any footer need the client's confirmation.",
+ "head_font": "sans",
+ "head_weight": 800,
+ "head_stretch": 100,
+ "head_strong": 800,
+ "name_style": "toprow",
+ "top_px": 34,
+ "name_case": "keep"
 }
