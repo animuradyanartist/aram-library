@@ -1,0 +1,28 @@
+{
+  "name": "AREVAHAM HOTEL",
+  "lang": "en",
+  "flat": "#051431",
+  "ink": "#F8F4E9",
+  "tone": "5,20,49",
+  "foot": [
+    "STEPANAVAN · LORI",
+    ""
+  ],
+  "photos": "photos/arevaham/own",
+  "refs": "brands/arevaham/refs/deep",
+  "skill": "skills/arevaham-hotel/SKILL.md",
+  "look": "Lori wayfinding — provisional test, not approved",
+  "head_font": "serif-caps",
+  "head_weight": 500,
+  "head_lh": 1.13,
+  "head_track": "-.025em",
+  "align": "left",
+  "name_style": "toprow",
+  "top_px": 27,
+  "head_px": [
+    56,
+    92
+  ],
+  "foot_px": 26,
+  "head_accent": "#E0B614"
+}

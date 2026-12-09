@@ -1,0 +1,56 @@
+{
+  "week": "Unapproved look test only",
+  "posts": [
+    {
+      "name": "arevaham-look-test",
+      "t": "flat",
+      "head": "Your morning|in Lori?",
+      "type_blocks": [
+        {
+          "role": "head",
+          "text": "Your morning|in Lori?",
+          "box": [
+            76,
+            200,
+            928
+          ],
+          "size": 92,
+          "ink": "#F8F4E9"
+        },
+        {
+          "role": "sub",
+          "text": "Forest walk",
+          "box": [
+            76,
+            550,
+            428
+          ],
+          "size": 40,
+          "ink": "#F8F4E9",
+          "align": "center"
+        },
+        {
+          "role": "sub",
+          "text": "Slow breakfast",
+          "box": [
+            576,
+            550,
+            428
+          ],
+          "size": 40,
+          "ink": "#F8F4E9",
+          "align": "center"
+        }
+      ],
+      "brand_ink": "#E0B614",
+      "foot_ink": "#F8F4E9",
+      "drape": {
+        "d": "M290 865 L290 909 C290 983 540 957 540 1070 L540 1170 M790 865 L790 909 C790 983 540 957 540 1070 M290 660 L208 775 L250 775 L192 845 L388 845 L330 775 L372 775 Z M290 845 L290 865 M710 725 L860 725 L860 790 Q860 850 785 850 Q710 850 710 790 Z M860 740 L882 740 Q918 740 918 770 Q918 803 860 803 M750 705 Q722 680 750 657 M790 705 Q762 680 790 657 M830 705 Q802 680 830 657 M695 865 L875 865",
+        "ink": "#E0B614",
+        "w": 8
+      },
+      "plan": "Simple engagement question; no fact or offer asserted. Provisional brand-look test, not an approved weekly plan.",
+      "own": "All on-image wording, route line and pictograms (conceptual, not a real map)."
+    }
+  ]
+}
