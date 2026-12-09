@@ -1,0 +1,63 @@
+{
+ "status": "ready",
+ "format": "simple",
+ "needs_picture": false,
+ "first_glance": "their own line: New Year deserves exceptional memories",
+ "action": "think of a New Year trip; remember GO TRAVEL",
+ "photo": null,
+ "type_solution": "the logo's orange-red field, their own sentence in Bahamas, four lines broken at meaning, the last two in navy",
+ "on_picture": {
+  "headline": "Նոր տարին|արժանի է|*բացառիկ*|*հիշողությունների*",
+  "label": "ԱՄԱՆՈՐ 2027"
+ },
+ "caption": "Նոր տարին արժանի է բացառիկ հիշողությունների ✨\n\nՄեր ամանորյա փաթեթները պատրաստ են։ Սպասում ենք ձեզ Փարպեցի 15-ում։\n\n📲 099 56 66 14",
+ "main_visual": "the sentence",
+ "headline_place": "left, upper half",
+ "empty_space": "the lower half",
+ "reading_order": [
+  "the sentence",
+  "address and phone"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "the sentence word for word as in their caption"
+ ],
+ "own_wording": [
+  "ԱՄԱՆՈՐ 2027 label (from their «ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ»)"
+ ],
+ "brand": "gotravel",
+ "week": "2026-12-21",
+ "plan_version": 1,
+ "post_id": "p3",
+ "post_rev": "3fb9843a",
+ "post": {
+  "day": "2026-12-25",
+  "format": "simple",
+  "audience": "followers before New Year",
+  "goal": "a warm line in their own words between two offer weeks",
+  "idea": "Իրենց իսկ տողը՝ «Նոր տարին արժանի է բացառիկ հիշողությունների»։",
+  "question": "Ինչո՞ւ Ամանորը նշել ճամփորդության մեջ",
+  "promise": "Նոր տարին արժանի է բացառիկ հիշողությունների",
+  "angle": "their own line",
+  "topic": "the meaning of a New Year trip",
+  "headline_draft": "Նոր տարին արժանի է բացառիկ հիշողությունների",
+  "materials": [
+   {
+    "kind": "text",
+    "need": "one sentence on the orange field",
+    "have": null
+   }
+  ],
+  "unconfirmed": [],
+  "differs_from": [
+   {
+    "earlier": "flow week 2026-12-14 p3 «Տասնյոթ տարի Հայաստանում»",
+    "how": "an emotional line about the trip, not trust in the agency"
+   }
+  ],
+  "id": "p3",
+  "rev": "3fb9843a"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T15:46:26+00:00"
+}

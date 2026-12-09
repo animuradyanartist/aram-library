@@ -1,0 +1,58 @@
+{
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "tra003",
+   "pos": "50% 50%",
+   "brand": false,
+   "tone": {
+    "top": 0.75,
+    "th": 42,
+    "bot": 0.55,
+    "bh": 40,
+    "mid": 0.04
+   },
+   "align": "left",
+   "y": 110,
+   "size": 88,
+   "label": "30.12.2026 – 03.01.2027",
+   "head": "Ամանորը՝|*Կիպրոսում*",
+   "ticket": {
+    "y": 900,
+    "h": 270,
+    "head": "GO TRAVEL",
+    "from": [
+     "EVN",
+     "ԵՐԵՎԱՆ"
+    ],
+    "to": [
+     "LCA",
+     "ԼԱՌՆԱԿԱ"
+    ],
+    "cells": [
+     [
+      "ԳԻՇԵՐ",
+      "4"
+     ],
+     [
+      "ՀՅՈՒՐԱՆՈՑ",
+      "5 ★"
+     ]
+    ]
+   }
+  }
+ ],
+ "caption": "✨ ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ 🇨🇾\n\nՆոր տարին արժանի է բացառիկ հիշողությունների…\n\n📍 Լիմասոլ\n📅 30.12.2026 – 03.01.2027\n🏨 Amathus Beach Hotel 5★, 4 գիշեր\n🥂 Ամանորյա GALA DINNER, կենդանի երաժշտություն\n\nԱվիատոմսեր՝ Երևան–Լառնակա–Երևան, նախաճաշ, ապահովագրություն, վիզայի աջակցություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+ "own_wording": [
+  "the layout of the facts on the card"
+ ],
+ "decisions": {
+  "alternatives": [
+   "headline over the centre of the photo (rejected: covers the landmark)",
+   "facts as a plain text list (rejected: a flyer, like their current posts)",
+   "the boarding pass laid on the calm part (chosen)"
+  ],
+  "reason": "the boarding pass carries exactly the facts a traveller checks; it is GoTravel's own device"
+ }
+}

@@ -64,6 +64,103 @@
     "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
    },
    "to": "brand"
+  },
+  {
+   "id": "dry-3",
+   "key": "post:p1:e7e74b87",
+   "at": "2026-12-09T15:46:50+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendPhoto",
+    "chat_id": null,
+    "photo": "brands/gotravel/flow/2026-12-21/package/p1-e7e74b87/p1.png",
+    "caption": "✨ ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ 🇨🇾\n\nՆոր տարին արժանի է բացառիկ հիշողությունների…\n\n📍 Լիմասոլ\n📅 30.12.2026 – 03.01.2027\n🏨 Amathus Beach Hotel 5★, 4 գիշեր\n🥂 Ամանորյա GALA DINNER, կենդանի երաժշտություն\n\nԱվիատոմսեր՝ Երևան–Լառնակա–Երևան, նախաճաշ, ապահովագրություն, վիզայի աջակցություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-21:p1:e7e74b87"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p1"
+  },
+  {
+   "id": "dry-4",
+   "key": "post:p2:8ad29627",
+   "at": "2026-12-09T15:46:53+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMediaGroup",
+    "chat_id": null,
+    "media": [
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-1.png",
+      "caption": "Ինչպե՞ս ամրագրել ճամփորդությունը GO TRAVEL-ի հետ ✈️\n\n1️⃣ Զանգեք՝ 099 56 66 14\n2️⃣ Եկեք՝ Փարպեցի 15\n3️⃣ Էլ ավելի մատչելի առաջարկներ կգտնեք մեր Telegram-ում՝ https://t.me/+5POEncr7tOYyMjM6"
+     },
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-2.png"
+     },
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-3.png"
+     }
+    ],
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-21:p2:8ad29627"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p2"
+  },
+  {
+   "id": "dry-5",
+   "key": "post:p3:3fb9843a",
+   "at": "2026-12-09T15:46:55+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendPhoto",
+    "chat_id": null,
+    "photo": "brands/gotravel/flow/2026-12-21/package/p3-3fb9843a/p3.png",
+    "caption": "Նոր տարին արժանի է բացառիկ հիշողությունների ✨\n\nՄեր ամանորյա փաթեթները պատրաստ են։ Սպասում ենք ձեզ Փարպեցի 15-ում։\n\n📲 099 56 66 14",
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-21:p3:3fb9843a"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p3"
   }
  ]
 }

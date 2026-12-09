@@ -1,0 +1,95 @@
+{
+ "status": "ready",
+ "format": "carousel",
+ "needs_picture": true,
+ "first_glance": "an airplane window: how to book",
+ "action": "call, come to Parpetsi 15 or open the Telegram channel",
+ "photo": {
+  "id": "tra004",
+  "shows": "an airplane window from inside, clouds and blue sky outside, dark cabin wall around",
+  "calm_zone": "the dark cabin wall at the top left",
+  "crop": "the window whole in the centre"
+ },
+ "slides": [
+  {
+   "role": "cover: the question",
+   "headline": "Ինչպե՞ս|*ամրագրել*",
+   "sub": "Երեք ճանապարհ →",
+   "photo": "tra004"
+  },
+  {
+   "role": "ways 1 and 2",
+   "headline": "Զանգեք|*կամ եկեք*",
+   "sub": "099 56 66 14 · Փարպեցի 15, Երևան",
+   "photo": null
+  },
+  {
+   "role": "way 3 (their caption: «Էլ ավելի մատչելի առաջարկներ կգտնեք մեր տելեգրամում»)",
+   "headline": "Telegram-ում՝|*ավելի մատչելի*",
+   "sub": "Էլ ավելի մատչելի առաջարկներ՝ GO TRAVEL ալիքում",
+   "photo": null
+  }
+ ],
+ "caption": "Ինչպե՞ս ամրագրել ճամփորդությունը GO TRAVEL-ի հետ ✈️\n\n1️⃣ Զանգեք՝ 099 56 66 14\n2️⃣ Եկեք՝ Փարպեցի 15\n3️⃣ Էլ ավելի մատչելի առաջարկներ կգտնեք մեր Telegram-ում՝ https://t.me/+5POEncr7tOYyMjM6",
+ "main_visual": "the airplane window on the cover",
+ "headline_place": "cover: top left on the dark cabin wall",
+ "empty_space": "the window",
+ "reading_order": [
+  "Ինչպե՞ս ամրագրել",
+  "the window",
+  "slide 2: phone and address",
+  "slide 3: Telegram"
+ ],
+ "missing_shot": null,
+ "check_for_art_director": [
+  "«՞» present in the Bahamas headline",
+  "phone and address exactly as in the bio",
+  "no place claimed for the window photo"
+ ],
+ "own_wording": [
+  "Ինչպե՞ս ամրագրել",
+  "Երեք ճանապարհ",
+  "Զանգեք կամ եկեք",
+  "Telegram-ում՝ ավելի մատչելի (shortened from their caption)"
+ ],
+ "brand": "gotravel",
+ "week": "2026-12-21",
+ "plan_version": 1,
+ "post_id": "p2",
+ "post_rev": "8ad29627",
+ "post": {
+  "day": "2026-12-23",
+  "format": "carousel",
+  "audience": "followers who like an offer but do not know how to book",
+  "goal": "remove the step between liking an offer and calling",
+  "idea": "Երեք ճանապարհ ամրագրելու՝ զանգ 099 56 66 14, այց Փարպեցի 15, ավելի մատչելի առաջարկներ Telegram-ի ալիքում։",
+  "question": "Ինչպե՞ս ամրագրել ճամփորդությունը",
+  "promise": "Զանգ, այց գրասենյակ կամ Telegram-ի ալիք",
+  "angle": "how-to",
+  "topic": "how to book",
+  "headline_draft": "Ինչպե՞ս ամրագրել",
+  "materials": [
+   {
+    "kind": "photo",
+    "need": "a travel picture with no place claimed",
+    "have": "tra004"
+   },
+   {
+    "kind": "fact",
+    "need": "phone, address, Telegram channel",
+    "have": "captions"
+   }
+  ],
+  "unconfirmed": [],
+  "differs_from": [
+   {
+    "earlier": "every offer post (Budapest, St Petersburg, Cyprus)",
+    "how": "no destination and no price; answers the step after interest"
+   }
+  ],
+  "id": "p2",
+  "rev": "8ad29627"
+ },
+ "problems_left": [],
+ "made": "2026-12-09T15:46:26+00:00"
+}

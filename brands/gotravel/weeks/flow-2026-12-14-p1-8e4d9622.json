@@ -1,0 +1,47 @@
+{
+ "week": "gotravel flow 2026-12-14 p1 (plan v1, brief 8e4d9622)",
+ "posts": [
+  {
+   "name": "p1",
+   "t": "photo",
+   "photo": "tra001",
+   "pos": "50% 40%",
+   "brand": false,
+   "tone": {
+    "top": 0.78,
+    "th": 42,
+    "bot": 0.55,
+    "bh": 40,
+    "mid": 0.04
+   },
+   "align": "left",
+   "y": 110,
+   "size": 88,
+   "label": "GO GO GO",
+   "head": "Բուդապեշտ|*5 օր*",
+   "ticket": {
+    "y": 900,
+    "h": 270,
+    "head": "GO TRAVEL",
+    "from": [
+     "EVN",
+     "ԵՐԵՎԱՆ"
+    ],
+    "to": [
+     "BUD",
+     "ԲՈՒԴԱՊԵՇՏ"
+    ],
+    "cells": [
+     [
+      "ՕՐ",
+      "5"
+     ],
+     [
+      "ԳԻՆԸ",
+      "410 €"
+     ]
+    ]
+   }
+  }
+ ]
+}

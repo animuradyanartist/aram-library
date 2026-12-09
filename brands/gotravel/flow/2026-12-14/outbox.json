@@ -64,6 +64,103 @@
     "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
    },
    "to": "brand"
+  },
+  {
+   "id": "dry-3",
+   "key": "post:p1:8e4d9622",
+   "at": "2026-12-09T15:46:42+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendPhoto",
+    "chat_id": null,
+    "photo": "brands/gotravel/flow/2026-12-14/package/p1-8e4d9622/p1.png",
+    "caption": "GO GO GOOOOO BUDAPEST 🇭🇺\n\nԲուդապեշտ՝ 5 օր, 410€-ին համարժեք դրամով։\n\nՓաթեթը ներառում է՝ ավիատոմս, հյուրանոց, նախաճաշ, վիզայի աջակցություն, ապահովագրություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-14:p1:8e4d9622"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p1"
+  },
+  {
+   "id": "dry-4",
+   "key": "post:p2:ec09e5f7",
+   "at": "2026-12-09T15:46:45+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMediaGroup",
+    "chat_id": null,
+    "media": [
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-14/package/p2-ec09e5f7/p2-1.png",
+      "caption": "GO GO GOOOOO SANKT PETERSBURG 🇷🇺\n\nԱմանորին գնում ենք Սանկտ Պետերբուրգ խմբային տուրի՝ 6 օրը 430 000 դրամով։\n\nՓաթեթը ներառում է՝ ավիատոմս, հյուրանոց, նախաճաշ, դիմավորում, էքսկուրսիոն ծրագիր։\n\n📲 099 56 66 14\n📍 Փարպեցի 15"
+     },
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-14/package/p2-ec09e5f7/p2-2.png"
+     },
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-14/package/p2-ec09e5f7/p2-3.png"
+     }
+    ],
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-14:p2:ec09e5f7"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p2"
+  },
+  {
+   "id": "dry-5",
+   "key": "post:p3:5664b8d9",
+   "at": "2026-12-09T15:46:47+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendPhoto",
+    "chat_id": null,
+    "photo": "brands/gotravel/flow/2026-12-14/package/p3-5664b8d9/p3.png",
+    "caption": "GO TRAVEL՝ 17 տարի Հայաստանում ✈️\nՎստահություն, պրոֆեսիոնալ թիմ, հաճելի միջավայր, մրցունակ գներ։\n\n📍 Փարպեցի 15 · 📲 099 56 66 14",
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-14:p3:5664b8d9"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p3"
   }
  ]
 }

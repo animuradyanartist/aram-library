@@ -1,0 +1,52 @@
+{
+ "week": "gotravel flow 2026-12-21 p2 (plan v1, brief 8ad29627)",
+ "posts": [
+  {
+   "name": "p2-1",
+   "t": "photo",
+   "photo": "tra004",
+   "pos": "50% 50%",
+   "brand": false,
+   "tone": {
+    "top": 0.7,
+    "th": 40,
+    "bot": 0.5,
+    "bh": 35,
+    "mid": 0.04
+   },
+   "align": "left",
+   "y": 110,
+   "size": 92,
+   "label": "GO GO GO",
+   "head": "Ինչպե՞ս|*ամրագրել*",
+   "sub": "Երեք ճանապարհ →",
+   "sub_size": 40
+  },
+  {
+   "name": "p2-2",
+   "t": "flat",
+   "brand": false,
+   "align": "left",
+   "y": 420,
+   "size": 88,
+   "accent": "#1D2433",
+   "label": "ՃԱՆԱՊԱՐՀ 1 ԵՎ 2",
+   "head": "Զանգեք|*կամ եկեք*",
+   "sub": "099 56 66 14|Փարպեցի 15, Երևան",
+   "sub_size": 50
+  },
+  {
+   "name": "p2-3",
+   "t": "flat",
+   "brand": false,
+   "align": "left",
+   "y": 420,
+   "size": 88,
+   "accent": "#1D2433",
+   "label": "ՃԱՆԱՊԱՐՀ 3",
+   "head": "Telegram-ում՝|*ավելի մատչելի*",
+   "sub": "Էլ ավելի մատչելի առաջարկներ՝|GO TRAVEL ալիքում",
+   "sub_size": 44
+  }
+ ]
+}

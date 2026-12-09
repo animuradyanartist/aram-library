@@ -1,0 +1,27 @@
+{
+ "posts": [
+  {
+   "name": "p3",
+   "t": "flat",
+   "brand": false,
+   "align": "left",
+   "y": 360,
+   "size": 90,
+   "accent": "#1D2433",
+   "label": "ԱՄԱՆՈՐ 2027",
+   "head": "Նոր տարին|արժանի է|*բացառիկ*|*հիշողությունների*"
+  }
+ ],
+ "caption": "Նոր տարին արժանի է բացառիկ հիշողությունների ✨\n\nՄեր ամանորյա փաթեթները պատրաստ են։ Սպասում ենք ձեզ Փարպեցի 15-ում։\n\n📲 099 56 66 14",
+ "own_wording": [
+  "ԱՄԱՆՈՐ 2027 label (from their «ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ»)"
+ ],
+ "decisions": {
+  "alternatives": [
+   "centred type (rejected: other brands centre)",
+   "type with a photo inset (rejected: simple post has no image)",
+   "left-aligned Bahamas on the logo orange (chosen)"
+  ],
+  "reason": "the boarding pass carries exactly the facts a traveller checks; it is GoTravel's own device"
+ }
+}

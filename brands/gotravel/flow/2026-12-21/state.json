@@ -188,11 +188,232 @@
     "text": "Շնորհակալություն, պլանը (տարբերակ 1) հաստատված է։ Փոստերը կուղարկենք հաստատման՝ պատրաստ լինելուն պես։"
    },
    "to": "brand"
+  },
+  {
+   "id": "dry-3",
+   "key": "post:p1:e7e74b87",
+   "at": "2026-12-09T15:46:50+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendPhoto",
+    "chat_id": null,
+    "photo": "brands/gotravel/flow/2026-12-21/package/p1-e7e74b87/p1.png",
+    "caption": "✨ ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ 🇨🇾\n\nՆոր տարին արժանի է բացառիկ հիշողությունների…\n\n📍 Լիմասոլ\n📅 30.12.2026 – 03.01.2027\n🏨 Amathus Beach Hotel 5★, 4 գիշեր\n🥂 Ամանորյա GALA DINNER, կենդանի երաժշտություն\n\nԱվիատոմսեր՝ Երևան–Լառնակա–Երևան, նախաճաշ, ապահովագրություն, վիզայի աջակցություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-21:p1:e7e74b87"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p1"
+  },
+  {
+   "id": "dry-4",
+   "key": "post:p2:8ad29627",
+   "at": "2026-12-09T15:46:53+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendMediaGroup",
+    "chat_id": null,
+    "media": [
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-1.png",
+      "caption": "Ինչպե՞ս ամրագրել ճամփորդությունը GO TRAVEL-ի հետ ✈️\n\n1️⃣ Զանգեք՝ 099 56 66 14\n2️⃣ Եկեք՝ Փարպեցի 15\n3️⃣ Էլ ավելի մատչելի առաջարկներ կգտնեք մեր Telegram-ում՝ https://t.me/+5POEncr7tOYyMjM6"
+     },
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-2.png"
+     },
+     {
+      "type": "photo",
+      "media": "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-3.png"
+     }
+    ],
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-21:p2:8ad29627"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p2"
+  },
+  {
+   "id": "dry-5",
+   "key": "post:p3:3fb9843a",
+   "at": "2026-12-09T15:46:55+00:00",
+   "sent": false,
+   "request": {
+    "method": "sendPhoto",
+    "chat_id": null,
+    "photo": "brands/gotravel/flow/2026-12-21/package/p3-3fb9843a/p3.png",
+    "caption": "Նոր տարին արժանի է բացառիկ հիշողությունների ✨\n\nՄեր ամանորյա փաթեթները պատրաստ են։ Սպասում ենք ձեզ Փարպեցի 15-ում։\n\n📲 099 56 66 14",
+    "then": {
+     "method": "sendMessage",
+     "text": "Հրապարակե՞լ այս փոստը։",
+     "reply_markup": {
+      "inline_keyboard": [
+       [
+        {
+         "text": "✅ Հրապարակել",
+         "callback_data": "publish:gotravel:2026-12-21:p3:3fb9843a"
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "to": "brand",
+   "post": "p3"
   }
  ],
  "rejected": [],
- "briefs": {},
- "builds": {},
+ "briefs": {
+  "p1": {
+   "rev": "e7e74b87",
+   "plan_v": 1,
+   "file": "briefs/p1-plan-v1-e7e74b87.json",
+   "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/02-briefs.json",
+   "status": "ready",
+   "problems_left": []
+  },
+  "p2": {
+   "rev": "8ad29627",
+   "plan_v": 1,
+   "file": "briefs/p2-plan-v1-8ad29627.json",
+   "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/02-briefs.json",
+   "status": "ready",
+   "problems_left": []
+  },
+  "p3": {
+   "rev": "3fb9843a",
+   "plan_v": 1,
+   "file": "briefs/p3-plan-v1-3fb9843a.json",
+   "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/02-briefs.json",
+   "status": "ready",
+   "problems_left": []
+  }
+ },
+ "builds": {
+  "p1": {
+   "rev": "e7e74b87",
+   "plan_v": 1,
+   "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/03-build-p1.json",
+   "brief": "briefs/p1-plan-v1-e7e74b87.json",
+   "week_file": "brands/gotravel/weeks/flow-2026-12-21-p1-e7e74b87.json",
+   "editable_source": "brands/gotravel/kit-flow-2026-12-21-p1-e7e74b87/index.html",
+   "files": [
+    "brands/gotravel/flow/2026-12-21/package/p1-e7e74b87/p1.png"
+   ],
+   "caption": "✨ ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ 🇨🇾\n\nՆոր տարին արժանի է բացառիկ հիշողությունների…\n\n📍 Լիմասոլ\n📅 30.12.2026 – 03.01.2027\n🏨 Amathus Beach Hotel 5★, 4 գիշեր\n🥂 Ամանորյա GALA DINNER, կենդանի երաժշտություն\n\nԱվիատոմսեր՝ Երևան–Լառնակա–Երևան, նախաճաշ, ապահովագրություն, վիզայի աջակցություն։\n\n📲 099 56 66 14\n📍 Փարպեցի 15",
+   "fixes": 0,
+   "steps": [
+    {
+     "attempt": 1,
+     "week_file": "brands/gotravel/weeks/flow-2026-12-21-p1-e7e74b87.json",
+     "checks_ran": [
+      "facts guard (numbers, prices, «ԵՒ»)",
+      "own-photo check",
+      "kit/make.py automatic checks: CHECKS OK: 13 text boxes, 1 pictures",
+      "look at full size and 320 px (fake): ok"
+     ],
+     "defects": []
+    }
+   ],
+   "own_wording": [
+    "the layout of the facts on the card"
+   ],
+   "status": "ready for publish approval",
+   "defects_left": []
+  },
+  "p2": {
+   "rev": "8ad29627",
+   "plan_v": 1,
+   "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/03-build-p2.json",
+   "brief": "briefs/p2-plan-v1-8ad29627.json",
+   "week_file": "brands/gotravel/weeks/flow-2026-12-21-p2-8ad29627.json",
+   "editable_source": "brands/gotravel/kit-flow-2026-12-21-p2-8ad29627/index.html",
+   "files": [
+    "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-1.png",
+    "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-2.png",
+    "brands/gotravel/flow/2026-12-21/package/p2-8ad29627/p2-3.png"
+   ],
+   "caption": "Ինչպե՞ս ամրագրել ճամփորդությունը GO TRAVEL-ի հետ ✈️\n\n1️⃣ Զանգեք՝ 099 56 66 14\n2️⃣ Եկեք՝ Փարպեցի 15\n3️⃣ Էլ ավելի մատչելի առաջարկներ կգտնեք մեր Telegram-ում՝ https://t.me/+5POEncr7tOYyMjM6",
+   "fixes": 0,
+   "steps": [
+    {
+     "attempt": 1,
+     "week_file": "brands/gotravel/weeks/flow-2026-12-21-p2-8ad29627.json",
+     "checks_ran": [
+      "facts guard (numbers, prices, «ԵՒ»)",
+      "own-photo check",
+      "kit/make.py automatic checks: CHECKS OK: 15 text boxes, 3 pictures",
+      "look at full size and 320 px (fake): ok"
+     ],
+     "defects": []
+    }
+   ],
+   "own_wording": [
+    "Ինչպե՞ս ամրագրել",
+    "Երեք ճանապարհ",
+    "Զանգեք կամ եկեք",
+    "Telegram-ում՝ ավելի մատչելի (shortened from their caption)"
+   ],
+   "status": "ready for publish approval",
+   "defects_left": []
+  },
+  "p3": {
+   "rev": "3fb9843a",
+   "plan_v": 1,
+   "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/03-build-p3.json",
+   "brief": "briefs/p3-plan-v1-3fb9843a.json",
+   "week_file": "brands/gotravel/weeks/flow-2026-12-21-p3-3fb9843a.json",
+   "editable_source": "brands/gotravel/kit-flow-2026-12-21-p3-3fb9843a/index.html",
+   "files": [
+    "brands/gotravel/flow/2026-12-21/package/p3-3fb9843a/p3.png"
+   ],
+   "caption": "Նոր տարին արժանի է բացառիկ հիշողությունների ✨\n\nՄեր ամանորյա փաթեթները պատրաստ են։ Սպասում ենք ձեզ Փարպեցի 15-ում։\n\n📲 099 56 66 14",
+   "fixes": 0,
+   "steps": [
+    {
+     "attempt": 1,
+     "week_file": "brands/gotravel/weeks/flow-2026-12-21-p3-3fb9843a.json",
+     "checks_ran": [
+      "facts guard (numbers, prices, «ԵՒ»)",
+      "own-photo check",
+      "kit/make.py automatic checks: CHECKS OK: 4 text boxes, 1 pictures",
+      "look at full size and 320 px (fake): ok"
+     ],
+     "defects": []
+    }
+   ],
+   "own_wording": [
+    "ԱՄԱՆՈՐ 2027 label (from their «ԱՄԱՆՈՐ 2027՝ ԿԻՊՐՈՍՈՒՄ»)"
+   ],
+   "status": "ready for publish approval",
+   "defects_left": []
+  }
+ },
  "returned": {},
  "log": [
   {
@@ -211,6 +432,54 @@
    "post": null,
    "words": "",
    "result": "v1 approved"
+  },
+  {
+   "at": "2026-12-09T15:46:26+00:00",
+   "event": "brief",
+   "post": "p1",
+   "plan_v": 1,
+   "rev": "e7e74b87",
+   "file": "briefs/p1-plan-v1-e7e74b87.json"
+  },
+  {
+   "at": "2026-12-09T15:46:26+00:00",
+   "event": "brief",
+   "post": "p2",
+   "plan_v": 1,
+   "rev": "8ad29627",
+   "file": "briefs/p2-plan-v1-8ad29627.json"
+  },
+  {
+   "at": "2026-12-09T15:46:26+00:00",
+   "event": "brief",
+   "post": "p3",
+   "plan_v": 1,
+   "rev": "3fb9843a",
+   "file": "briefs/p3-plan-v1-3fb9843a.json"
+  },
+  {
+   "at": "2026-12-09T15:46:50+00:00",
+   "event": "build",
+   "post": "p1",
+   "rev": "e7e74b87",
+   "status": "ready for publish approval",
+   "fixes": 0
+  },
+  {
+   "at": "2026-12-09T15:46:53+00:00",
+   "event": "build",
+   "post": "p2",
+   "rev": "8ad29627",
+   "status": "ready for publish approval",
+   "fixes": 0
+  },
+  {
+   "at": "2026-12-09T15:46:55+00:00",
+   "event": "build",
+   "post": "p3",
+   "rev": "3fb9843a",
+   "status": "ready for publish approval",
+   "fixes": 0
   }
  ],
  "model": "authored answers, brands/gotravel/flow/2026-12-21/authored/01-sunday-plan.json"
