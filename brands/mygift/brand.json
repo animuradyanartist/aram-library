@@ -18,5 +18,12 @@
  "name_style": "toprow",
  "top_px": 34,
  "name_case": "keep",
- "sub_weight": 600
+ "sub_weight": 600,
+ "palette": [
+  "#6DCF39",
+  "#173F0E",
+  "#FFFFFF",
+  "#9ED67A"
+ ],
+ "palette_note": "lime + deep green from the logo, white, light tile green (#DDF3CF was invisible at 320 px). Owner-only to extend."
 }

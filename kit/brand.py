@@ -73,6 +73,37 @@ def brand_text(c):
             f'Its last posts, oldest first (do not repeat a topic, a headline or a photo; vary the format):\n{json.dumps(c["recent"], ensure_ascii=False)}')
 
 
+def palette(b):
+    """The brand's colours. Owner, 9 Dec 2026: «the main focus must be the brand colours and the references»."""
+    return {norm_hex(x) for x in (b.get('palette') or []) + [b['flat'], b['ink'], '#FFFFFF']}
+
+
+def norm_hex(x):
+    x = x.strip().upper()
+    return '#' + ''.join(ch * 2 for ch in x[1:]) if re.fullmatch(r'#[0-9A-F]{3}', x) else x[:7]
+
+
+def brand_lead_guard(posts, c):
+    """STRICT (owner, 9 Dec 2026): every colour on a post is one of the brand's own colours (brand.json `palette` + flat + ink
+    + white), and every post names the saved reference it takes its device from: "ref": {"file": <a file in the brand's
+    refs folder>, "takes": <the one concrete device taken>}. A design that fails this never reaches a reviewer."""
+    pal, bad = palette(c['b']), []
+    refs = {os.path.basename(x) for x in c['evidence'].get('images', [])}
+    def hexes(o):
+        if isinstance(o, dict): return [h for v in o.values() for h in hexes(v)]
+        if isinstance(o, list): return [h for v in o for h in hexes(v)]
+        return re.findall(r'#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b', o) if isinstance(o, str) else []
+    for p in posts:
+        off = sorted({norm_hex(h) for h in hexes(p)} - pal)
+        if off: bad.append({'element': 'colour', 'problem': f'{p.get("name")}: {off} are not the brand colours {sorted(pal)}', 'fix': 'use only the brand palette (add a colour to brand.json "palette" only with the owner)'})
+        r = p.get('ref') or {}
+        if not refs: bad.append({'element': 'reference', 'problem': 'the brand has no saved references (onboarding O4)', 'fix': 'save deep references first'}); break
+        if r.get('file') not in refs or len(str(r.get('takes', '')).strip()) < 12:
+            bad.append({'element': 'reference', 'problem': f'{p.get("name")}: no saved reference named with the device taken from it (have {sorted(refs)})',
+                        'fix': 'add "ref": {"file": one of the brand\'s references, "takes": the one concrete device this post takes from it}'})
+    return bad
+
+
 def facts_guard(texts, c):
     """A number, a price or a percent on a post must be in the brand's own facts; «ԵՒ» is never written."""
     corpus = c['facts'] + c['plan'] + json.dumps(c['b'], ensure_ascii=False)

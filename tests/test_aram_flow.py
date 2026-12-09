@@ -12,7 +12,7 @@ def passing_review(n, dims=tuple(quality.DIMENSIONS), score=9):
     return {'ok': True, 'seen_at': ['full', '320'], 'first_seen': 'synthetic fixture', 'defects': [],
             'slides': [{'slide': i, 'scores': {k: {'score': score, 'evidence': 'synthetic fixture'} for k in dims}, 'defects': []} for i in range(1, n + 1)]}
 
-FIXTURE = {'notes': 'test fixture', 'images': [], 'look': {'concept': 'test'}, 'plan': None, 'photos_dir': 'photos/test-cafe/own', 'photo_rule': None, 'level': 'production', 'look_approved': True}
+FIXTURE = {'notes': 'test fixture', 'images': ['brands/test-cafe/refs/deep/r01.png'], 'look': {'concept': 'test'}, 'plan': None, 'photos_dir': 'photos/test-cafe/own', 'photo_rule': None, 'level': 'production', 'look_approved': True}
 
 
 WEEK = '2026-12-14'
@@ -56,7 +56,7 @@ class Fake:
                     'slides': [{'role': r, 'headline': p['headline_draft']} for r in ('cover', 'body', 'cta')] if p['format'] == 'carousel' else None,
                     'caption': 'c', 'main_visual': 'photo', 'reading_order': ['head'], 'check_for_art_director': ['headline readable']}
         if purpose in ('design', 'fix'):
-            return {'posts': [{'name': 'p1', 't': 'photo', 'photo': 'res005', 'pos': '50% 50%', 'tone': {'top': 0, 'bot': .6}, 'box': [76, 980, 900], 'size': 60, 'head': 'ՊԱՏՈՒՀԱՆԻ ՄՈՏ ՍԵՂԱՆԸ'}], 'caption': 'c'}
+            return {'posts': [{'name': 'p1', 't': 'photo', 'photo': 'res005', 'pos': '50% 50%', 'tone': {'top': 0, 'bot': .6}, 'box': [76, 980, 900], 'size': 60, 'head': 'ՊԱՏՈՒՀԱՆԻ ՄՈՏ ՍԵՂԱՆԸ', 'ref': {'file': 'r01.png', 'takes': 'headline low on the calm table edge'}}], 'caption': 'c'}
         if purpose.startswith('judge-'):
             dims = tuple(json.loads(re.search(r'Rubric \(score only these\): (\{.*?\})\n', text).group(1)))
             n = int(re.search(r'(\d+) (?:images|slide images)', text).group(1)); n = n if purpose == 'judge-feed' else n // 2

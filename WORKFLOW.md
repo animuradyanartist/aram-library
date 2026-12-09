@@ -43,7 +43,7 @@ Production for a brand is allowed only when O1–O6 are done. Before O6 is appro
 ## Stage D — Art director (skill `skills/aram-art-director/`, craft `skills/aram-craft/`; `build_post`)
 
 - **Inputs**: the brief, the brand identity, the saved reference images, the approved photo, `fonts/`, the engine schema.
-- **Responsibilities**: three genuinely different compositions from the brand's identity, compared against brief and references, one chosen, all three recorded; render with `kit/make.py` (the only renderer); before answering a design or a fix, run `kit/aram_flow.py precheck <brand> <design.json>` (facts guard, own photos, engine checks on a debug render; costs no fix); never select or recolour a package or another brand's layout.
+- **Responsibilities**: three genuinely different compositions from the brand's identity, compared against brief and references, one chosen, all three recorded; render with `kit/make.py` (the only renderer); before answering a design or a fix, run `kit/aram_flow.py precheck <brand> <design.json>` (facts guard, own photos, engine checks on a debug render; costs no fix); never select or recolour a package or another brand's layout. **BRAND COLOURS AND REFERENCES LEAD (owner, 9 Dec 2026: «the main focus must be the brand colours and the references; remember it and make it very strict»).** Every colour on a post is one of the brand's own (`brand.json` `palette` + `flat` + `ink` + white); a new colour enters the palette only with the owner. Every post object names the saved reference it builds on and the ONE concrete device it takes from it: `"ref": {"file": "<file in the brand's refs>", "takes": "<device>"}` ("flat field" or "heavy sans" is a rule, not a device); different posts of a week take different devices. `brand_lead_guard` in `kit/brand.py` enforces this in `precheck` and in `build_post`: a design without it never reaches a reviewer, and the art director fails a post that does not visibly carry its named device.
 - **Output**: `brands/<brand>/weeks/flow-<run>-<post>-<rev>.json`, the render `brands/<brand>/kit-…/`, `design.json` with decisions.
 - **Done when**: stage R passes.
 
@@ -102,6 +102,7 @@ Production for a brand is allowed only when O1–O6 are done. Before O6 is appro
 | A drawing made by an edge filter, three times | drawings of a render are drawn by hand (`inset.draw`) |
 | Four judge rounds on three slides | R: one round |
 | A delivered folder overwritten | S: new name |
+| MyGift: references saved, then only general rules taken from them; six posts from one template; colours invented (9 Dec 2026) | D: brand palette only + a named reference device per post (`brand_lead_guard`) |
 | Six GoTravel posts made from one Pinterest search, 22 posts read, no look test, the designer's own "ok" as the review (9 Dec 2026) | O1, O4, O6, R5: the gate now holds such work |
 
 ## onboarding.json (version 2)

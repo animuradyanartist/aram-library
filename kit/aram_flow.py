@@ -556,6 +556,7 @@ def precheck(brand, design_file, level='look-test'):
     ctx = brand_ctx.context(brand, level)
     problems = [x['problem'] for x in brand_ctx.facts_guard(engine_texts(posts) + [caption], ctx)]
     problems += [f'photo {p["photo"]} is not in the brand\'s own photos' for p in posts if p.get('photo') and p['photo'] not in ctx['photo_ids']]
+    problems += [x['problem'] for x in brand_ctx.brand_lead_guard(posts, ctx)]
     name = 'precheck-' + os.path.splitext(os.path.basename(design_file))[0]
     json.dump({'week': f'{brand} precheck (debug)', 'posts': posts}, open(L + f'brands/{brand}/weeks/{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     r = subprocess.run([PY, L + 'kit/make.py', brand, name, '--again'], capture_output=True, text=True)
@@ -597,6 +598,9 @@ def build_post(brand, week, pid, cfg=None):
                 'Look at the attached images: the approved photo first (if any), then this brand\'s saved references. Develop THREE genuinely different compositions '
                 '(not colour variations) from this brand\'s identity, compare them against the brief and the references, choose one, and record all three with the reason in "decisions". '
                 'Never select or recolour a package or another brand\'s layout.\n'
+                'STRICT (owner, 9 Dec 2026): the brand colours and the references LEAD. Use ONLY these colours: ' + ', '.join(sorted(brand_ctx.palette(ctx['b']))) + '. '
+                'Every post object carries "ref": {"file": the saved reference file it builds on, "takes": the ONE concrete device taken from it (not a general rule like "flat field")}; '
+                'different posts of a week take different devices.\n'
                 'Return {"posts": [engine post objects for kit/make.py, one per picture/slide, names "<id>" or "<id>-1".."<id>-3"], "caption", "own_wording": [...], '
                 '"decisions": {"alternatives": [{"name", "reading_order", "weakness"} x3], "chosen", "reason"}}.')
         photo = (brief.get('photo') or {}).get('id')
@@ -613,7 +617,7 @@ def build_post(brand, week, pid, cfg=None):
         while True:
             posts = design.get('posts') or []
             caption = design.get('caption') or brief.get('caption', '')
-            defects = list(brand_ctx.facts_guard(engine_texts(posts) + [caption], ctx))
+            defects = list(brand_ctx.facts_guard(engine_texts(posts) + [caption], ctx)) + brand_ctx.brand_lead_guard(posts, ctx)
             used = {x for p in posts for x in (p.get('photo'), (p.get('inset') or {}).get('photo')) if x}
             if used - set(ctx['photo_ids']): defects.append({'element': 'photo', 'problem': f'not this brand\'s approved photos: {sorted(used - set(ctx["photo_ids"]))}', 'fix': 'use the brief\'s photo'})
             if brief.get('needs_picture') and photo and photo not in used: defects.append({'element': 'photo', 'problem': f'the brief names {photo}, the design does not use it', 'fix': f'use {photo}'})
@@ -631,7 +635,7 @@ def build_post(brand, week, pid, cfg=None):
                 defects += flags or ([{'element': 'engine', 'problem': 'Renderer failed: ' + (r.stdout + r.stderr)[-400:], 'fix': 'fix the engine post objects'}]
                                      if r.returncode != 0 or len(pngs) != len(posts) else [])
             if pngs and not defects:
-                ctx_text = review_context.replace('"caption": null', '"caption": ' + json.dumps(caption, ensure_ascii=False))
+                ctx_text = review_context.replace('"caption": null', '"caption": ' + json.dumps(caption, ensure_ascii=False).replace('"approved_identity"', '"named_references": ' + json.dumps({p.get('name'): p.get('ref') for p in posts}, ensure_ascii=False) + ', "brand_palette": ' + json.dumps(sorted(brand_ctx.palette(ctx['b']))) + ', "approved_identity"', 1))
                 if judges is None:                                   # ONE judges round for this version
                     judges, scores = {}, {}
                     for role, dims in quality.roles_for(fmt).items():

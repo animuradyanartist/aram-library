@@ -153,12 +153,22 @@ class Precheck(unittest.TestCase):
 
     def test_rewritten_phone_and_tiny_line_are_caught(self):
         head = {'role': 'head', 'text': 'Փորձ', 'box': [76, 200, 928], 'size': 70, 'align': 'center', 'ink': '#ffffff'}
-        bad = self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'type_blocks': [head, {'role': 'label', 'text': '093 228732', 'box': [76, 1200, 928], 'size': 21, 'align': 'center', 'ink': '#ffffff'}]}])
+        bad = self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'ref': {'file': '01-invite-salty-prana.png', 'takes': 'centred serif low on the calm floor'}, 'type_blocks': [head, {'role': 'label', 'text': '093 228732', 'box': [76, 1200, 928], 'size': 21, 'align': 'center', 'ink': '#ffffff'}]}])
         text = ' '.join(bad['problems'])
         self.assertIn('093', text); self.assertIn('renderer failed', text)
-        ok = self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'type_blocks': [head, {'role': 'label', 'text': '+374 93 228732', 'box': [76, 1200, 928], 'size': 22, 'align': 'center', 'ink': '#ffffff'}]}])
+        ok = self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'ref': {'file': '01-invite-salty-prana.png', 'takes': 'centred serif low on the calm floor'}, 'type_blocks': [head, {'role': 'label', 'text': '+374 93 228732', 'box': [76, 1200, 928], 'size': 22, 'align': 'center', 'ink': '#ffffff'}]}])
         self.assertEqual(ok['problems'], [])
         self.assertTrue(any('not in the brand' in x for x in self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'stock-x', 'head': 'Փորձ'}])['problems']))
+
+    def test_brand_colours_and_a_named_reference_are_required(self):
+        # owner, 9 Dec 2026: «the main focus must be the brand colours and the references; make it very strict»
+        head = {'role': 'head', 'text': 'Փորձ', 'box': [76, 200, 928], 'size': 70, 'align': 'center', 'ink': '#ffffff'}
+        no_ref = ' '.join(self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'type_blocks': [head]}])['problems'])
+        self.assertIn('no saved reference', no_ref)
+        vague = ' '.join(self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'ref': {'file': '01-invite-salty-prana.png', 'takes': 'flat'}, 'type_blocks': [head]}])['problems'])
+        self.assertIn('no saved reference', vague)
+        off = ' '.join(self.run_pre([{'name': 'p1', 't': 'photo', 'photo': 'k02', 'head': 'Փորձ', 'ref': {'file': '01-invite-salty-prana.png', 'takes': 'centred serif low on the calm floor'}, 'type_blocks': [dict(head, ink='#C0FFEE')]}])['problems'])
+        self.assertIn('#C0FFEE', off); self.assertIn('not the brand colours', off)
 
 
 

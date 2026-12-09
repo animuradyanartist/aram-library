@@ -12,6 +12,8 @@ Anything in `archive/` is history and a demo library, never a production source.
 ## 2. The non-negotiable rule
 **NO SKIPPING. NO SHORTCUTS. NO SUBSTITUTIONS. NO FABRICATED EVIDENCE.** Every applicable stage, in order, for every request: one post, a carousel, six posts, a week, "use this repo", or a brand URL. Never select or recolour a ready-made package, template or another brand's look. If a stage cannot be done, HOLD the affected work and write exactly what is missing and what actually ran. Never claim research, rendering, looking at an image or an independent review happened when it did not. Cost, time, model or environment is never a reason to skip.
 
+**BRAND COLOURS AND REFERENCES LEAD (owner, 9 Dec 2026: «the main focus must be the brand colours and the references; remember it and make it very strict»).** Every colour on a post is one of the brand's own (`brand.json` `palette` + `flat` + `ink` + white); a new colour enters the palette only with the owner. Every post object names the saved reference it builds on and the ONE concrete device it takes from it: `"ref": {"file": "<file in the brand's refs>", "takes": "<device>"}` ("flat field" or "heavy sans" is a rule, not a device); different posts of a week take different devices. `brand_lead_guard` in `kit/brand.py` enforces this in `precheck` and in `build_post`: a design without it never reaches a reviewer, and the art director fails a post that does not visibly carry its named device.
+
 ## 3. The one production path
 ```bash
 python3 kit/aram_flow.py onboarding <brand>                     # where the brand stands: O1–O6 done / missing, what is allowed

@@ -36,6 +36,7 @@ ROLES = {   # owner, 9 Dec 2026: «at most 3 reviewers; the time goes to design;
               'Every phrase on the image and in the caption against the brief and the brand facts; natural Armenian, spelling, anything implied that is not known.'),
     'art': ('ART DIRECTOR', 'both+refs', ('concept', 'brand', 'composition', 'format', 'hook', 'action'),
             "First the 320 px copy as a stranger in a feed: what is understood in two seconds. Then the posts beside this brand's own saved references and recorded look: one idea per post or just a headline on a ground; "
+            'Each post names its reference in "ref" (file + device): check against that reference image that the device is VISIBLY carried, and that every colour is the brand\'s own; a post that only follows general rules fails brand and concept. '
             'the weakest picture and the ONE change that raises each most. Rejected by the owner so far: giant headlines, ivory field with a photo in a circle, a whole week in '
             'black and white, colour-grade moods, script fonts with frames and ornaments, template-looking gradients, phone mock-ups, one brand\'s look recoloured for another, '
             'the same template repeated across posts.'),
